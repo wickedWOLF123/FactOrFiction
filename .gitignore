@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- IsThisReal ---
+traces/*.jsonl
+data/
+cache/
+.DS_Store
