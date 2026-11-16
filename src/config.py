@@ -1,0 +1,57 @@
+"""Typed loader for configs/budgets.yaml. A typo in the YAML fails loudly at startup."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CONFIG_DIR = REPO_ROOT / "configs"
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class PostBudget(_Strict):
+    max_claims: int = Field(ge=1)
+
+
+class DebateBudget(_Strict):
+    max_rounds: int = Field(ge=1)
+    searches_per_agent_per_round: int = Field(ge=1)
+    results_per_search: int = Field(ge=1)
+
+
+class ToolBudget(_Strict):
+    retries: int = Field(ge=0)
+    timeout_seconds: float = Field(gt=0)
+
+
+class ReaderBudget(_Strict):
+    max_chars_per_source: int = Field(ge=200)
+    max_quotes: int = Field(ge=1)
+
+
+class GuardSettings(_Strict):
+    unknown_date_policy: Literal["keep", "drop"]
+    extra_blocked_sites: list[str] = Field(default_factory=list)
+
+
+class Budgets(_Strict):
+    version: int
+    post: PostBudget
+    debate: DebateBudget
+    tools: ToolBudget
+    reader: ReaderBudget
+    guard: GuardSettings
+
+
+@lru_cache
+def load_budgets(path: str | Path = CONFIG_DIR / "budgets.yaml") -> Budgets:
+    with Path(path).open() as f:
+        return Budgets.model_validate(yaml.safe_load(f))

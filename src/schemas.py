@@ -12,7 +12,7 @@ don't rename or remove them without telling everyone.
 from __future__ import annotations
 
 from datetime import UTC, date, datetime
-from typing import Any
+from typing import Any, Literal
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -41,6 +41,9 @@ class Post(BaseModel):
     # Cutoff for the pre-claim-date filter. Eval items set it; None means "today" (live posts).
     claim_date: date | None = None
     source: str = "live"  # "live" | "averitec" | "claimreview2024" | ...
+    # AVeriTeC only: the claim's position in the FULL dev.json (0-based). Picks the knowledge-
+    # store file <idx>.json when LOCAL_SEARCH=true. None for live posts.
+    ks_claim_id: int | None = None
 
 
 # --------------------------------------------------------------------------------------------
@@ -87,6 +90,102 @@ class Claim(BaseModel):
     original_span: str
     claim_date: date | None = None  # inherited from the Post
     rank: int = Field(ge=0)  # 0 = most important
+
+
+# --------------------------------------------------------------------------------------------
+# Search tools
+# --------------------------------------------------------------------------------------------
+
+ToolName = Literal["web_search", "wikipedia_search", "scholar_search"]
+
+
+class SearchQuery(BaseModel):
+    """One search a debater asks for (part of the debaters' structured output)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    tool: ToolName = Field(
+        description="web_search for news and general web pages; wikipedia_search for "
+        "background facts about people, places, organizations and events; scholar_search "
+        "for scientific or health research."
+    )
+    query: str = Field(description="A short search-engine query (3-10 words).")
+    purpose: str = Field(description="One short sentence: what this search should find.")
+
+
+class SearchResult(BaseModel):
+    """One hit from any backend. `content` holds page text when the backend gives it
+    (Tavily raw content, AVeriTeC knowledge-store sentences, Wikipedia revision text,
+    Semantic Scholar abstract); otherwise the page fetcher fills it in."""
+
+    url: str
+    title: str = ""
+    snippet: str = ""
+    content: str | None = None
+    published_date: date | None = None
+    source_tool: str  # ToolName
+    backend: str  # "tavily" | "knowledge_store" | "wikipedia" | "semantic_scholar" | "fake"
+    query: str
+    rank: int = 0
+
+
+# --------------------------------------------------------------------------------------------
+# Evidence Reader
+# --------------------------------------------------------------------------------------------
+
+Stance = Literal["supports", "refutes", "context"]
+
+
+class ReaderQuote(BaseModel):
+    """One quote as the Evidence Reader LLM returns it (structured output)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    source_id: int = Field(description="The number of the source the quote comes from.")
+    quote: str = Field(
+        description="An exact, verbatim excerpt from that source (1-3 sentences, under 60 "
+        "words). Copy it character for character; do not paraphrase or join distant parts."
+    )
+    stance: Stance = Field(
+        description="supports or refutes the claim, or context if it is relevant background "
+        "that does neither."
+    )
+    note: str = Field(description="One short sentence: why this quote matters for the claim.")
+
+
+class ReaderOutput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    quotes: list[ReaderQuote] = Field(
+        description="The most useful quotes for checking the claim. Empty if no source is "
+        "relevant."
+    )
+
+
+class EvidenceQuote(BaseModel):
+    """A piece of evidence with a permanent id. Kept for the whole run (judges, Report agent,
+    Citation Check) and saved to the cross-run evidence store."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    evidence_id: str = Field(default_factory=lambda: new_id("ev"))
+    claim_id: str
+    claim_text: str
+    quote: str
+    url: str
+    title: str = ""
+    published_date: date | None = None
+    stance: Stance
+    note: str = ""
+    found_by: str  # "supporter" | "skeptic" | "single_agent" | ...
+    round: int = Field(ge=1)
+    source_tool: str
+    backend: str
+    query: str
+    rebuts: list[str] = Field(default_factory=list)  # opponent evidence_ids this round targets
+    verbatim: bool = True  # quote was found word-for-word in the source text
+    run_id: str = "adhoc"
+    created_at: datetime = Field(default_factory=utcnow)
 
 
 # --------------------------------------------------------------------------------------------

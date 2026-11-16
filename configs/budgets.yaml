@@ -1,0 +1,26 @@
+# Budgets shared by OUR system and the baselines (equal-budget comparison).
+# Defaults for development; tune on the pilot, then freeze (Nov 18). Loaded by src/config.py.
+
+version: 1
+
+post:
+  max_claims: 4
+
+debate:
+  max_rounds: 2                    # round 1: find evidence; round 2: rebut the other side
+  searches_per_agent_per_round: 2
+  results_per_search: 3            # sources passed on to the Evidence Reader per search
+
+tools:
+  retries: 1                       # extra attempt after a failure (2 attempts total)
+  timeout_seconds: 20
+
+reader:
+  max_chars_per_source: 4000       # page text is cut to this before the Reader sees it
+  max_quotes: 6                    # per Reader call
+
+guard:
+  # Pre-claim-date filter: results dated AFTER the claim date are dropped.
+  # Results with no date are kept or dropped per this policy (counted in the trace either way).
+  unknown_date_policy: keep        # keep | drop
+  extra_blocked_sites: []          # added on top of DEFAME's fact-check list in guard.py
