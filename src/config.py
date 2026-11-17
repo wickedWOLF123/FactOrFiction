@@ -43,6 +43,8 @@ class ToolBudget(_Strict):
     retries: int = Field(ge=0)
     timeout_seconds: float = Field(gt=0)
     web_fallback: Literal["wikipedia", "none"]
+    allowed_search_tools: list[Literal["web_search", "wikipedia_search", "scholar_search"]] = (
+        Field(min_length=1))
 
 
 class ReaderBudget(_Strict):

@@ -255,6 +255,12 @@ def _ls_outputs(results) -> dict:
            process_outputs=_ls_outputs)
 def search(tool: str, query: str, ctx: ToolContext) -> list[SearchResult]:
     """Guarded search. Returns at most `results_per_search` filtered results."""
+    allowed = ctx.budgets.tools.allowed_search_tools
+    if tool in SEARCH_TOOLS and tool not in allowed:
+        # Not an allowed tool (e.g. scored runs are web_search only): run the first allowed
+        # one instead. It still uses one search from the budget.
+        _trace(ctx, tool, event="rerouted", data={"query": query, "to": allowed[0]})
+        tool = allowed[0]
     _check_permission(tool, ctx)
     try:
         n_used = ctx.budget.take(ctx.claim_id, ctx.role, ctx.round)

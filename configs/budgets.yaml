@@ -25,6 +25,9 @@ tools:
   retries: 1                       # extra attempt after a failure (2 attempts total)
   timeout_seconds: 20
   web_fallback: wikipedia          # wikipedia | none: used when Tavily has no key / no credits
+  # Search tools agents may use. A search asking for another tool runs as the first entry here
+  # (logged as a "rerouted" event). Scored AVeriTeC runs override this to [web_search] (offline).
+  allowed_search_tools: [web_search, wikipedia_search, scholar_search]
 
 reader:
   max_chars_per_source: 4000       # page text is cut to this before the Reader sees it
