@@ -189,6 +189,67 @@ class EvidenceQuote(BaseModel):
 
 
 # --------------------------------------------------------------------------------------------
+# Debate (Supporter vs Skeptic)
+# --------------------------------------------------------------------------------------------
+
+Side = Literal["supporter", "skeptic"]
+Phase = Literal["opening", "rebuttal", "closing"]
+StopReason = Literal["no_evidence", "concede", "max_rounds"]
+
+
+class DebaterTurn(BaseModel):
+    """One debater call, as the LLM writes it (structured output). `concede` comes after
+    `argument` so the model reasons before deciding."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    argument: str = Field(
+        description="2-4 sentences making your case from the evidence shown, citing evidence "
+        "IDs in square brackets. In the opening round (no evidence yet), say what you expect "
+        "to find and why."
+    )
+    queries: list[SearchQuery] = Field(
+        description="Searches to run this round (at most the number allowed in the input). "
+        "Empty when no searches are allowed."
+    )
+    targets: list[str] = Field(
+        description="Evidence IDs found by the OTHER side that your argument and searches "
+        "challenge. Empty in the opening round."
+    )
+    concede: bool = Field(
+        description="True only if the evidence clearly settles the claim against your side."
+    )
+
+
+class DebateTurnRecord(BaseModel):
+    """A debater turn as the rest of the pipeline sees it (built by code)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    side: Side
+    round: int = Field(ge=1)
+    phase: Phase
+    argument: str
+    queries: list[SearchQuery] = Field(default_factory=list)  # after the budget cut
+    targets: list[str] = Field(default_factory=list)  # only ids that exist and are opponent's
+    concede: bool = False
+    n_evidence_found: int = 0  # quotes the Reader kept from this turn's searches
+
+
+class DebateResult(BaseModel):
+    """Everything one claim's debate produced. Input to the Sub-judge."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    claim_id: str
+    claim_text: str
+    turns: list[DebateTurnRecord]
+    evidence: list[EvidenceQuote]
+    stop_reason: StopReason
+    rounds_completed: int = Field(ge=0)
+
+
+# --------------------------------------------------------------------------------------------
 # Usage + tracing
 # --------------------------------------------------------------------------------------------
 
