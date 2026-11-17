@@ -12,7 +12,7 @@ don't rename or remove them without telling everyone.
 from __future__ import annotations
 
 from datetime import UTC, date, datetime
-from typing import Any, Literal
+from typing import Any, Literal, get_args
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -194,7 +194,10 @@ class EvidenceQuote(BaseModel):
 
 Side = Literal["supporter", "skeptic"]
 Phase = Literal["opening", "rebuttal", "closing"]
-StopReason = Literal["no_evidence", "concede", "max_rounds"]
+# token_budget / time_budget: the claim ran out of budget before the last round;
+# error: the claim's branch failed and was degraded to a Not Enough Evidence verdict.
+StopReason = Literal["no_evidence", "concede", "max_rounds", "token_budget", "time_budget",
+                     "error"]
 
 
 class DebaterTurn(BaseModel):
@@ -247,6 +250,324 @@ class DebateResult(BaseModel):
     evidence: list[EvidenceQuote]
     stop_reason: StopReason
     rounds_completed: int = Field(ge=0)
+
+
+# --------------------------------------------------------------------------------------------
+# Sub-judge (one per claim)
+# --------------------------------------------------------------------------------------------
+
+# AVeriTeC spelling, used everywhere a verdict appears.
+Label = Literal[
+    "Supported", "Refuted", "Not Enough Evidence", "Conflicting Evidence/Cherrypicking"]
+LABELS: tuple[Label, ...] = get_args(Label)
+StrongerSide = Literal["supporter", "skeptic", "both", "neither"]
+
+
+class EvidenceReview(BaseModel):
+    """The Sub-judge's own view of one evidence quote (the Reader's stance can be wrong)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    evidence_id: str
+    relevance: Literal["direct", "partial", "irrelevant"] = Field(
+        description="direct: speaks to the claim's specific who/what/when/number; partial: "
+        "related but does not settle it; irrelevant: about something else."
+    )
+    stance: Stance = Field(description="Your own reading: supports, refutes, or context.")
+    reliability: Literal["reliable", "unclear", "unreliable"] = Field(
+        description="unreliable for satire, parody, known fake-news sites, anonymous posts, "
+        "or sources not about real events (hypothetical scenarios, exercises, simulations)."
+    )
+    note: str = Field(description="One short sentence on why.")
+
+
+class LabelWeights(BaseModel):
+    """Points out of 100 spread over the four labels (code rescales to exactly 100)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    supported: int
+    refuted: int
+    not_enough_evidence: int
+    conflicting_evidence_cherrypicking: int
+
+    def as_dict(self) -> dict[Label, int]:
+        return dict(zip(LABELS, (self.supported, self.refuted, self.not_enough_evidence,
+                                 self.conflicting_evidence_cherrypicking), strict=True))
+
+
+class SubJudgeOutput(BaseModel):
+    """What the Sub-judge LLM writes. Field order is the reasoning order: review each quote,
+    say which side was stronger, explain, and only then give weights."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    evidence_review: list[EvidenceReview] = Field(
+        description="One entry per evidence quote in the input, in input order."
+    )
+    stronger_side: StrongerSide = Field(
+        description="Whose evidence is stronger overall: supporter, skeptic, both (strong "
+        "evidence on each side), or neither (no side has relevant, reliable evidence)."
+    )
+    reasoning: str = Field(
+        description="2-4 sentences explaining the verdict, citing evidence IDs in square "
+        "brackets."
+    )
+    label_weights: LabelWeights = Field(
+        description="Points out of 100 over the four labels, showing how confident you are "
+        "in each."
+    )
+    key_evidence_ids: list[str] = Field(
+        description="The 1-3 evidence IDs the verdict rests on most. Empty only if there "
+        "are none."
+    )
+
+
+class SubJudgeVerdict(BaseModel):
+    """One claim's sub-judge verdict as the pipeline sees it (built by code). Input to the
+    Main Judge, which makes the final call."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    claim_id: str
+    claim_text: str
+    evidence_review: list[EvidenceReview]  # only ids that exist, one per id
+    stronger_side: StrongerSide
+    reasoning: str
+    weights: dict[Label, int]  # sums to exactly 100
+    top_label: Label  # highest weight (ties: first in LABELS order); a hint, not final
+    key_evidence_ids: list[str]  # only ids that exist
+    side_label_mismatch: bool  # stronger_side doesn't match top_label (neutral-label bias check)
+    decided_by: Literal["llm", "rule"]  # rule = no evidence, no LLM call
+    stop_reason: StopReason  # copied from the debate
+
+
+# --------------------------------------------------------------------------------------------
+# Main Judge (one per post)
+# --------------------------------------------------------------------------------------------
+
+
+class ClaimResult(BaseModel):
+    """Everything one claim's branch (debate -> sub-judge) produced. `error` is set when the
+    branch failed and was degraded to a rule verdict."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    claim: Claim
+    debate: DebateResult
+    sub_verdict: SubJudgeVerdict
+    tokens: int = 0
+    seconds: float = 0.0
+    error: str | None = None
+
+
+class CrossClaimFinding(BaseModel):
+    """One link the Main Judge sees BETWEEN claims (structured output)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["shared_evidence", "contradiction", "dependency", "other"] = Field(
+        description="shared_evidence: a quote found for one claim also bears on another; "
+        "contradiction: two claims cannot both be true; dependency: one claim is only true "
+        "if another is."
+    )
+    claim_numbers: list[int] = Field(description="The claim numbers involved (two or more).")
+    evidence_refs: list[str] = Field(
+        description="Evidence references like E3 that show the link. May be empty."
+    )
+    note: str = Field(description="One short sentence: what the link is and why it matters.")
+
+
+class MainClaimDecision(BaseModel):
+    """The Main Judge's final call on one claim (structured output). `stronger_side` and
+    `reasoning` come before `label` so the model reasons before it decides."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    claim_number: int
+    stronger_side: StrongerSide = Field(
+        description="Whose evidence is stronger for this claim, after cross-referencing."
+    )
+    reasoning: str = Field(
+        description="1-3 sentences, citing evidence references like [E3]. Say so if you "
+        "disagree with the sub-judge."
+    )
+    label: Label
+    confidence: int = Field(description="0-100: how sure you are of the label.")
+    key_evidence_refs: list[str] = Field(
+        description="The 1-3 evidence references the label rests on most. Empty only if "
+        "there is no evidence."
+    )
+
+
+class MainJudgeOutput(BaseModel):
+    """What the Main Judge LLM writes: cross-claim links first, then one decision per claim."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    cross_claim_findings: list[CrossClaimFinding] = Field(
+        description="Links between claims. Empty when the claims are independent or there "
+        "is only one claim."
+    )
+    decisions: list[MainClaimDecision] = Field(
+        description="Exactly one entry per claim, in claim order."
+    )
+
+
+class CrossClaimLink(BaseModel):
+    """A CrossClaimFinding after code mapped numbers/references back to real ids."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: str
+    claim_ids: list[str]
+    evidence_ids: list[str]
+    note: str
+
+
+class FinalClaimVerdict(BaseModel):
+    """The final verdict for one claim (built by code)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    claim_id: str
+    claim_text: str
+    label: Label
+    confidence: int = Field(ge=0, le=100)
+    stronger_side: StrongerSide
+    reasoning: str  # cites real evidence ids
+    key_evidence_ids: list[str]
+    sub_judge_label: Label
+    overrode_sub_judge: bool  # computed by code: label != sub_judge_label
+    # llm = Main Judge call; rule = no evidence anywhere, no call; fallback = the call failed
+    # or skipped this claim, so the sub-judge's top label stands; human = set in review.
+    decided_by: Literal["llm", "rule", "fallback", "human"]
+
+
+class MainJudgeVerdict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    post_id: str
+    cross_claim: list[CrossClaimLink]
+    claims: list[FinalClaimVerdict]
+
+
+# --------------------------------------------------------------------------------------------
+# Report agent (Writer), Citation Check, Gate, human review
+# --------------------------------------------------------------------------------------------
+
+OverallLabel = Literal[
+    "Supported", "Refuted", "Not Enough Evidence", "Conflicting Evidence/Cherrypicking",
+    "Opinion"]
+
+
+class WriterClaimLine(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    claim_number: int
+    reason: str = Field(
+        description="One plain sentence (under 30 words) on why the claim got its label, "
+        "citing one or two evidence references like [E3]."
+    )
+    detail: str = Field(
+        description="For fact-checkers: 2-4 sentences on what was checked and what the "
+        "evidence shows, citing evidence references like [E3] for every factual statement. "
+        "Do not state the label: code adds it."
+    )
+
+
+class WriterOutput(BaseModel):
+    """What the Writer LLM writes. Labels are NOT here: code sets them."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    why: str = Field(
+        description="One plain sentence (under 30 words, no jargon) a grandparent would "
+        "understand: why the post got its overall label. No evidence references here."
+    )
+    strongest_evidence_ref: str = Field(
+        description="The single evidence reference (like E3) that best backs the overall "
+        "label. Empty string if there is no evidence."
+    )
+    claim_lines: list[WriterClaimLine] = Field(description="One entry per claim, in order.")
+    links: str = Field(
+        description="One or two sentences on the links between claims listed in the input, "
+        "citing evidence references. Empty string if the input lists none."
+    )
+
+
+class ReportClaimRow(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    claim_id: str
+    claim_text: str
+    label: Label
+    reason: str
+    evidence_ids: list[str]
+
+
+class Report(BaseModel):
+    """What the user gets. Built by code from the Main Judge verdict + the Writer's text."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    post_id: str
+    overall_label: OverallLabel  # code rule over the per-claim labels, never the LLM
+    headline: str  # parent-facing phrase for the overall label
+    why: str
+    strongest_source: str  # URL, or "" when there is no evidence
+    strongest_evidence_id: str | None = None
+    claim_rows: list[ReportClaimRow]
+    full_report: str  # cites real evidence ids
+    written_by: Literal["llm", "template"]  # template = Writer failed or nothing to write
+
+    @property
+    def plain_answer(self) -> str:
+        lines = [self.headline, self.why]
+        if self.strongest_source:
+            lines.append(f"Source: {self.strongest_source}")
+        return "\n".join(lines)
+
+
+class CitationIssue(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    evidence_id: str
+    where: str  # "claim 2 row" | "full_report" | "strongest"
+    # unknown_id: cited id doesn't exist; wrong_claim: a row cites another claim's quote
+    # (allowed for cross-references, so not blocking); not_verbatim: the Reader's quote
+    # failed the word-for-word check; no_citation: a verdict row with no evidence;
+    # quote_not_at_url / url_unreachable: only when quotes are re-fetched.
+    problem: Literal["unknown_id", "wrong_claim", "not_verbatim", "no_citation",
+                     "quote_not_at_url", "url_unreachable"]
+    blocking: bool
+
+
+class CitationCheckResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    passed: bool  # no blocking issues
+    n_cited: int
+    issues: list[CitationIssue]
+    refetched: bool = False  # quotes were re-checked against the live page
+
+
+class GateDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    deliver: bool
+    reasons: list[str]  # why it needs human review; empty when deliver is True
+
+
+class HumanReview(BaseModel):
+    """What the reviewer sent back when the graph resumed from interrupt()."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    action: Literal["approve", "edit", "reject"]
+    labels: dict[str, Label] = Field(default_factory=dict)  # claim_id -> corrected label
+    note: str = ""
+    reviewer: str = "human"
 
 
 # --------------------------------------------------------------------------------------------

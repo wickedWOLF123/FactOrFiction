@@ -136,9 +136,38 @@ def knowledge_store_search(
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 
 
+class _Throttle:
+    """Process-wide minimum gap between calls (thread-safe). Parallel debate teams share
+    each API (Wikipedia, Semantic Scholar: our S2 key allows 1 request/s), so every call
+    waits its turn here."""
+
+    def __init__(self, min_interval: float):
+        self.min_interval = min_interval
+        self._lock = threading.Lock()
+        self._last = 0.0
+
+    def wait(self) -> None:
+        with self._lock:
+            delay = self._last + self.min_interval - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            self._last = time.monotonic()
+
+
+WIKI_THROTTLE = _Throttle(min_interval=0.3)
+
+
 def _wiki_get(params: dict, timeout: float) -> dict:
-    r = httpx.get(WIKI_API, params={**params, "format": "json", "formatversion": 2},
-                  headers={"User-Agent": USER_AGENT}, timeout=timeout)
+    # One search is several requests (search + one or two per article), and parallel debate
+    # teams share the API: without spacing, Wikipedia answers 429 Too Many Requests.
+    params = {**params, "format": "json", "formatversion": 2}
+    headers = {"User-Agent": USER_AGENT}
+    for attempt in range(3):
+        WIKI_THROTTLE.wait()
+        r = httpx.get(WIKI_API, params=params, headers=headers, timeout=timeout)
+        if r.status_code != 429:
+            break
+        time.sleep(float(r.headers.get("retry-after") or 2 * (attempt + 1)))
     r.raise_for_status()
     return r.json()
 
@@ -176,23 +205,6 @@ def wikipedia_search(
 # --------------------------------------------------------------------------------------------
 # Semantic Scholar: papers published before the claim date, abstract as content
 # --------------------------------------------------------------------------------------------
-
-
-class _Throttle:
-    """Process-wide minimum gap between calls (thread-safe). Our S2 key allows 1 request/s,
-    and parallel debate teams share it, so every S2 call waits its turn here."""
-
-    def __init__(self, min_interval: float):
-        self.min_interval = min_interval
-        self._lock = threading.Lock()
-        self._last = 0.0
-
-    def wait(self) -> None:
-        with self._lock:
-            delay = self._last + self.min_interval - time.monotonic()
-            if delay > 0:
-                time.sleep(delay)
-            self._last = time.monotonic()
 
 
 S2_THROTTLE = _Throttle(min_interval=1.1)  # key limit is 1 RPS; small safety margin

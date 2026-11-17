@@ -10,10 +10,21 @@ debate:
   max_rounds: 2                    # round 1: find evidence; round 2: rebut the other side
   searches_per_agent_per_round: 2
   results_per_search: 3            # sources passed on to the Evidence Reader per search
+  max_tokens_per_claim: 60000      # checked after each search round -> stop "token_budget"
+  max_seconds_per_claim: 300       # checked after each search round -> stop "time_budget"
+
+llm:
+  max_concurrent_calls: 6          # parallel claims/sides share this cap
+
+gate:
+  min_confidence: 60               # any final claim verdict below this -> human review
+  review_on_override: true         # Main Judge changed a sub-judge label -> human review
+  refetch_quotes: false            # Citation Check re-downloads each cited page
 
 tools:
   retries: 1                       # extra attempt after a failure (2 attempts total)
   timeout_seconds: 20
+  web_fallback: wikipedia          # wikipedia | none: used when Tavily has no key / no credits
 
 reader:
   max_chars_per_source: 4000       # page text is cut to this before the Reader sees it

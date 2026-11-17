@@ -1,0 +1,99 @@
+# Smoke posts for the full graph: simple facts that are easy to check by hand.
+# NOT the evaluation set (that is the AVeriTeC subset + Arjun's runner); this only shows that
+# the architecture runs end to end and gives sane answers.
+#
+#   uv run python scripts/smoke_posts.py --set online     # live web: Tavily + Wikipedia + Scholar
+#   uv run python scripts/smoke_posts.py --set offline    # AVeriTeC knowledge store
+#
+# `expect` lists the claims we expect the Claim Finder to find, with the label a careful
+# human would give. Labels: S = Supported, R = Refuted, N = Not Enough Evidence,
+# C = Conflicting Evidence/Cherrypicking. `overall` follows the code rule in report.py.
+
+online:
+  - id: eiffel
+    kind: multi, all true
+    text: "The Eiffel Tower is in Paris. It was completed in 1889 for the World's Fair."
+    overall: Supported
+    expect:
+      - {claim: "The Eiffel Tower is in Paris", label: S}
+      - {claim: "The Eiffel Tower was completed in 1889 for the World's Fair", label: S}
+
+  - id: great_wall
+    kind: multi, one false + one true
+    text: "The Great Wall of China is visible from the Moon with the naked eye. It is more than 13,000 miles long."
+    overall: Refuted
+    expect:
+      - {claim: "The Great Wall of China is visible from the Moon with the naked eye", label: R}
+      - {claim: "The Great Wall of China is more than 13,000 miles long", label: S}
+
+  - id: einstein
+    kind: multi, all false
+    text: "Albert Einstein won the Nobel Prize for his theory of relativity, and he was born in Austria."
+    overall: Refuted
+    expect:
+      - {claim: "Albert Einstein won the Nobel Prize for his theory of relativity", label: R}
+      - {claim: "Albert Einstein was born in Austria", label: R}
+
+  - id: everest
+    kind: single, true
+    text: "Mount Everest is the highest mountain on Earth above sea level."
+    overall: Supported
+    expect:
+      - {claim: "Mount Everest is the highest mountain on Earth above sea level", label: S}
+
+  - id: ten_percent_brain
+    kind: single, false
+    text: "Humans only use 10 percent of their brains."
+    overall: Refuted
+    expect:
+      - {claim: "Humans only use 10 percent of their brains", label: R}
+
+  - id: honey
+    kind: multi + an opinion to skip
+    text: "Honey never spoils! Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible. Honestly, honey is the best sweetener ever."
+    overall: Supported
+    expect:
+      - {claim: "Honey never spoils", label: S}
+      - {claim: "Archaeologists found still-edible honey in ancient Egyptian tombs", label: S}
+
+  - id: pizza_opinion
+    kind: opinion only (no claims)
+    text: "Pineapple on pizza is disgusting and anyone who likes it has no taste."
+    overall: Opinion
+    expect: []
+
+  - id: titanic
+    kind: multi, linked claims
+    text: "The Titanic sank in 1912 after hitting an iceberg. No one survived the sinking."
+    overall: Refuted
+    expect:
+      - {claim: "The Titanic sank in 1912 after hitting an iceberg", label: S}
+      - {claim: "No one survived the sinking of the Titanic", label: R}
+
+  - id: vaccines
+    kind: multi, health (scholar search), linked claims
+    text: "Vaccines cause autism. The 1998 study that first claimed this link was later retracted by The Lancet."
+    overall: Refuted
+    expect:
+      - {claim: "Vaccines cause autism", label: R}
+      - {claim: "The 1998 study claiming a vaccine-autism link was retracted by The Lancet", label: S}
+
+  - id: three_facts
+    kind: multi, three claims
+    text: "The Sun is a star. Sharks are mammals. Lightning never strikes the same place twice."
+    overall: Refuted
+    expect:
+      - {claim: "The Sun is a star", label: S}
+      - {claim: "Sharks are mammals", label: R}
+      - {claim: "Lightning never strikes the same place twice", label: R}
+
+# Offline posts are AVeriTeC dev claims (by original dev.json index), alone or stitched into
+# one multi-claim post. Expected labels are the AVeriTeC gold labels; they are read from
+# dev.json at run time, only for the comparison table, and never enter the pipeline.
+offline:
+  - {id: ks_connery, kind: single, idx: [0]}
+  - {id: ks_iphone, kind: single, idx: [98]}
+  - {id: ks_nigeria_pop, kind: single, idx: [217]}
+  - {id: ks_nigeria_multi, kind: multi (3 stitched claims), idx: [217, 166, 319]}
+  - {id: ks_masks_multi, kind: multi (2 stitched claims), idx: [445, 174]}
+  - {id: ks_jordan_netflix, kind: multi (2 stitched claims), idx: [290, 362]}

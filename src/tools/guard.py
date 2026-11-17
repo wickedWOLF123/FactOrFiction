@@ -6,6 +6,8 @@ For each call it enforces, in order:
   3. execution      timeout + retries, backend chosen by LOCAL_SEARCH for web_search
   4. leakage        drop fact-check sites (DEFAME list + config) and results dated after the
                     claim date; undated results follow `unknown_date_policy`
+     novelty        drop pages already read for this claim (`ctx.seen_urls`), over-fetching
+                    so the freed slots go to the next unseen pages
   5. logging        one `tool_call` trace event with counts of what was dropped and why
 
 Agents never import src.tools.search directly.
@@ -13,12 +15,16 @@ Agents never import src.tools.search directly.
 
 from __future__ import annotations
 
+import threading
 import time
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from urllib.parse import urlsplit
+
+import httpx
+from langsmith import traceable
 
 from src.config import Budgets, load_budgets
 from src.schemas import SearchResult, TraceEvent
@@ -128,6 +134,12 @@ class ToolContext:
     tracer: Tracer | None = None
     budget: SearchBudget | None = None
     budgets: Budgets = field(default_factory=load_budgets)
+    # Pages the Reader already saw for this claim. One set shared by every as_role() copy, so
+    # both debaters skip pages either side has read.
+    seen_urls: set[str] = field(default_factory=set)
+    # The two debaters search at the same time in the graph: picking pages and marking them
+    # as taken happens under this lock, so they never both read the same page.
+    url_lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def __post_init__(self):
         if self.budget is None:
@@ -139,7 +151,7 @@ class ToolContext:
             run_id=self.run_id, claim_id=self.claim_id, role=role,
             round=self.round if round_ is None else round_, claim_date=self.claim_date,
             ks_claim_id=self.ks_claim_id, tracer=self.tracer, budget=self.budget,
-            budgets=self.budgets,
+            budgets=self.budgets, seen_urls=self.seen_urls, url_lock=self.url_lock,
         )
 
 
@@ -148,12 +160,29 @@ class ToolContext:
 # --------------------------------------------------------------------------------------------
 
 
+# Tavily answers that mean "this key can't search right now" (bad key, rate limit, plan or
+# pay-as-you-go limit used up). Retrying won't help; fall back instead.
+TAVILY_UNUSABLE = {401, 403, 429, 432, 433}
+
+
 def _web(query: str, ctx: ToolContext, n: int) -> list[SearchResult]:
     if backends.local_search_enabled():
         return backends.knowledge_store_search(query, ks_claim_id=ctx.ks_claim_id, max_results=n)
-    return backends.tavily_search(
-        query, max_results=n, end_date=ctx.claim_date, exclude_domains=blocked_domains_for_api(),
-        timeout=ctx.budgets.tools.timeout_seconds)
+    try:
+        return backends.tavily_search(
+            query, max_results=n, end_date=ctx.claim_date,
+            exclude_domains=blocked_domains_for_api(),
+            timeout=ctx.budgets.tools.timeout_seconds)
+    except (backends.SearchUnavailable, httpx.HTTPStatusError) as exc:
+        unusable = (isinstance(exc, backends.SearchUnavailable)
+                    or exc.response.status_code in TAVILY_UNUSABLE)
+        if not unusable or ctx.budgets.tools.web_fallback != "wikipedia":
+            raise
+        # Recovery: no web search available (no key, or the free credits ran out) -> the
+        # debate still gets sources from Wikipedia instead of stopping with no evidence.
+        _trace(ctx, "web_search", event="fallback", status="error",
+               data={"query": query, "to": "wikipedia_search", "error": repr(exc)[:200]})
+        return _wiki(query, ctx, n)
 
 
 def _wiki(query: str, ctx: ToolContext, n: int) -> list[SearchResult]:
@@ -177,6 +206,8 @@ BACKENDS: dict[str, Callable[[str, ToolContext, int], list[SearchResult]]] = {
 
 # Ask the backend for a few extra results so filtering still leaves `results_per_search`.
 OVERFETCH = 2
+# Extra results per already-read page, capped (Tavily allows at most 20 results per call).
+MAX_SEEN_OVERFETCH = 10
 
 
 def _check_permission(tool: str, ctx: ToolContext) -> None:
@@ -207,6 +238,21 @@ def _with_retries(fn: Callable[[], object], ctx: ToolContext, tool: str):
 # --------------------------------------------------------------------------------------------
 
 
+def _ls_inputs(inputs: dict) -> dict:
+    ctx = inputs["ctx"]
+    return {"tool": inputs["tool"], "query": inputs["query"], "role": ctx.role,
+            "round": ctx.round, "claim_id": ctx.claim_id}
+
+
+def _ls_outputs(results) -> dict:
+    return {"results": [{"url": r.url, "title": r.title, "backend": r.backend}
+                        for r in results or []]}
+
+
+# LangSmith (only when LANGSMITH_TRACING=true): each search shows up as a tool run under its
+# graph node. Never logs page text.
+@traceable(run_type="tool", name="guarded_search", process_inputs=_ls_inputs,
+           process_outputs=_ls_outputs)
 def search(tool: str, query: str, ctx: ToolContext) -> list[SearchResult]:
     """Guarded search. Returns at most `results_per_search` filtered results."""
     _check_permission(tool, ctx)
@@ -220,14 +266,17 @@ def search(tool: str, query: str, ctx: ToolContext) -> list[SearchResult]:
     keep_n = ctx.budgets.debate.results_per_search
     start = time.perf_counter()
     try:
-        raw = _with_retries(lambda: BACKENDS[tool](query, ctx, keep_n + OVERFETCH), ctx, tool)
+        n = keep_n + OVERFETCH + min(len(ctx.seen_urls), MAX_SEEN_OVERFETCH)
+        raw = _with_retries(lambda: BACKENDS[tool](query, ctx, n), ctx, tool)
     except Exception as exc:
         _trace(ctx, tool, status="error", latency_start=start,
                data={"query": query, "error": repr(exc)[:300]})
         raise
 
-    kept, dropped = filter_results(raw, ctx)
-    kept = kept[:keep_n]
+    with ctx.url_lock:
+        kept, dropped = filter_results(raw, ctx)
+        kept = kept[:keep_n]
+        ctx.seen_urls.update(r.url for r in kept)  # taken: no other search returns them
     _trace(ctx, tool, latency_start=start, data={
         "query": query,
         "backend": raw[0].backend if raw else None,
@@ -251,6 +300,8 @@ def filter_results(
     for r in results:
         if r.url in seen:
             dropped.append((r, "duplicate"))
+        elif r.url in ctx.seen_urls:
+            dropped.append((r, "already_read"))
         elif is_blocked(r.url, extra):
             dropped.append((r, "fact_check_site"))
         elif ctx.claim_date and r.published_date and r.published_date > ctx.claim_date:

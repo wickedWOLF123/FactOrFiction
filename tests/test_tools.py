@@ -24,6 +24,9 @@ def R(url, *, d=None, content="some text", backend="fake", tool="web_search", q=
                         source_tool=tool, backend=backend, query=q)
 
 
+CLAIM_FOR_READ = Claim(post_id="p", text="A claim.", original_span="x", rank=0)
+
+
 def ctx(role="supporter", round_=1, claim_date=date(2024, 5, 1), tracer=None, **kw):
     return guard.ToolContext(run_id="run1", claim_id="clm1", role=role, round=round_,
                              claim_date=claim_date, tracer=tracer, **kw)
@@ -126,6 +129,34 @@ def test_filters_leakage_and_caps_results(fake_backend, tmp_path):
     ev = json.loads(tracer.path.read_text().splitlines()[-1])
     assert ev["event"] == "tool_call"
     assert ev["data"]["dropped"] == {"fact_check_site": 1, "after_claim_date": 1, "duplicate": 1}
+
+
+def test_already_read_pages_skipped_and_slots_refilled(monkeypatch, tmp_path):
+    pages = [R(f"https://p{i}.com") for i in range(8)]
+    asked = []
+
+    def backend(query, c, n):
+        asked.append(n)
+        return pages[:n]
+    monkeypatch.setitem(guard.BACKENDS, "web_search", backend)
+    tracer = Tracer(tmp_path / "t.jsonl")
+    c = ctx(tracer=tracer, seen_urls={"https://p0.com", "https://p1.com"})
+    out = guard.search("web_search", "q", c.as_role("skeptic"))  # set shared across roles
+    assert [r.url for r in out] == ["https://p2.com", "https://p3.com", "https://p4.com"]
+    assert asked == [3 + guard.OVERFETCH + 2]  # one extra result per already-read page
+    ev = json.loads(tracer.path.read_text().splitlines()[-1])
+    assert ev["data"]["dropped"] == {"already_read": 2}
+
+
+def test_search_and_read_remembers_pages_across_turns(fake_backend, fake_llm):
+    fake_backend({"q": [R("https://a.com", content="A text."),
+                        R("https://b.com", content="B text.")]})
+    fake_llm(ReaderOutput(quotes=[]))
+    c = ctx()
+    search_and_read(CLAIM_FOR_READ, [SearchQuery(tool="web_search", query="q", purpose="p")],
+                    c.as_role("supporter"))
+    assert c.seen_urls == {"https://a.com", "https://b.com"}
+    assert guard.search("web_search", "q", c.as_role("skeptic")) == []  # nothing new left
 
 
 def test_unknown_date_policy_drop(fake_backend):
@@ -275,7 +306,8 @@ def test_search_and_read_pipeline(fake_backend, fake_llm, tmp_path, monkeypatch)
         SearchQuery(tool="web_search", query="third", purpose="over budget"),
     ], c, rebuts=["ev_opp"], seen_urls=seen, store=store)
     assert len(ev) == 1 and ev[0].rebuts == ["ev_opp"] and ev[0].round == 2
-    assert seen == {"https://a.com"}
+    # b.com failed to fetch but still counts as taken: it won't be tried again
+    assert seen == {"https://a.com", "https://b.com"}
     assert store.get([ev[0].evidence_id])[0].found_by == "skeptic"
 
 
@@ -285,3 +317,20 @@ def test_relevant_excerpt_finds_deep_passage():
     text = filler + "Drinking hot water does not kill the coronavirus, the WHO said. " + filler
     out = relevant_excerpt(text, "hot water kills coronavirus", 500)
     assert "Drinking hot water does not kill the coronavirus" in out and len(out) <= 600
+
+
+def test_web_search_falls_back_to_wikipedia_without_tavily(monkeypatch, tmp_path):
+    monkeypatch.setenv("LOCAL_SEARCH", "false")
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    monkeypatch.setattr(search, "wikipedia_search", lambda q, **kw: [
+        SearchResult(url="https://en.wikipedia.org/wiki/X", content="text",
+                     source_tool="wikipedia_search", backend="wikipedia", query=q)])
+    tracer = Tracer(tmp_path / "t.jsonl")
+    out = guard.search("web_search", "q", ctx(tracer=tracer))
+    assert [r.backend for r in out] == ["wikipedia"]
+    assert '"event":"fallback"' in tracer.path.read_text()
+
+    strict = load_budgets().model_copy(update={"tools": load_budgets().tools.model_copy(
+        update={"web_fallback": "none"})})
+    with pytest.raises(search.SearchUnavailable):
+        guard.search("web_search", "q2", ctx(budgets=strict))

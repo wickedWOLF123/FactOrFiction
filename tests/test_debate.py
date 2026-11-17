@@ -127,6 +127,7 @@ def test_full_debate_two_rounds_and_closing(fake, tmp_path):
     dc = debater_calls(calls)
     assert "Evidence so far: none." in dc[0]["input"]
     assert sup_ev.evidence_id in dc[3]["input"] and 'found_by="Supporter"' in dc[3]["input"]
+    assert f"| {sup_ev.url})" in dc[3]["input"]  # full URL shown, not just the host
     events = [json.loads(line) for line in tracer.path.read_text().splitlines()]
     stop = [e for e in events if e["event"] == "stop"]
     assert stop[-1]["data"]["stop_reason"] == "max_rounds"

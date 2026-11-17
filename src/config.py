@@ -25,11 +25,24 @@ class DebateBudget(_Strict):
     max_rounds: int = Field(ge=1)
     searches_per_agent_per_round: int = Field(ge=1)
     results_per_search: int = Field(ge=1)
+    max_tokens_per_claim: int = Field(ge=1000)
+    max_seconds_per_claim: float = Field(gt=0)
+
+
+class LLMBudget(_Strict):
+    max_concurrent_calls: int = Field(ge=1)
+
+
+class GateSettings(_Strict):
+    min_confidence: int = Field(ge=0, le=100)
+    review_on_override: bool
+    refetch_quotes: bool
 
 
 class ToolBudget(_Strict):
     retries: int = Field(ge=0)
     timeout_seconds: float = Field(gt=0)
+    web_fallback: Literal["wikipedia", "none"]
 
 
 class ReaderBudget(_Strict):
@@ -46,6 +59,8 @@ class Budgets(_Strict):
     version: int
     post: PostBudget
     debate: DebateBudget
+    llm: LLMBudget
+    gate: GateSettings
     tools: ToolBudget
     reader: ReaderBudget
     guard: GuardSettings

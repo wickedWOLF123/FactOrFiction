@@ -36,6 +36,9 @@ Rules:
   claim, and vice versa. You are neutral; do not decide the verdict.
 - stance: "supports" or "refutes" only if the quote itself does so for THIS claim; otherwise
   "context".
+- note: why the quote matters. If the source is not a factual report of real events (satire
+  or parody, a hypothetical scenario, a drill, exercise or simulation, fiction, an opinion
+  piece), say so in the note: the title and URL often show it.
 - At most {max_quotes} quotes in total, the most informative first. Return an empty list if
   no source is relevant.
 

@@ -3,7 +3,11 @@
 Plain code (no LLM decisions here). The debate graph calls this once per agent per round:
 
     evidence = search_and_read(claim, plan.queries, ctx.as_role("skeptic", round_=2),
-                               rebuts=[opponent evidence_ids], seen_urls=urls_already_read)
+                               rebuts=[opponent evidence_ids])
+
+Pages already read for this claim are remembered in `ctx.seen_urls` (shared by all roles): the
+guard marks every page it returns as taken, skips taken pages, and fills their slots with the
+next unseen ones.
 """
 
 from __future__ import annotations
@@ -24,7 +28,8 @@ def search_and_read(
     seen_urls: set[str] | None = None,
     store: EvidenceStore | None = None,
 ) -> list[EvidenceQuote]:
-    seen = set(seen_urls or ())
+    seen = ctx.seen_urls
+    seen |= seen_urls or set()
     sources: list[SearchResult] = []
     for q in queries:
         try:
@@ -34,12 +39,10 @@ def search_and_read(
         except (guard.ToolFailed, SearchUnavailable, guard.ToolPermissionError) as exc:
             _note(ctx, "search_skipped", {"query": q.query, "tool": q.tool, "error": str(exc)})
             continue
-        for r in results:
-            if r.url in seen:
-                continue  # already read in this debate; don't pay for it twice
+        for r in results:  # the guard already dropped pages read earlier in this debate
             filled = guard.fill_content(r, ctx)
             if filled is not None:
-                seen.add(filled.url)
+                seen.add(filled.url)  # final URL can differ after a redirect
                 sources.append(filled)
 
     evidence = read_sources(

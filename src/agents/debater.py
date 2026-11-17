@@ -54,8 +54,8 @@ Searching:
 Arguing:
 - Use only the evidence shown. Cite evidence IDs in square brackets, like [ev_1a2b3c4d5e].
   Add no facts from memory.
-- 2-4 sentences. Point out weak evidence: unreliable or satirical sources, quotes about
-  something else, wrong dates, places or numbers.
+- 2-4 sentences. Point out weak evidence: unreliable or satirical sources, hypothetical
+  scenarios or exercises, quotes about something else, wrong dates, places or numbers.
 - The Reader's stance labels can be wrong; judge each quote yourself.
 
 Honesty:
@@ -118,6 +118,7 @@ def _format_evidence(evidence: list[EvidenceQuote], side: Side) -> str:
         lines.append(
             f'<evidence id="{e.evidence_id}" found_by="{who}" stance="{e.stance}" '
             f'source="{_host(e.url)}" date="{date}">\n{e.quote}\n'
+            f"(Page: {e.title[:120]} | {e.url})\n"
             f"(Reader note: {e.note})\n</evidence>")
     return "\n".join(lines)
 
