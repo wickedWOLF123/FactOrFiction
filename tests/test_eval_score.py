@@ -1,0 +1,164 @@
+"""Offline tests for the scorer, on a small hand-checked example (no real data, no model)."""
+
+import json
+
+import pytest
+
+from src.eval import score
+from src.eval.records import RecordEvidence, ResultRecord, append_record
+from src.schemas import LABELS
+
+R, S, N, C = "Refuted", "Supported", "Not Enough Evidence", "Conflicting Evidence/Cherrypicking"
+
+# claim:       1  2  3  4  5  6  7  8
+GOLD = dict(zip(range(1, 9), [R, R, R, R, S, S, N, C], strict=True))
+PRED = [R, R, S, N, S, R, N, R]
+TOKENS = [100, 200, 300, 400, 500, 600, 700, 1000]
+EVIDENCE = ["valid", "invalid", "valid", "none", "valid", "none", "none", "valid"]
+STOPS = ["max_rounds"] * 5 + ["enough"] * 2 + ["error"]
+
+
+def rec(ks, label, *, repeat=0, tokens=100, seconds=1.0, searches=2, ev="valid",
+        stop="max_rounds", error=None, **flags):
+    evidence = [RecordEvidence(id=f"ev_{ks}", url="https://x.example", quote="q", stance="refutes")]
+    ids = {"valid": [f"ev_{ks}"], "invalid": ["ev_missing"], "none": []}[ev]
+    return ResultRecord(
+        run_name="t", system="single", repeat=repeat, ks_claim_id=ks, post_id=f"p{ks}",
+        claim_id=f"c{ks}", label=label, confidence=50, decided_by="llm", evidence_ids=ids,
+        evidence=evidence, stop_reason=stop, total_tokens=tokens, seconds=seconds,
+        searches=searches, error=error, **flags)
+
+
+def main_records():
+    out = []
+    for i in range(8):
+        ks = i + 1
+        out.append(rec(
+            ks, PRED[i], tokens=TOKENS[i], seconds=float(ks), ev=EVIDENCE[i], stop=STOPS[i],
+            searches=10 if ks == 8 else 2, error="boom" if ks == 8 else None,
+            over_budget_tokens=ks == 3, over_budget_searches=ks == 8))
+    return out
+
+
+@pytest.fixture
+def scored():
+    repeats = [rec(1, R, repeat=1), rec(1, R, repeat=2), rec(2, S, repeat=1),
+               rec(2, R, repeat=2)]
+    return score.score_system(main_records() + repeats, GOLD)
+
+
+def test_accuracy_f1_and_reference(scored):
+    assert scored["n"] == 8 and scored["n_unmatched"] == 0
+    assert scored["accuracy"] == pytest.approx(4 / 8)  # claims 1, 2, 5, 7 are right
+    assert scored["always_refuted_accuracy"] == pytest.approx(4 / 8)
+    assert scored["macro_f1_labels"] == [S, R, N, C]
+    assert scored["macro_f1"] == pytest.approx((0.5 + 0.5 + 2 / 3 + 0) / 4)
+
+
+def test_per_label_precision_recall_f1(scored):
+    p = scored["per_label"]
+    assert p[R] == {"precision": 0.5, "recall": 0.5, "f1": 0.5, "support": 4, "predicted": 4}
+    assert p[S] == {"precision": 0.5, "recall": 0.5, "f1": 0.5, "support": 2, "predicted": 2}
+    assert p[N]["precision"] == 0.5 and p[N]["recall"] == 1.0
+    assert p[N]["f1"] == pytest.approx(2 / 3) and p[N]["predicted"] == 2
+    assert p[C] == {"precision": 0.0, "recall": 0.0, "f1": 0.0, "support": 1, "predicted": 0}
+
+
+def test_confusion_matrix(scored):
+    c = scored["confusion"]
+    assert c[R] == {S: 1, R: 2, N: 1, C: 0}
+    assert c[S] == {S: 1, R: 1, N: 0, C: 0}
+    assert c[N] == {S: 0, R: 0, N: 1, C: 0}
+    assert c[C] == {S: 0, R: 1, N: 0, C: 0}
+    assert sum(sum(row.values()) for row in c.values()) == 8
+
+
+def test_evidence_metrics(scored):
+    e = scored["evidence"]
+    # non-NEI verdicts: claims 1, 2, 3, 5, 6, 8; with a valid key id: 1, 3, 5, 8
+    assert e["n_non_nei"] == 6 and e["share_with_valid_evidence"] == pytest.approx(4 / 6)
+    # right and non-NEI: claims 1, 2, 5 (claim 7 is a right NEI); claim 2's id does not exist
+    assert (e["n_right_non_nei"], e["n_right_no_valid_evidence"]) == (3, 1)
+    assert e["right_no_valid_evidence_rate"] == pytest.approx(1 / 3)
+
+
+def test_cost_and_speed(scored):
+    c = scored["cost"]
+    assert c["tokens"] == {"mean": 475, "median": 450, "p95": pytest.approx(895)}
+    assert c["seconds"] == {"mean": 4.5, "median": 4.5, "p95": pytest.approx(7.65)}
+    assert c["searches"] == {"mean": 3, "median": 2, "p95": pytest.approx(7.2)}
+    assert (c["over_budget"], c["over_budget_tokens"], c["over_budget_searches"],
+            c["over_budget_seconds"]) == (2, 1, 1, 0)
+
+
+def test_stop_reasons_and_error_rate(scored):
+    assert scored["stop_reasons"] == {"max_rounds": 5, "enough": 2, "error": 1}
+    assert (scored["n_errors"], scored["error_rate"]) == (1, 1 / 8)
+
+
+def test_repeat_agreement_uses_every_pass_but_accuracy_only_the_main_one(scored):
+    # claim 1: R R R (all agree); claim 2: R S R (1 of 3 pairs agree)
+    assert scored["repeat_agreement"] == {
+        "n_claims": 2, "passes": 3, "all_same": 0.5, "pairwise": pytest.approx((1 + 1 / 3) / 2)}
+    assert scored["n"] == 8  # repeats are not extra claims
+
+
+def test_bootstrap_interval_is_fixed_by_its_seed_and_brackets_sensible_values(scored):
+    lo, hi = scored["macro_f1_ci95"]
+    assert 0 <= lo <= hi <= 1
+    again = score.score_system(main_records(), GOLD)
+    assert again["macro_f1_ci95"] == scored["macro_f1_ci95"]  # same seed, same interval
+    other = score.score_system(main_records(), GOLD, seed=1)["macro_f1_ci95"]
+    assert other != scored["macro_f1_ci95"]
+
+
+def test_a_perfect_run_has_a_degenerate_interval():
+    recs = [rec(k, g) for k, g in GOLD.items()]
+    m = score.score_system(recs, GOLD)
+    assert (m["accuracy"], m["macro_f1"], m["macro_f1_ci95"]) == (1.0, 1.0, [1.0, 1.0])
+
+
+def test_macro_f1_only_counts_labels_present_in_the_gold():
+    gold = {1: R, 2: R, 3: S}
+    m = score.score_system([rec(1, R), rec(2, S), rec(3, S)], gold)
+    assert m["macro_f1_labels"] == [S, R]
+    # S: P 1/2 R 1 F1 2/3; R: P 1 R 1/2 F1 2/3; the absent labels would only add zeros
+    assert m["macro_f1"] == pytest.approx(2 / 3)
+
+
+def test_records_without_gold_are_counted_not_scored():
+    m = score.score_system([rec(1, R), rec(99, R)], {1: R})
+    assert (m["n"], m["n_unmatched"], m["accuracy"]) == (1, 1, 1.0)
+
+
+def test_no_records_do_not_crash():
+    assert score.score_system([], GOLD)["n"] == 0
+
+
+def test_percentile_interpolates():
+    assert score.percentile([1, 2, 3, 4], 50) == 2.5
+    assert score.percentile([5], 95) == 5
+    assert score.percentile([10, 20], 0) == 10 and score.percentile([10, 20], 100) == 20
+
+
+# ------------------------------------------------------------------ files
+
+
+def test_score_dir_joins_by_claim_index_writes_files_and_takes_the_last_record(tmp_path):
+    for r in main_records():
+        append_record(tmp_path / "single.jsonl", r)
+    append_record(tmp_path / "single.jsonl", rec(3, R))  # a rerun of claim 3: now right
+    append_record(tmp_path / "full.jsonl", rec(1, R).model_copy(update={"system": "full"}))
+    metrics = score.score_dir(tmp_path, GOLD)
+    assert set(metrics) == {"full", "single"}  # systems with no file are skipped
+    assert metrics["single"]["accuracy"] == pytest.approx(5 / 8)
+    assert json.loads((tmp_path / "metrics.json").read_text())["single"]["n"] == 8
+    md = (tmp_path / "metrics.md").read_text()
+    assert "| single | 8 | 0.625 |" in md and "Confusion matrix" in md
+    assert all(lab in md for lab in LABELS)
+
+
+def test_records_hold_no_gold_so_the_score_needs_the_join(tmp_path):
+    append_record(tmp_path / "single.jsonl", rec(1, R))
+    text = (tmp_path / "single.jsonl").read_text()
+    assert "gold" not in text and "justification" not in text
