@@ -53,6 +53,9 @@ Step 2: decide each claim (`decisions`, one per claim, in order):
 - Start from the sub-judge's weights and review. Keep its top label unless you have a
   concrete reason to change it: a cross-claim link from step 1, a quote it rated wrongly,
   or weights that do not match its own review. Say so in the reasoning when you change it.
+- If a note says the sub-judge reversed the Reader's stance on key evidence, re-read those
+  quotes against the claim and decide the stance yourself. This counts as a concrete reason
+  to change the label.
 - Only quotes count as evidence. Quotes rated irrelevant or unreliable count for little.
   You may use a quote found for another claim.
 - Labels:
@@ -87,6 +90,13 @@ def build_input(results: list[ClaimResult], refs: EvidenceRefs, post_date: str) 
         ]
         if v.side_label_mismatch:
             lines.append("Note: its stronger side and its top label do not match.")
+        reversed_refs = [
+            refs.ref(e.evidence_id) for e in r.debate.evidence
+            if e.evidence_id in v.key_evidence_ids and e.evidence_id in review
+            and {e.stance, review[e.evidence_id].stance} == {"supports", "refutes"}]
+        if reversed_refs:
+            lines.append("Note: the sub-judge reversed the Reader's stance on key evidence "
+                         f"{', '.join(reversed_refs)}.")
         if r.error:
             lines.append("Note: this claim's debate failed; there is no evidence for it.")
         lines.append("</sub_judge>")
@@ -95,8 +105,9 @@ def build_input(results: list[ClaimResult], refs: EvidenceRefs, post_date: str) 
         for e in r.debate.evidence:
             x = review.get(e.evidence_id)
             rated = (f'relevance="{x.relevance}" stance="{x.stance}" '
-                     f'reliability="{x.reliability}"' if x
-                     else f'relevance="not reviewed" stance="{e.stance}"')
+                     f'reader_stance="{e.stance}" reliability="{x.reliability}"' if x
+                     else f'relevance="not reviewed" stance="{e.stance}" '
+                          f'reader_stance="{e.stance}"')
             date = e.published_date.isoformat() if e.published_date else "unknown"
             note = x.note if x else e.note
             lines.append(
