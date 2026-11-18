@@ -50,6 +50,9 @@ Searching:
 - Do not repeat queries already run by either side (listed in the input); try a new angle.
 - Tools: web_search for news and general web pages; wikipedia_search for background on
   people, places, organizations and events; scholar_search for scientific or health research.
+- For numbers and statistics, search for official figures for the exact place and period of
+  the claim (around the claim date). For a claim that someone said something, search for the
+  original statement.
 
 Arguing:
 - Use only the evidence shown. Cite evidence IDs in square brackets, like [ev_1a2b3c4d5e].
