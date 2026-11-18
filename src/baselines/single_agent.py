@@ -198,11 +198,18 @@ Step 1: weigh the evidence.
 - Only quotes count as evidence. Add no facts from memory.
 - relevance: is a quote about THIS claim's specific who, what, when, where and numbers? A
   quote about a similar event, another year or another person is partial or irrelevant.
+- numbers: a claim that says "about", "approximately", "around" or uses a round number is
+  confirmed by a figure close to it (within about 10%). "Fewer than 7 million" or "6.96
+  million" confirms "about 7 million"; "63 million" does not confirm "45 million". Only a
+  clearly different figure contradicts it.
 - reliability: satire or parody sites, known fake-news sites and anonymous posts are
   unreliable, and so is a quote that only repeats the claim without checking it. So is
   anything that is not about real events: hypothetical scenarios, drills, exercises and
   simulations (the page title, URL and note often show this).
 - Weigh quality over quantity: one direct, reliable quote beats several partial ones.
+- Several independent, reliable sources that agree with the claim outweigh one source that
+  differs. One differing figure alone is not enough for Refuted: choose Supported, or
+  Conflicting if the differing source is at least as reliable as the agreeing ones.
 
 Step 2: explain in 2-4 sentences (`reasoning`), citing evidence IDs like [ev_1a2b3c4d5e].
 

@@ -1,9 +1,11 @@
 """Score a run: join its records to the AVeriTeC gold labels and compute the metrics.
 
-    uv run python -m src.eval.score --run-name main
+    uv run python -m src.eval.score --run-name main [--exclude-run NAME]
 
 Reads data/eval/runs/<run_name>/<system>.jsonl, writes metrics.json and metrics.md next to
 them. The gold labels are joined here, by ks_claim_id; records never contain them.
+--exclude-run NAME drops every claim that appears in data/eval/runs/NAME/*.jsonl (for example
+claims used to tune the prompts) and writes metrics_excl_NAME.json / .md instead.
 
 Per system (accuracy, F1 and the cost numbers use the main pass, repeat 0):
   * accuracy; macro-F1 over the labels present in the gold, with a 95% bootstrap CI (claims
@@ -206,26 +208,48 @@ def load_run(run_dir: Path | str) -> dict[str, list[ResultRecord]]:
             if (run_dir / f"{s}.jsonl").exists()}
 
 
-def score_dir(run_dir: Path | str, gold: dict[int, str]) -> dict:
-    """Score a run folder and write metrics.json and metrics.md into it."""
+def excluded_claims(exclude_dir: Path | str) -> set[int]:
+    """Every ks_claim_id that appears in any *.jsonl file of another run folder."""
+    return {key[1] for f in Path(exclude_dir).glob("*.jsonl") for key in load_records(f)}
+
+
+def score_dir(run_dir: Path | str, gold: dict[int, str], *,
+              exclude_dir: Path | str | None = None) -> dict:
+    """Score a run folder and write metrics.json and metrics.md into it. With `exclude_dir`,
+    claims found in that run are dropped (all passes) and the files are named
+    metrics_excl_<run name>.json / .md, so the normal files are not overwritten."""
     run_dir = Path(run_dir)
-    metrics = score_run(load_run(run_dir), gold)
-    (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=1))
-    (run_dir / "metrics.md").write_text(to_markdown(metrics))
+    by_system = load_run(run_dir)
+    suffix = ""
+    if exclude_dir is not None:
+        drop = excluded_claims(exclude_dir)
+        by_system = {s: [r for r in recs if r.ks_claim_id not in drop]
+                     for s, recs in by_system.items()}
+        suffix = f"_excl_{Path(exclude_dir).name}"
+    metrics = score_run(by_system, gold)
+    (run_dir / f"metrics{suffix}.json").write_text(json.dumps(metrics, indent=1))
+    (run_dir / f"metrics{suffix}.md").write_text(to_markdown(metrics))
     return metrics
 
 
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--run-name", required=True)
+    p.add_argument("--exclude-run", metavar="NAME",
+                   help="drop the claims found in data/eval/runs/NAME/*.jsonl; writes "
+                        "metrics_excl_NAME.json and .md instead of the normal files")
     args = p.parse_args(argv)
     run_dir = RUNS_DIR / args.run_name
     if not run_dir.exists():
         raise SystemExit(f"{run_dir} not found")
+    exclude_dir = RUNS_DIR / args.exclude_run if args.exclude_run else None
+    if exclude_dir is not None and not exclude_dir.exists():
+        raise SystemExit(f"{exclude_dir} not found")
     gold = {it.ks_claim_id: it.gold.label for it in load_averitec()}
-    score_dir(run_dir, gold)
-    print((run_dir / "metrics.md").read_text())
-    print(f"Wrote {run_dir / 'metrics.json'} and {run_dir / 'metrics.md'}")
+    score_dir(run_dir, gold, exclude_dir=exclude_dir)
+    suffix = f"_excl_{args.exclude_run}" if args.exclude_run else ""
+    print((run_dir / f"metrics{suffix}.md").read_text())
+    print(f"Wrote {run_dir / f'metrics{suffix}.json'} and {run_dir / f'metrics{suffix}.md'}")
 
 
 if __name__ == "__main__":

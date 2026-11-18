@@ -162,3 +162,65 @@ def test_records_hold_no_gold_so_the_score_needs_the_join(tmp_path):
     append_record(tmp_path / "single.jsonl", rec(1, R))
     text = (tmp_path / "single.jsonl").read_text()
     assert "gold" not in text and "justification" not in text
+
+
+def _write_run(path, records):
+    for r in records:
+        append_record(path / f"{r.system}.jsonl", r)
+
+
+def test_exclude_run_drops_the_claims_of_the_other_run_and_writes_separate_files(tmp_path):
+    run, other = tmp_path / "main", tmp_path / "tuning"
+    run.mkdir()
+    other.mkdir()
+    _write_run(run, main_records() + [rec(1, R, repeat=1)])
+    # the excluded run has claims 3 and 4 (in two different system files)
+    append_record(other / "single.jsonl", rec(3, R))
+    append_record(other / "full.jsonl", rec(4, R).model_copy(update={"system": "full"}))
+    assert score.excluded_claims(other) == {3, 4}
+
+    default = score.score_dir(run, GOLD)
+    default_files = {f: (run / f).read_text() for f in ("metrics.json", "metrics.md")}
+    excl = score.score_dir(run, GOLD, exclude_dir=other)
+
+    assert default["single"]["n"] == 8 and excl["single"]["n"] == 6
+    # kept claims 1,2,5,6,7,8: preds R,R,S,R,N,R vs gold R,R,S,S,N,C -> 4 right
+    assert excl["single"]["accuracy"] == pytest.approx(4 / 6)
+    assert excl["single"]["repeat_agreement"]["n_claims"] == 1  # claim 1's repeat is kept
+    assert (run / "metrics_excl_tuning.json").exists() and (run / "metrics_excl_tuning.md").exists()
+    assert json.loads((run / "metrics_excl_tuning.json").read_text())["single"]["n"] == 6
+    # the normal files are untouched by the excluded scoring
+    assert {f: (run / f).read_text() for f in default_files} == default_files
+
+
+def test_exclude_run_drops_every_pass_of_an_excluded_claim(tmp_path):
+    run, other = tmp_path / "main", tmp_path / "tuning"
+    run.mkdir()
+    other.mkdir()
+    _write_run(run, [rec(1, R), rec(1, R, repeat=1), rec(2, R)])
+    append_record(other / "single.jsonl", rec(1, R))
+    excl = score.score_dir(run, GOLD, exclude_dir=other)
+    assert excl["single"]["n"] == 1 and excl["single"]["repeat_agreement"] is None
+
+
+def test_default_scoring_is_unchanged_without_exclude(tmp_path):
+    _write_run(tmp_path, main_records())
+    score.score_dir(tmp_path, GOLD)
+    assert sorted(p.name for p in tmp_path.glob("metrics*")) == ["metrics.json", "metrics.md"]
+
+
+def test_cli_exclude_run(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(score, "RUNS_DIR", tmp_path)
+    monkeypatch.setattr(score, "load_averitec", lambda: [
+        type("It", (), {"ks_claim_id": k, "gold": type("G", (), {"label": g})()})()
+        for k, g in GOLD.items()])
+    (tmp_path / "main").mkdir()
+    (tmp_path / "tune").mkdir()
+    _write_run(tmp_path / "main", main_records())
+    append_record(tmp_path / "tune" / "single.jsonl", rec(1, R))
+    score.main(["--run-name", "main", "--exclude-run", "tune"])
+    assert (tmp_path / "main" / "metrics_excl_tune.md").exists()
+    assert not (tmp_path / "main" / "metrics.md").exists()
+    assert "metrics_excl_tune.json" in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        score.main(["--run-name", "main", "--exclude-run", "missing"])
