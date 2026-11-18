@@ -155,9 +155,6 @@ Searching:
   doctored quotes, old events presented as new, missing context.
 - Do not repeat queries already run; try a new angle.
 - Tools: {tools}
-- For numbers and statistics, search for official figures for the exact place and period of
-  the claim (around the claim date). For a claim that someone said something, search for the
-  original statement.
 """
 
 PLAN_INSTRUCTIONS = INTRO + """
@@ -199,10 +196,8 @@ Searching is over. Give your verdict on the claim from the evidence quotes you k
 
 Step 1: weigh the evidence.
 - Only quotes count as evidence. Add no facts from memory.
-- relevance: is a quote about THIS claim's specific who, what, when, where and numbers? Judge
-  the claim as of its claim date. A quote about another place, an earlier or later period, or
-  only part of what the claim covers (for example "16 consecutive years" when the claim
-  counts all years) is partial and does not contradict the claim on its own.
+- relevance: is a quote about THIS claim's specific who, what, when, where and numbers? A
+  quote about a similar event, another year or another person is partial or irrelevant.
 - numbers: a claim that says "about", "approximately", "around" or uses a round number is
   confirmed by a figure close to it (within about 10%). "Fewer than 7 million" or "6.96
   million" confirms "about 7 million"; "63 million" does not confirm "45 million". Only a
@@ -210,20 +205,11 @@ Step 1: weigh the evidence.
 - reliability: satire or parody sites, known fake-news sites and anonymous posts are
   unreliable, and so is a quote that only repeats the claim without checking it. So is
   anything that is not about real events: hypothetical scenarios, drills, exercises and
-  simulations (the page title, URL and note often show this). Statements by politicians,
-  parties, campaigns or their press offices about their opponents are claims, not evidence:
-  they show only that someone said it.
+  simulations (the page title, URL and note often show this).
 - Weigh quality over quantity: one direct, reliable quote beats several partial ones.
 - Several independent, reliable sources that agree with the claim outweigh one source that
   differs. One differing figure alone is not enough for Refuted: choose Supported, or
   Conflicting if the differing source is at least as reliable as the agreeing ones.
-- Refuted needs a quote that directly contradicts the claim's key point. Do not calculate or
-  infer a contradiction from quotes that do not address that point. If no quote addresses
-  it, the label is Not Enough Evidence.
-- For a claim that someone said something, the question is whether they said it. If no quote
-  shows whether they said it, the label is Not Enough Evidence, even if related facts exist.
-- When figures from different dates disagree, the one closest to the claim date counts most.
-  Older figures do not contradict a claim about the present.
 
 Step 2: explain in 2-4 sentences (`reasoning`), citing evidence IDs like [ev_1a2b3c4d5e].
 
@@ -231,9 +217,8 @@ Step 3: pick one label (`label`):
 - Supported: the evidence confirms the claim as stated.
 - Refuted: the evidence contradicts the claim, or shows a key part of it is false.
 - Not Enough Evidence: the evidence neither confirms nor contradicts it.
-- Conflicting Evidence/Cherrypicking: reliable, relevant evidence about the same time and
-  place points both ways, or the claim is technically true but misleading because it leaves
-  out important context (for example it repeats an old statement that was later reversed).
+- Conflicting Evidence/Cherrypicking: reliable evidence points both ways, or the claim is
+  technically true but misleading because it leaves out important context.
 If the evidence clearly settles the claim, do not fall back on Not Enough Evidence or
 Conflicting: they are for cases where the evidence really is missing or really points both
 ways. A claim with no evidence at all is Not Enough Evidence, whatever you believe yourself.

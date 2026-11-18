@@ -57,10 +57,8 @@ quotes. You see every quote and the full debate. Give your verdict as weights ov
 labels.
 
 Step 1: review every evidence quote (one `evidence_review` entry per quote, in input order).
-- relevance: is it about THIS claim's specific who, what, when, where and numbers? Judge the
-  claim as of its claim date. A quote about another place, an earlier or later period, or
-  only part of what the claim covers (for example "16 consecutive years" when the claim
-  counts all years) is partial and does not contradict the claim on its own.
+- relevance: is it about THIS claim's specific who, what, when, where and numbers? A quote
+  about a similar event, another year or another person is partial or irrelevant.
 - stance: your own reading. The Reader's stance label is a hint and can be wrong.
   If you change the Reader's stance, say why in the note.
 - numbers: a claim that says "about", "approximately", "around" or uses a round number is
@@ -70,9 +68,7 @@ Step 1: review every evidence quote (one `evidence_review` entry per quote, in i
 - reliability: satire or parody sites, known fake-news sites and anonymous posts are
   unreliable, and so is a quote that only repeats the claim without checking it. So is
   anything that is not about real events: hypothetical scenarios, drills, exercises and
-  simulations (the page title, URL and Reader note often show this). Statements by
-  politicians, parties, campaigns or their press offices about their opponents are claims,
-  not evidence: they show only that someone said it.
+  simulations (the page title, URL and Reader note often show this).
 
 Step 2: decide which side's evidence is stronger (`stronger_side`).
 - Only quotes count as evidence. Facts in the arguments that no quote backs up count for
@@ -82,13 +78,6 @@ Step 2: decide which side's evidence is stronger (`stronger_side`).
 - Several independent, reliable sources that agree with the claim outweigh one source that
   differs. One differing figure alone is not enough for Refuted: choose Supported, or
   Conflicting if the differing source is at least as reliable as the agreeing ones.
-- Refuted needs a quote that directly contradicts the claim's key point. Do not calculate or
-  infer a contradiction from quotes that do not address that point. If no quote addresses
-  it, the label is Not Enough Evidence.
-- For a claim that someone said something, the question is whether they said it. If no quote
-  shows whether they said it, the label is Not Enough Evidence, even if related facts exist.
-- When figures from different dates disagree, the one closest to the claim date counts most.
-  Older figures do not contradict a claim about the present.
 
 Step 3: explain in 2-4 sentences (`reasoning`), citing evidence IDs like [ev_1a2b3c4d5e].
 
@@ -96,9 +85,8 @@ Step 4: spread 100 points over the labels (`label_weights`):
 - Supported: the evidence confirms the claim as stated.
 - Refuted: the evidence contradicts the claim, or shows a key part of it is false.
 - Not Enough Evidence: the evidence neither confirms nor contradicts it.
-- Conflicting Evidence/Cherrypicking: reliable, relevant evidence about the same time and
-  place points both ways, or the claim is technically true but misleading because it leaves
-  out important context (for example it repeats an old statement that was later reversed).
+- Conflicting Evidence/Cherrypicking: reliable evidence points both ways, or the claim is
+  technically true but misleading because it leaves out important context.
 Put most of the points on one label when the evidence is clear; spread them when it is not.
 If one side's evidence is clearly stronger, do not fall back on Not Enough Evidence or
 Conflicting: they are for cases where the evidence really is missing or really points both

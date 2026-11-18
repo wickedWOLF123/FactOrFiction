@@ -57,72 +57,27 @@ def test_sub_judge_prompt_has_new_rules():
     assert "One differing figure alone is not enough for Refuted" in text
 
 
-def flat(text):
-    return " ".join(text.split())
-
-
-# rules shared by the sub-judge, the single agent's verdict prompt (and the main judge's labels)
-SHARED_RULES = [
-    "Judge the claim as of its claim date.",
-    '(for example "16 consecutive years" when the claim counts all years) is partial and does '
-    "not contradict the claim on its own.",
-    "Statements by politicians, parties, campaigns or their press offices about their "
-    "opponents are claims, not evidence: they show only that someone said it.",
-    "Refuted needs a quote that directly contradicts the claim's key point. Do not calculate "
-    "or infer a contradiction from quotes that do not address that point. If no quote "
-    "addresses it, the label is Not Enough Evidence.",
-    "For a claim that someone said something, the question is whether they said it. If no "
-    "quote shows whether they said it, the label is Not Enough Evidence, even if related "
-    "facts exist.",
-    "When figures from different dates disagree, the one closest to the claim date counts "
-    "most. Older figures do not contradict a claim about the present.",
-]
-CONFLICTING = (
-    "Conflicting Evidence/Cherrypicking: reliable, relevant evidence about the same time and "
-    "place points both ways, or the claim is technically true but misleading because it "
-    "leaves out important context (for example it repeats an old statement that was later "
-    "reversed).")
-SEARCH_RULE = (
-    "For numbers and statistics, search for official figures for the exact place and period "
-    "of the claim (around the claim date). For a claim that someone said something, search "
-    "for the original statement.")
-
-
-def test_sub_judge_prompt_has_evidence_rules():
-    text = flat(sj.INSTRUCTIONS)
-    for rule in SHARED_RULES + [CONFLICTING]:
-        assert rule in text
-
-
-def test_single_agent_prompts_have_the_same_rules():
+def test_number_and_source_agreement_rules_in_both_prompts():
     from src.baselines import single_agent as sa
-    verdict = flat(sa.VERDICT_INSTRUCTIONS)
-    for rule in SHARED_RULES + [CONFLICTING]:
-        assert rule in verdict
-    assert "within about 10%" in verdict
-    assert "Several independent, reliable sources that agree with the claim outweigh" in verdict
-    assert SEARCH_RULE in flat(sa.SEARCH_RULES)
-    assert SEARCH_RULE in flat(sa.PLAN_INSTRUCTIONS)
+    rules = [
+        'numbers: a claim that says "about", "approximately", "around" or uses a round number '
+        "is confirmed by a figure close to it (within about 10%). \"Fewer than 7 million\" or "
+        '"6.96 million" confirms "about 7 million"; "63 million" does not confirm "45 '
+        'million". Only a clearly different figure contradicts it.',
+        "Several independent, reliable sources that agree with the claim outweigh one source "
+        "that differs. One differing figure alone is not enough for Refuted: choose "
+        "Supported, or Conflicting if the differing source is at least as reliable as the "
+        "agreeing ones.",
+    ]
+    for prompt in (sj.INSTRUCTIONS, sa.VERDICT_INSTRUCTIONS):
+        text = " ".join(prompt.split())
+        for rule in rules:
+            assert rule in text
 
 
-def test_debater_prompt_has_search_rule():
-    from src.agents import debater
-    for side in ("supporter", "skeptic"):
-        assert SEARCH_RULE in flat(debater.instructions_for(side))
-
-
-def test_main_judge_prompt_rules():
-    text = flat(mj.INSTRUCTIONS)
-    assert ("If a note says the sub-judge reversed or upgraded the Reader's stance on key "
-            "evidence, re-read those quotes against the claim and decide the stance "
-            "yourself. This counts as a concrete reason to change the label.") in text
-    assert ("Apply the same evidence rules as the sub-judge: quotes about another place or "
-            "period, partisan statements about opponents and inferred contradictions count "
-            "for little.") in text
-    assert ("Do not move a clear sub-judge label to Conflicting or Not Enough Evidence just "
-            "because some quotes disagree. Conflicting needs reliable, relevant quotes on "
-            "both sides about the same time and place.") in text
-    assert CONFLICTING.replace("Conflicting Evidence/Cherrypicking: ", "") in text
+def test_main_judge_prompt_has_reversal_rule():
+    assert "reversed the Reader's stance on key evidence, re-read" in mj.INSTRUCTIONS
+    assert "concrete reason" in mj.INSTRUCTIONS
 
 
 def test_main_input_shows_reader_stance():
@@ -137,7 +92,7 @@ def test_reversal_note_on_key_evidence_both_directions():
     assert "Note: the sub-judge reversed the Reader's stance on key evidence E1, E2." in text
 
 
-def test_no_reversal_note_for_context_changes():
+def test_no_note_for_context_changes():
     text = main_input(RESULT(["context", "supports"], ["supports", "context"], key=[0, 1]))
     assert "reversed" not in text
 
@@ -145,18 +100,3 @@ def test_no_reversal_note_for_context_changes():
 def test_no_note_for_non_key_quotes():
     text = main_input(RESULT(["supports", "supports"], ["supports", "refutes"], key=[0]))
     assert "reversed" not in text
-    text = main_input(RESULT(["context", "context"], ["supports", "refutes"], key=[]))
-    assert "upgraded" not in text
-
-
-def test_upgrade_note_for_context_to_supports_or_refutes_on_key_evidence():
-    text = main_input(RESULT(["context", "context", "context", "supports"],
-                             ["supports", "refutes", "context", "context"], key=[0, 1, 2, 3]))
-    assert ('Note: the sub-judge upgraded Reader "context" quotes to key evidence E1, E2; '
-            "check they really address the claim.") in text
-    assert "reversed" not in text  # context -> supports/refutes is an upgrade, not a reversal
-
-
-def test_upgrade_note_skips_non_key_quotes():
-    text = main_input(RESULT(["context", "context"], ["supports", "refutes"], key=[1]))
-    assert "key evidence E2;" in text and "E1" not in text.split("check they")[0]

@@ -53,23 +53,17 @@ Step 2: decide each claim (`decisions`, one per claim, in order):
 - Start from the sub-judge's weights and review. Keep its top label unless you have a
   concrete reason to change it: a cross-claim link from step 1, a quote it rated wrongly,
   or weights that do not match its own review. Say so in the reasoning when you change it.
-- If a note says the sub-judge reversed or upgraded the Reader's stance on key evidence,
-  re-read those quotes against the claim and decide the stance yourself. This counts as a
-  concrete reason to change the label.
+- If a note says the sub-judge reversed the Reader's stance on key evidence, re-read those
+  quotes against the claim and decide the stance yourself. This counts as a concrete reason
+  to change the label.
 - Only quotes count as evidence. Quotes rated irrelevant or unreliable count for little.
   You may use a quote found for another claim.
-- Apply the same evidence rules as the sub-judge: quotes about another place or period,
-  partisan statements about opponents and inferred contradictions count for little.
-- Do not move a clear sub-judge label to Conflicting or Not Enough Evidence just because
-  some quotes disagree. Conflicting needs reliable, relevant quotes on both sides about the
-  same time and place.
 - Labels:
   Supported: the evidence confirms the claim as stated.
   Refuted: the evidence contradicts the claim, or shows a key part of it is false.
   Not Enough Evidence: the evidence neither confirms nor contradicts it.
-  Conflicting Evidence/Cherrypicking: reliable, relevant evidence about the same time and
-  place points both ways, or the claim is technically true but misleading because it leaves
-  out important context (for example it repeats an old statement that was later reversed).
+  Conflicting Evidence/Cherrypicking: reliable evidence points both ways, or the claim is
+  technically true but misleading because it leaves out important context.
 - If one side's evidence is clearly stronger, do not fall back on Not Enough Evidence or
   Conflicting. A claim with no evidence at all is Not Enough Evidence, whatever you
   believe yourself.
@@ -103,13 +97,6 @@ def build_input(results: list[ClaimResult], refs: EvidenceRefs, post_date: str) 
         if reversed_refs:
             lines.append("Note: the sub-judge reversed the Reader's stance on key evidence "
                          f"{', '.join(reversed_refs)}.")
-        upgraded_refs = [
-            refs.ref(e.evidence_id) for e in r.debate.evidence
-            if e.evidence_id in v.key_evidence_ids and e.evidence_id in review
-            and e.stance == "context" and review[e.evidence_id].stance in ("supports", "refutes")]
-        if upgraded_refs:
-            lines.append('Note: the sub-judge upgraded Reader "context" quotes to key evidence '
-                         f"{', '.join(upgraded_refs)}; check they really address the claim.")
         if r.error:
             lines.append("Note: this claim's debate failed; there is no evidence for it.")
         lines.append("</sub_judge>")
