@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import os
 import sqlite3
+import threading
 from array import array
 from functools import lru_cache
 from pathlib import Path
@@ -24,6 +25,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 LOCAL_MODEL = "BAAI/bge-small-en-v1.5"
 # bge models retrieve better when the QUERY (not the passage) carries this instruction.
 BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
+
+# One lock for the whole module. embed() holds it around everything that touches the model or
+# the cache (including _cache() and _st_model(), which are only called from there), so with
+# several worker threads only one model and one SQLite connection are ever made per process
+# and cache writes never overlap.
+_LOCK = threading.Lock()
 
 
 def backend() -> str:
@@ -56,7 +63,7 @@ def dot(a: list[float], b: list[float]) -> float:
 class _Cache:
     def __init__(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(path, timeout=10, check_same_thread=False)
+        self.conn = sqlite3.connect(path, timeout=60, check_same_thread=False)
         self.conn.execute("CREATE TABLE IF NOT EXISTS emb (key TEXT PRIMARY KEY, vec BLOB)")
 
     def get_many(self, keys: list[str]) -> dict[str, list[float]]:
@@ -76,7 +83,7 @@ class _Cache:
 
 
 @lru_cache(maxsize=4)
-def _cache(path: str) -> _Cache:
+def _cache(path: str) -> _Cache:  # call with _LOCK held
     return _Cache(Path(path))
 
 
@@ -88,7 +95,7 @@ def _cache_path() -> str:
 
 
 @lru_cache(maxsize=1)
-def _st_model():
+def _st_model():  # call with _LOCK held
     from sentence_transformers import SentenceTransformer
     return SentenceTransformer(LOCAL_MODEL)
 
@@ -114,15 +121,17 @@ def embed(texts: list[str], *, is_query: bool = False, be: str | None = None) ->
         texts = [BGE_QUERY_PREFIX + t for t in texts]
     tag = f"{be}:{model_name(be)}:"
     keys = [tag + hashlib.sha1(t.encode("utf-8")).hexdigest() for t in texts]
-    cache = _cache(_cache_path())
-    found = cache.get_many(list(set(keys)))
-    missing = list(dict.fromkeys(t for t, k in zip(texts, keys, strict=True) if k not in found))
-    if missing:
-        new = {}
-        for i in range(0, len(missing), 64):
-            batch = missing[i:i + 64]
-            for t, v in zip(batch, _embed_raw(batch, be), strict=True):
-                new[tag + hashlib.sha1(t.encode("utf-8")).hexdigest()] = v
-        cache.put_many(new)
-        found.update(new)
-    return [found[k] for k in keys]
+    with _LOCK:  # cache read, embedding and cache write happen one thread at a time
+        cache = _cache(_cache_path())
+        found = cache.get_many(list(set(keys)))
+        missing = list(dict.fromkeys(
+            t for t, k in zip(texts, keys, strict=True) if k not in found))
+        if missing:
+            new = {}
+            for i in range(0, len(missing), 64):
+                batch = missing[i:i + 64]
+                for t, v in zip(batch, _embed_raw(batch, be), strict=True):
+                    new[tag + hashlib.sha1(t.encode("utf-8")).hexdigest()] = v
+            cache.put_many(new)
+            found.update(new)
+        return [found[k] for k in keys]

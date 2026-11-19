@@ -6,8 +6,13 @@ retrieved from that claim's knowledge store, grouped back into pages, plus one S
 """
 
 import json
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -95,6 +100,48 @@ def test_embedding_cache_hits(monkeypatch, tmp_path):
     assert calls == [["hello world", "foo"], ["new"]]  # second call only embeds the new text
     assert a[0] == pytest.approx(b[1], abs=1e-6)  # cache stores float32
     assert abs(sum(x * x for x in a[0]) - 1) < 1e-5
+
+
+def test_many_threads_make_one_model_and_one_cache_connection(monkeypatch, tmp_path):
+    """Workers that call embed() at the same time must not each build their own model and
+    SQLite connection (that made 'database is locked' errors in scored runs)."""
+    monkeypatch.setenv("EMBED_CACHE", str(tmp_path / "e.db"))
+    made = {"models": 0, "caches": 0}
+
+    class FakeModel:
+        def __init__(self, name):
+            made["models"] += 1
+            time.sleep(0.05)  # a slow load, so racing threads overlap
+
+        def encode(self, texts, **kw):
+            return fake_embedder(texts, False)
+
+    class CountingCache(embeddings._Cache):
+        def __init__(self, path):
+            made["caches"] += 1
+            time.sleep(0.05)
+            super().__init__(path)
+
+    monkeypatch.setitem(sys.modules, "sentence_transformers",
+                        SimpleNamespace(SentenceTransformer=FakeModel))
+    monkeypatch.setattr(embeddings, "_Cache", CountingCache)
+    embeddings._st_model.cache_clear()
+    embeddings._cache.cache_clear()
+    try:
+        start = threading.Barrier(12)
+
+        def work(i):
+            start.wait()
+            return embeddings.embed([f"text {i % 4}", f"other {i}"], be="local")
+
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            out = list(pool.map(work, range(12)))
+        assert made == {"models": 1, "caches": 1}
+        assert all(len(vecs) == 2 for vecs in out)
+        assert out[0][0] == pytest.approx(out[4][0], abs=1e-6)  # same text, same vector
+    finally:
+        embeddings._st_model.cache_clear()
+        embeddings._cache.cache_clear()  # drop the connection to the temporary database
 
 
 def test_embeddings_none_backend_raises():

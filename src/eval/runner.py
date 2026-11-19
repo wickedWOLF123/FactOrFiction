@@ -21,7 +21,9 @@ between batches. Files under data/eval/runs/<run_name>/ (data/ is gitignored):
                                                            --retry-errors replaced
 
 Resume: a (system, claim, repeat) that already has a record is skipped; --retry-errors reruns
-the ones whose record has an error. --repeat N runs the repeat passes 1..N (default: only the
+the ones whose record has an error; --retry-tool-failures reruns the ones whose trace has a
+"search_skipped" event (a search tool failed and the search was skipped). Both keep the old
+trace as .err<N>.jsonl. --repeat N runs the repeat passes 1..N (default: only the
 main pass 0). The repeat slice is a stratified 50 of the 200 claims (seed 0).
 """
 
@@ -249,13 +251,32 @@ def keep_failed_trace(trace: Path) -> Path | None:
     return trace.rename(kept)
 
 
+def count_skipped_searches(trace: Path) -> int:
+    """How many "search_skipped" events a trace file holds (0 if the file is missing)."""
+    if not trace.exists():
+        return 0
+    n = 0
+    for line in trace.read_text(encoding="utf-8").splitlines():
+        try:
+            n += json.loads(line).get("event") == "search_skipped"
+        except (json.JSONDecodeError, AttributeError):
+            continue  # a torn or non-event line is not a skipped search
+    return n
+
+
 def run_system(system: str, items: list[EvalItem], cfg: RunConfig, *,
-               retry_errors: bool = False, workers: int = 1) -> list[ResultRecord]:
+               retry_errors: bool = False, retry_tool_failures: bool = False,
+               workers: int = 1) -> list[ResultRecord]:
     """Run `system` on `items` (pass `cfg.repeat`), skipping finished claims. Returns the
-    records made now."""
+    records made now. A finished claim is rerun when `retry_errors` and its record has an
+    error, or when `retry_tool_failures` and its trace has a skipped search."""
     path = cfg.out_dir / f"{system}.jsonl"
     records = load_records(path)
-    done = {key for key, rec in records.items() if not (retry_errors and rec.error)}
+
+    def failed(key: tuple[str, int, int], rec: ResultRecord) -> bool:
+        return bool((retry_errors and rec.error) or (
+            retry_tool_failures and count_skipped_searches(cfg.trace_file(key[0], key[1]))))
+    done = {key for key, rec in records.items() if not failed(key, rec)}
     todo = [it for it in sorted(items, key=lambda it: it.ks_claim_id)
             if (system, it.ks_claim_id, cfg.repeat) not in done]
     for it in todo:  # a failed run's trace is kept, not overwritten by its retry
@@ -266,11 +287,13 @@ def run_system(system: str, items: list[EvalItem], cfg: RunConfig, *,
 
     def one(item: EvalItem) -> None:
         rec = SYSTEMS[system](item, cfg)
+        skipped = count_skipped_searches(cfg.trace_file(system, item.ks_claim_id))
         with lock:
             append_record(path, rec)
             made.append(rec)
             print(f"[{system} r{rec.repeat}] claim {rec.ks_claim_id}: {rec.label} "
                   f"({rec.stop_reason}, {rec.total_tokens:,} tokens, {rec.seconds}s)"
+                  f"{f', {skipped} skipped searches' if skipped else ''}"
                   f"{' ERROR ' + rec.error if rec.error else ''}", flush=True)
 
     for start in range(0, len(todo), BATCH):
@@ -337,6 +360,8 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--limit", type=int, default=None, help="only the first N claims")
     p.add_argument("--run-name", required=True)
     p.add_argument("--retry-errors", action="store_true")
+    p.add_argument("--retry-tool-failures", action="store_true",
+                   help="rerun finished claims whose trace has a search_skipped event")
     p.add_argument("--workers", type=int, default=1, help="claims at the same time (default 1)")
     args = p.parse_args(argv)
 
@@ -344,7 +369,8 @@ def main(argv: list[str] | None = None) -> None:
     cfg = RunConfig(run_name=args.run_name, out_dir=RUNS_DIR / args.run_name)
     invocation = {"time": datetime.now().isoformat(timespec="seconds"), "system": args.system,
                   "slice": args.slice_, "repeat": args.repeat, "limit": args.limit,
-                  "retry_errors": args.retry_errors, "workers": args.workers}
+                  "retry_errors": args.retry_errors,
+                  "retry_tool_failures": args.retry_tool_failures, "workers": args.workers}
     manifest = write_manifest(cfg, items, repeat_slice(items, REPEAT_SLICE), invocation)
 
     chosen = set(manifest["repeat_slice"]) if args.slice_ == "repeat50" else None
@@ -354,7 +380,8 @@ def main(argv: list[str] | None = None) -> None:
     print(f"{args.system}: {len(selected)} claims x passes {passes} -> {cfg.out_dir}")
     for repeat in passes:
         run_system(args.system, selected, replace(cfg, repeat=repeat),
-                   retry_errors=args.retry_errors, workers=args.workers)
+                   retry_errors=args.retry_errors,
+                   retry_tool_failures=args.retry_tool_failures, workers=args.workers)
 
 
 if __name__ == "__main__":

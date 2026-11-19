@@ -361,6 +361,53 @@ def test_retry_errors_keeps_the_failed_runs_trace_as_err_n(world, monkeypatch):
     assert len(list(traces.iterdir())) == 3  # no trace was deleted, no extra one made
 
 
+def _trace_system(skipped_ids):
+    """A fake system: each claim writes a trace; the claims in `skipped_ids` have a
+    search_skipped event in it."""
+    ran = []
+
+    def system(item, cfg):
+        trace = cfg.trace_file("single", item.ks_claim_id)
+        trace.parent.mkdir(parents=True, exist_ok=True)
+        lines = [{"event": "llm_call", "run_id": "r"}]
+        if item.ks_claim_id in skipped_ids:
+            lines.append({"event": "search_skipped", "run_id": "r", "status": "error"})
+        trace.write_text("".join(json.dumps(x) + "\n" for x in lines))
+        ran.append(item.ks_claim_id)
+        return _record(item, cfg)
+    return system, ran
+
+
+def test_retry_tool_failures_reruns_a_claim_with_skipped_searches_and_skips_a_clean_one(
+        world, monkeypatch):
+    system, ran = _trace_system({93})
+    monkeypatch.setitem(runner.SYSTEMS, "single", system)
+    items = make_items(2, [86, 93])
+    run_system("single", items, world.cfg)
+    assert ran == [86, 93]
+
+    assert run_system("single", items, world.cfg) == []  # off by default: nothing reruns
+    system2, ran2 = _trace_system(set())  # the rerun of 93 has no tool failure this time
+    monkeypatch.setitem(runner.SYSTEMS, "single", system2)
+    again = run_system("single", items, world.cfg, retry_tool_failures=True)
+    assert [r.ks_claim_id for r in again] == [93] and ran2 == [93]  # 86 was clean
+    traces = world.cfg.out_dir / "traces"
+    assert sorted(p.name for p in traces.iterdir()) == [
+        "single_86_r0.jsonl", "single_93_r0.err1.jsonl", "single_93_r0.jsonl"]
+    assert "search_skipped" in (traces / "single_93_r0.err1.jsonl").read_text()  # old trace kept
+    assert run_system("single", items, world.cfg, retry_tool_failures=True) == []  # now clean
+
+
+def test_the_claim_line_counts_skipped_searches_only_when_there_are_some(
+        world, monkeypatch, capsys):
+    system, _ = _trace_system({93})
+    monkeypatch.setitem(runner.SYSTEMS, "single", system)
+    run_system("single", make_items(2, [86, 93]), world.cfg)
+    lines = capsys.readouterr().out.splitlines()
+    assert "skipped searches" not in next(x for x in lines if "claim 86" in x)
+    assert "1 skipped searches" in next(x for x in lines if "claim 93" in x)
+
+
 def test_a_first_run_or_a_resume_renames_nothing(world, monkeypatch):
     def system(item, cfg):
         trace = cfg.trace_file("single", item.ks_claim_id)
