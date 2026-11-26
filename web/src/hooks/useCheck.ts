@@ -1,0 +1,48 @@
+import { useCallback, useEffect, useState } from 'react'
+import { api } from '../api/client'
+import type { CheckRun, ProgressEvent } from '../api/types'
+
+/** One check, with live progress events while it runs. */
+export function useCheck(id: string) {
+  const [run, setRun] = useState<CheckRun | null>(null)
+  const [events, setEvents] = useState<ProgressEvent[]>([])
+  const [error, setError] = useState<string | null>(null)
+  const [generation, setGeneration] = useState(0)
+
+  useEffect(() => {
+    let cancelled = false
+    let stop = () => {}
+    api
+      .getCheck(id)
+      .then((first) => {
+        if (cancelled) return
+        setError(null)
+        setRun(first)
+        if (first.status !== 'running') return
+        setEvents([])
+        stop = api.watchCheck(id, (event) => {
+          if (cancelled) return
+          setEvents((prev) => [...prev, event])
+          if (event.event === 'claims')
+            setRun((prev) => (prev ? { ...prev, claims: (event.data.claims as CheckRun['claims']) ?? prev.claims } : prev))
+          if (event.event === 'run_status') {
+            stop()
+            api.getCheck(id).then((done) => !cancelled && setRun(done))
+          }
+        })
+      })
+      .catch((e: unknown) => !cancelled && setError(e instanceof Error ? e.message : String(e)))
+    return () => {
+      cancelled = true
+      stop()
+    }
+  }, [id, generation])
+
+  /** Use a run the API just returned (e.g. after a review); watch it again if it runs. */
+  const update = useCallback((next: CheckRun) => {
+    setRun(next)
+    if (next.status === 'running') setGeneration((g) => g + 1)
+  }, [])
+
+  return { run, events, error, update }
+}

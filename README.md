@@ -32,4 +32,13 @@ src/
   app/         Telegram bot, human review queue
 configs/       budgets.yaml (frozen after pilot)
 traces/        JSONL run traces (gitignored)
+web/           React + Tailwind front end (see web/README.md)
 ```
+
+## Web app
+
+```bash
+cd web && npm install && npm run dev    # http://localhost:5173, demo data, no keys needed
+```
+
+Details, settings and the API contract for the backend: [web/README.md](web/README.md).
