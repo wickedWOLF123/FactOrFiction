@@ -40,7 +40,7 @@ export function ClaimCard({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="text-sm font-bold text-stone-500 sm:sr-only">Claim {n}</span>
             <LabelBadge label={row.label} />
-            {final && (
+            {final && final.decided_by !== 'rule' && (
               <span className="flex items-center gap-2 text-sm text-stone-600">
                 How sure
                 <span className="w-20">

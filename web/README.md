@@ -7,40 +7,61 @@ human-review queue.
 
 ## Run it
 
-Needs Node 20+ (tested with Node 22).
+Needs Node 20+ (tested with Node 22). Run `npm install` in `web/` once.
+
+### Demo mode (no backend, no keys)
 
 ```bash
-cd web
-npm install
 npm run dev        # http://localhost:5173
 ```
 
-It starts in **demo mode**: no Python backend, no API keys. Results come from recorded example
-runs in `src/api/fixtures/`, played back as live progress (about 15 seconds per check). The
-verdicts follow the team's smoke runs (`traces/smoke_*.md`); the quotes and debate text were
-written for the demo and are not real fact-checks. Any other text gets a "Couldn't verify"
-result. Demo checks are kept in the browser's localStorage; History has a "Reset demo data"
-button.
+Replays four **real checks, recorded from the pipeline and not edited** (`src/api/recorded/`),
+sped up to about 15 seconds. Answers, quotes and sources are what the pipeline produced, mistakes
+included. It never checks anything itself: any other message is refused. Changing a label in a
+demo review swaps the label but does not rewrite the explanation. Demo runs are kept in
+localStorage; History has "Reset demo data".
 
-Other scripts: `npm run build` (type-check + production build), `npm run lint` (oxlint),
-`npm run preview` (serve the build).
+### Real mode
 
-## Settings
+Two terminals:
 
-Copy `.env.example` to `.env.local` to change them. Nothing secret goes here: it all ends up in
-the browser.
+```bash
+uv run python -m src.app.api     # from the repo root: the API on http://127.0.0.1:8000
+npm run dev:api                  # from web/: the UI on http://localhost:5173
+```
 
-| Variable | Default | |
-|---|---|---|
-| `VITE_USE_MOCK` | `true` | `false` calls the Python API at `/api` (proxied to `localhost:8000`) |
-| `VITE_MOCK_SPEED` | `1` | demo playback speed; `3` = three times faster |
+(Without uv on your PATH, use `.venv/Scripts/python -m src.app.api` on Windows or
+`.venv/bin/python -m src.app.api` elsewhere.)
+
+The API reads the root `.env`:
+
+- `OPENAI_API_KEY`, `OPENAI_BASE_URL` (the gateway's https:// address) and `REAL_MODEL` (in the
+  form the gateway expects). Do not write `None`; leave a setting out instead.
+- `TAVILY_API_KEY` for web search (without it: Wikipedia only).
+- `LOCAL_SEARCH` is ignored: the app always searches the live web.
+- With `LANGSMITH_TRACING=true` every message people paste is also sent to LangSmith. Set it to
+  `false` unless you want that; the home page says which one is on.
+
+One check takes one to three minutes and, for a two-claim post, about 110-135k tokens and 16
+searches with `gpt-5-nano` (Nov 2026).
+
+Other scripts: `npm run build` (type-check + production build), `npm run lint` (oxlint).
+
+## Limits of the prototype
+
+- **No login.** The API listens on localhost only, and anyone who can reach it can use the review
+  form. Add authentication before putting it on a network.
+- Finished checks are saved in `data/web_runs/` and survive a restart. A check that is running or
+  waiting for review when the server stops is marked Failed (the graph's checkpoints are in
+  memory).
+- Two checks run at once; more wait in line, up to ten.
 
 ## Screens
 
 | Route | What |
 |---|---|
 | `/` | Paste a message (optional post date), try an example, recent checks |
-| `/checks/:id` | Live progress while running; then the verdict, the message with each claim highlighted, claim cards (debate, judges, all quotes), links between claims, full report, quality checks, run stats, activity log. If the gate held it back: the review form (approve, change labels, reject) |
+| `/checks/:id` | Live progress; then the verdict, the message with each claim highlighted, claim cards (debate, judges, all quotes), links between claims, full report, quality checks, run stats, activity log. The review form if the gate held it back. If nothing could be checked (AI or search down): a "was not checked" page instead of an answer |
 | `/review` | Checks waiting for a human reviewer, with the gate's reasons |
 | `/history` | Every check, filter by status, search |
 
@@ -49,12 +70,12 @@ the browser.
 ```
 src/
   api/
-    types.ts        TypeScript copies of src/schemas.py (+ the web API's CheckRun contract)
-    client.ts       the Api interface; picks mock or HTTP from VITE_USE_MOCK
-    http.ts         client for the Python API (phase 6; endpoints listed at the top)
-    mock.ts         in-browser fake backend (localStorage)
-    mockTimeline.ts turns a finished run back into the progress events the pipeline emits
-    fixtures/       demo runs, built from short specs by build.ts
+    types.ts        TypeScript copies of src/schemas.py + the web API's own types
+    client.ts       the Api interface; picks demo or HTTP from VITE_USE_MOCK
+    http.ts         client for the Python API
+    mock.ts         demo mode: replays recordings, keeps runs in localStorage
+    recorded/       recorded checks, made with scripts/export_demo_run.py
+    examples.ts     the example messages on the home page
   lib/
     rules.ts        code rules copied from the pipeline (overall label, headlines, budgets)
     progress.ts     progress events -> steps, per-claim status, activity feed
@@ -65,11 +86,19 @@ src/
   hooks/            useCheck (one run + live events), useChecks (the list)
 ```
 
-## Connecting the real pipeline (phase 6)
+Change a model in `src/schemas.py`? Update `types.ts` too.
 
-The UI only talks to `src/api/client.ts`. The FastAPI wrapper has to serve the endpoints listed
-in `src/api/http.ts` and return `CheckRun` objects as defined in `src/api/types.ts`. Progress
-comes from the pipeline's own trace events (`node_start`/`node_end` from `@traced`,
-`debate_turn`, `tool_call`, `sub_judge`, ...) streamed over server-sent events, plus two the API
-adds: `claims` (after the Claim Finder) and `run_status` (last event). The human-review step maps
-to `run_post(review=...)`: the API's reviewer callback waits until `POST /review` arrives.
+## The API
+
+`src/app/api.py` lists the endpoints; `src/app/runs.py` runs the checks. Both only watch the
+pipeline from outside, so the graph and agents are unchanged. Progress events are the pipeline's
+own trace events over server-sent events (error texts removed), plus `claims` (after the Claim
+Finder) and `run_status` (last event). Tests: `tests/test_web_api.py`.
+
+To record a new demo check, run it in real mode, then:
+
+```bash
+uv run python scripts/export_demo_run.py data/web_runs/run_<id>.json <name>
+```
+
+and add the name to `src/api/recorded/index.ts` and the message to `src/api/examples.ts`.

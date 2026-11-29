@@ -1,0 +1,4533 @@
+{
+ "check": {
+  "id": "run_203b5cdae2",
+  "post": {
+   "post_id": "post_d941ede2ea",
+   "text": "Vaccines cause autism. The 1998 study that first claimed this link was later retracted by The Lancet.",
+   "claim_date": null,
+   "source": "live",
+   "ks_claim_id": null
+  },
+  "status": "needs_review",
+  "created_at": "2026-11-29T06:06:58.910532+00:00",
+  "finished_at": null,
+  "claims": [
+   {
+    "claim_id": "clm_8c8b189d29",
+    "post_id": "post_d941ede2ea",
+    "text": "Vaccines cause autism.",
+    "original_span": "Vaccines cause autism.",
+    "claim_date": null,
+    "rank": 0
+   },
+   {
+    "claim_id": "clm_90cd93d047",
+    "post_id": "post_d941ede2ea",
+    "text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+    "original_span": "The 1998 study that first claimed this link was later retracted by The Lancet.",
+    "claim_date": null,
+    "rank": 1
+   }
+  ],
+  "result": {
+   "claims": [
+    {
+     "claim_id": "clm_8c8b189d29",
+     "post_id": "post_d941ede2ea",
+     "text": "Vaccines cause autism.",
+     "original_span": "Vaccines cause autism.",
+     "claim_date": null,
+     "rank": 0
+    },
+    {
+     "claim_id": "clm_90cd93d047",
+     "post_id": "post_d941ede2ea",
+     "text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+     "original_span": "The 1998 study that first claimed this link was later retracted by The Lancet.",
+     "claim_date": null,
+     "rank": 1
+    }
+   ],
+   "skipped": [],
+   "claim_results": [
+    {
+     "claim": {
+      "claim_id": "clm_8c8b189d29",
+      "post_id": "post_d941ede2ea",
+      "text": "Vaccines cause autism.",
+      "original_span": "Vaccines cause autism.",
+      "claim_date": null,
+      "rank": 0
+     },
+     "debate": {
+      "claim_id": "clm_8c8b189d29",
+      "claim_text": "Vaccines cause autism.",
+      "turns": [
+       {
+        "side": "supporter",
+        "round": 1,
+        "phase": "opening",
+        "argument": "I expect to find robust epidemiological studies and authoritative reviews showing no causal link between vaccines and autism, but I will search for any early or fringe claims to evaluate them against the full body of evidence. My plan is to identify direct studies on vaccine exposure and autism risk, and then compare them to high-quality meta-analyses and statements from major health authorities. I will challenge any sources that misrepresent data or rely on discredited methods, while clearly distinguishing correlation from causation.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "vaccines autism link meta-analysis",
+          "purpose": "find comprehensive analyses of vaccine autism connection"
+         },
+         {
+          "tool": "web_search",
+          "query": "MMR vaccine autism Wakefield retraction",
+          "purpose": "identify the Wakefield study issues and official retractions"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 4
+       },
+       {
+        "side": "skeptic",
+        "round": 1,
+        "phase": "opening",
+        "argument": "The claim that vaccines cause autism is not supported by broad scientific agreement; numerous large studies have found no link between vaccines and autism. I expect to find systematic reviews and public health analyses from major health organizations confirming no causal relationship, and I will scrutinize any sensational claims for methodological flaws or misinterpretation. In particular, I will check the origins of the autism/MMR claim and whether any retractions or corrections affect its credibility.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "vaccines autism link debunked meta-analysis",
+          "purpose": "Find meta-analyses and reviews showing no link between vaccines and autism."
+         },
+         {
+          "tool": "web_search",
+          "query": "MMR vaccine autism myth origin",
+          "purpose": "Trace the origin and credibility of the autism/MMR claim."
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 6
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "Opening round established the claim; in rebuttal I reiterate that the totality of high-quality epidemiological work finds no causal link between vaccines and autism. Meta-analyses pooling case-control and cohort studies conclude vaccines are not associated with autism or autism spectrum disorders [ev_2487667bf9]. Independent reviews and public-health bodies—including analyses of MMR and other vaccines—also find no evidence of causation, and note that early concerns were not substantiated by robust data [ev_cddc87f0af][ev_8ff661feff][ev_68d28a34aa]. Skeptic sources that claim a persistent link tend to rely on outdated, misinterpreted, or non-causal reasoning; they do not overturn the large, convergent body of evidence from multiple continents, study designs, and time frames [ev_d78bf0da9][ev_32454d9abb][ev_247ebefa7f] . I will also counter any framing that implies a single study can overturn the consensus by pointing to the consistency across meta-analyses and official health authority statements cited above.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "systematic reviews vaccines autism no link",
+          "purpose": "find high quality reviews showing no causal link between vaccines and autism"
+         },
+         {
+          "tool": "web_search",
+          "query": "MMR vaccine autism Wakefield retraction latest analysis",
+          "purpose": "check current status of Wakefield claim and retractions"
+         }
+        ],
+        "targets": [
+         "ev_32454d9abb",
+         "ev_247ebefa7f",
+         "ev_e7884029f4"
+        ],
+        "concede": false,
+        "n_evidence_found": 5
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "The broad scientific consensus is that vaccines do not cause autism, and multiple large studies and reputable health organizations support this. However, several strong-support sources already cited rely on general statements or summaries rather than primary data, and a few are dated or institutional pages that summarize findings without showing methods. The strongest counter-evidence comes from high-quality meta-analyses and major health agencies confirming no causal link [ev_2487667bf9, ev_cddc87f0af, ev_8ff661feff, ev_68d28a34aa, ev_d78bf0da9c]. Any remaining claim should be evaluated for methodological flaws, confounding factors, or misinterpretation of correlation as causation. I will focus on verifying the robustness of the meta-analyses and the origins of the contested Wakefield-linked hypothesis, to ensure the claim isn’t supported by weak or cherry-picked evidence.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "MMR autism Wakefield retraction critique",
+          "purpose": "Evaluate critiques of the Wakefield claim and the origins of the MMR-autism link."
+         },
+         {
+          "tool": "web_search",
+          "query": "cohort studies vaccines autism quality limitations",
+          "purpose": "Examine potential limitations in major vaccine autism studies."
+         }
+        ],
+        "targets": [
+         "ev_2487667bf9",
+         "ev_cddc87f0af",
+         "ev_8ff661feff",
+         "ev_68d28a34aa"
+        ],
+        "concede": false,
+        "n_evidence_found": 5
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "closing",
+        "argument": "The totality of high-quality evidence shows no causal link between vaccines and autism. Meta-analyses pooling case-control and cohort studies find vaccines are not associated with autism or autism spectrum disorder [ev_2487667bf9]. Independent reviews and public-health analyses of MMR and other vaccines likewise find no demonstrateable causation, and early concerns have not held up under robust data [ev_cddc87f0af][ev_8ff661feff][ev_68d28a34aa]. Where skeptics point to older studies or disputed papers, those sources have been retracted or debunked, and subsequent large-scale studies have found no increased autism risk (e.g., Lancet paper retraction and follow-up cohort studies) [ev_c2c6aa5353][ev_d2b7b04536][ev_d2e0bdc7f8]. In short, the preponderance of reliable evidence supports no causal role for vaccines in causing autism; hence the claim is not supported by the data available to date.",
+        "queries": [],
+        "targets": [
+         "ev_32454d9abb",
+         "ev_247ebefa7f",
+         "ev_fb5b8a58ae",
+         "ev_78af071bf2",
+         "ev_e7884029f4",
+         "ev_d2e0bdc7f8",
+         "ev_d2b7b04536",
+         "ev_c2c6aa5353"
+        ],
+        "concede": false,
+        "n_evidence_found": 0
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "closing",
+        "argument": "The total body of high-quality research consistently finds no causal link between vaccines and autism. Meta-analyses of case-control and cohort studies conclude no association between vaccination and autism or ASD [ev_2487667bf9]. Multiple independent reviews and major health outlets note the original claims were based on flawed or fraudulent work (Wakefield) and the Lancet paper was retracted, underscoring that early alarms did not reflect robust evidence [ev_c2c6aa5353][ev_f304a75a65][ev_d2e0bdc7f8]. Some public-facing pages state the conclusion outright, but they rest on summaries of the same robust literature; the strongest, primary signals come from large-scale studies and official bodies (no evidence of causation across continents and study designs) [ev_2487667bf9][ev_68d28a34aa][ev_8ff661feff]. Given the convergence of meta-analytic results and authoritative statements, the claim that vaccines cause autism is unsupported by the current evidence base; any residual concerns typically reflect misinterpretation or outdated sources rather than solid data [ev_32454d9abb][ev_d78bf0da9].",
+        "queries": [],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 0
+       }
+      ],
+      "evidence": [
+       {
+        "evidence_id": "ev_2487667bf9",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Findings of this meta-analysis suggest that vaccinations are not associated with the development of autism or autism spectrum disorder.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24814559",
+        "title": "Vaccines are not associated with autism: an evidence-based meta-analysis of case-control and cohort studies.",
+        "published_date": "2014-05-09",
+        "stance": "refutes",
+        "note": "Meta-analysis conclusion showing no link between vaccines and autism.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "vaccines autism link meta-analysis",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:51.225266Z"
+       },
+       {
+        "evidence_id": "ev_cddc87f0af",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Almost immediately afterward, epidemiological studies were conducted and published, refuting the posited link between MMR vaccination and autism.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032",
+        "title": "The MMR vaccine and autism: Sensation, refutation, retraction, and fraud",
+        "published_date": "2011-01-01",
+        "stance": "refutes",
+        "note": "Describes subsequent refutations of the Wakefield-linked hypothesis.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "MMR vaccine autism Wakefield retraction",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:51.225266Z"
+       },
+       {
+        "evidence_id": "ev_8ff661feff",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Vaccines do not cause autism.",
+        "url": "https://www.autismspeaks.org/do-vaccines-cause-autism",
+        "title": "Do vaccines cause autism? | Autism Speaks",
+        "published_date": "2024-11-15",
+        "stance": "refutes",
+        "note": "Autism Speaks summary of research finding no causal link.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "vaccines autism link meta-analysis",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:51.225266Z"
+       },
+       {
+        "evidence_id": "ev_68d28a34aa",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "The results showed no link between vaccination and autism or autism spectrum disorder.",
+        "url": "https://www.gavi.org/vaccineswork/can-mmr-vaccines-cause-autism",
+        "title": "Can MMR vaccines cause autism?",
+        "published_date": "2025-09-10",
+        "stance": "refutes",
+        "note": "GAVI summary of large studies finding no association between vaccines (including MMR) and autism.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "vaccines autism link meta-analysis",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:51.225266Z"
+       },
+       {
+        "evidence_id": "ev_d78bf0da9c",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Despite the overwhelming data demonstrating that there is no link between vaccines and autism, many parents are hesitant to immunize their children because of the alleged association.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8694782",
+        "title": "The myth of vaccination and autism spectrum",
+        "published_date": "2021-12-22",
+        "stance": "refutes",
+        "note": "Acknowledges the mainstream scientific stance that vaccines do not cause autism; illustrates the claim being challenged.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "vaccines autism link debunked meta-analysis",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:55.777498Z"
+       },
+       {
+        "evidence_id": "ev_32454d9abb",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Numerous, well-designed studies conducted in multiple ways by various researchers on multiple continents evaluating hundreds of thousands of children have not revealed any evidence to suggest that vaccines cause autism.",
+        "url": "https://www.chop.edu/vaccine-education-center/vaccine-safety/vaccines-and-other-conditions/autism",
+        "title": "Vaccines and autism | Children's Hospital of Philadelphia",
+        "published_date": "2026-11-09",
+        "stance": "refutes",
+        "note": "Direct statement that broad research has found no link between vaccines and autism.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "vaccines autism link debunked meta-analysis",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:55.789778Z"
+       },
+       {
+        "evidence_id": "ev_247ebefa7f",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "The MMR vaccine does not cause autism.",
+        "url": "https://www.uptownpediatrics.com/blog/mmr-vaccine-autism-myth",
+        "title": "MMR Vaccine and Autism: Busting the Myth with the Evidence | Uptown Pediatrics NYC",
+        "published_date": "2026-10-25",
+        "stance": "refutes",
+        "note": "Concise assertion targeting a specific vaccine (MMR) implicated in the myth.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "MMR vaccine autism myth origin",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:55.789778Z"
+       },
+       {
+        "evidence_id": "ev_c866307ec0",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Autism is not caused by vaccines—but vaccine hesitancy can have life-threatening consequences.",
+        "url": "https://vaccinateyourfamily.org/the-truth-about-autism-and-vaccines",
+        "title": "The Truth About Autism and Vaccines - Vaccinate Your Family",
+        "published_date": "2025-03-26",
+        "stance": "refutes",
+        "note": "Cities the non-causal relationship while warning about harms of misinformation.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "MMR vaccine autism myth origin",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:55.789778Z"
+       },
+       {
+        "evidence_id": "ev_78af071bf2",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Vaccines do not cause autism.",
+        "url": "https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/health-programs-services/immunizations/autism-myth/vaccines-autism-myth-en.pdf",
+        "title": "Vaccines & Autism: Unraveling the Myth",
+        "published_date": null,
+        "stance": "refutes",
+        "note": "Clear, direct refutation commonly used in public-facing guidance.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "MMR vaccine autism myth origin",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:55.789778Z"
+       },
+       {
+        "evidence_id": "ev_e7884029f4",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Vaccines do not cause Autism Pursuant to the Data Quality Act (DQA), which requires federal agencies to ensure the quality, objectivity, utility, and integrity of information they disseminate to the public, this webpage has been updated because the statement \"Vaccines do not cause autism\" is not an evidence-based claim.",
+        "url": "https://www.cdc.gov/vaccine-safety/about/autism.html",
+        "title": "Autism and Vaccines | Vaccine Safety | CDC",
+        "published_date": "2026-07-22",
+        "stance": "context",
+        "note": "Describes a contradictory framing about evidence basis; not a straightforward factual assertion about causation.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "vaccines autism link debunked meta-analysis",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:55.789778Z"
+       },
+       {
+        "evidence_id": "ev_dda9f19e41",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "The scientific consensus remains clear: vaccines do not cause ASD.",
+        "url": "https://www.amsterdamumc.org/en/research/institutes/amsterdam-institute-for-immunology-and-infectious-diseases/news/no-solid-evidence-linking-vaccines-to-autism-spectrum-disorder",
+        "title": "No Solid Evidence Linking Vaccines to Autism Spectrum Disorder | Amsterdam UMC",
+        "published_date": "2026-01-27",
+        "stance": "refutes",
+        "note": "Direct statement asserting no causal link between vaccines and autism from Amsterdam UMC.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "systematic reviews vaccines autism no link",
+        "rebuts": [
+         "ev_32454d9abb",
+         "ev_247ebefa7f",
+         "ev_e7884029f4"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:10.308917Z"
+       },
+       {
+        "evidence_id": "ev_87cf2b7f19",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Vaccines don't cause autism or developmental delays.",
+        "url": "https://www.healthychildren.org/English/safety-prevention/immunizations/Pages/vaccine-studies-examine-the-evidence.aspx",
+        "title": "Vaccine Safety: Examine the Evidence - HealthyChildren.org",
+        "published_date": "2026-04-03",
+        "stance": "refutes",
+        "note": "Clear, concise claim that vaccines do not cause autism; from HealthyChildren.org.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "MMR vaccine autism Wakefield retraction latest analysis",
+        "rebuts": [
+         "ev_32454d9abb",
+         "ev_247ebefa7f",
+         "ev_e7884029f4"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:10.308917Z"
+       },
+       {
+        "evidence_id": "ev_c1dff6bd88",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "None has shown that vaccines cause autism.",
+        "url": "https://www.immunize.org/clinical/a-z/evidence-vaccines-unrelated-autism",
+        "title": "Evidence Shows Vaccines Unrelated to Autism",
+        "published_date": null,
+        "stance": "refutes",
+        "note": "Immunize.org summary stating no evidence that vaccines cause autism.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "systematic reviews vaccines autism no link",
+        "rebuts": [
+         "ev_32454d9abb",
+         "ev_247ebefa7f",
+         "ev_e7884029f4"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:10.308917Z"
+       },
+       {
+        "evidence_id": "ev_f304a75a65",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "The Lancet article deliberately misrepresented the medical histories of the 12 children whose cases it described.",
+        "url": "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+        "title": "Report says 1998 vaccine-autism study was fraud | CIDRAP",
+        "published_date": "2011-01-06",
+        "stance": "context",
+        "note": "CIDRAP report about fraud surrounding the original Wakefield Lancet paper; provides context on origins of autism-vaccine claims.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "MMR vaccine autism Wakefield retraction latest analysis",
+        "rebuts": [
+         "ev_32454d9abb",
+         "ev_247ebefa7f",
+         "ev_e7884029f4"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:10.308917Z"
+       },
+       {
+        "evidence_id": "ev_198ad2b8ea",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "The Lancet report triggered a decline in MMR vaccine uptake in many countries and a widespread belief that the vaccine causes autism, though numerous subsequent studies have found otherwise.",
+        "url": "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+        "title": "Report says 1998 vaccine-autism study was fraud | CIDRAP",
+        "published_date": "2011-01-06",
+        "stance": "refutes",
+        "note": "CIDRAP summary showing that initial alarm was not supported by later evidence.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "MMR vaccine autism Wakefield retraction latest analysis",
+        "rebuts": [
+         "ev_32454d9abb",
+         "ev_247ebefa7f",
+         "ev_e7884029f4"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:10.308917Z"
+       },
+       {
+        "evidence_id": "ev_c2c6aa5353",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "Twelve years after publishing a landmark study that turned tens of thousands of parents around the world against the measles, mumps and rubella (MMR) vaccine because of an implied link between vaccinations and autism, The Lancet has retracted the paper.",
+        "url": "https://www.cmaj.ca/content/182/4/e199",
+        "title": "Lancet retracts 12-year-old article linking autism to MMR vaccines | CMAJ",
+        "published_date": "2010-03-08",
+        "stance": "refutes",
+        "note": "CMAJ reports the Lancet paper—the study at the center of the autism-vaccine link—was retracted, undermining the claimed link.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "MMR autism Wakefield retraction critique",
+        "rebuts": [
+         "ev_2487667bf9",
+         "ev_cddc87f0af",
+         "ev_8ff661feff",
+         "ev_68d28a34aa"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:09.158133Z"
+       },
+       {
+        "evidence_id": "ev_d2b7b04536",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "even though observational studies have not been able to identify an increased risk for autism after MMR vaccination.",
+        "url": "https://www.acpjournals.org/doi/10.7326/M18-2101",
+        "title": "Measles, Mumps, Rubella Vaccination and Autism: A Nationwide Cohort Study: Annals of Internal Medicine: Vol 170, No 8",
+        "published_date": "2019-09-03",
+        "stance": "context",
+        "note": "Summarizes that multiple observational studies found no increased autism risk after MMR vaccination.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "cohort studies vaccines autism quality limitations",
+        "rebuts": [
+         "ev_2487667bf9",
+         "ev_cddc87f0af",
+         "ev_8ff661feff",
+         "ev_68d28a34aa"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:09.158133Z"
+       },
+       {
+        "evidence_id": "ev_fb5b8a58ae",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "no causal link exists between vaccines and autism spectrum disorders (ASD).",
+        "url": "https://www.who.int/news/item/11-12-2025-who-expert-group-s-new-analysis-reaffirms-there-is-no-link-between-vaccines-and-autism",
+        "title": "WHO expert group’s new analysis reaffirms there is no link between vaccines and autism",
+        "published_date": "2025-12-11",
+        "stance": "context",
+        "note": "WHO expert analysis states there is no causal link between vaccines and autism.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "cohort studies vaccines autism quality limitations",
+        "rebuts": [
+         "ev_2487667bf9",
+         "ev_cddc87f0af",
+         "ev_8ff661feff",
+         "ev_68d28a34aa"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:09.158133Z"
+       },
+       {
+        "evidence_id": "ev_b48812209e",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "The committee notes several factors that limit acceptance at this time of the hypothesis that vaccines cause autism.",
+        "url": "https://www.nationalacademies.org/read/10997/chapter/3",
+        "title": "Read \"Immunization Safety Review: Vaccines and Autism\" at NAP.edu",
+        "published_date": null,
+        "stance": "context",
+        "note": "IOM report acknowledges limitations in evidence for a vaccine-autism causal link.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "cohort studies vaccines autism quality limitations",
+        "rebuts": [
+         "ev_2487667bf9",
+         "ev_cddc87f0af",
+         "ev_8ff661feff",
+         "ev_68d28a34aa"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:09.158133Z"
+       },
+       {
+        "evidence_id": "ev_d2e0bdc7f8",
+        "claim_id": "clm_8c8b189d29",
+        "claim_text": "Vaccines cause autism.",
+        "quote": "The Lancet paper has of course been retracted, but for far narrower misconduct than is now apparent.",
+        "url": "https://www.bmj.com/content/342/bmj.c7452",
+        "title": "Wakefield’s article linking MMR vaccine and autism was fraudulent | The BMJ",
+        "published_date": "2011-01-06",
+        "stance": "context",
+        "note": "BMJ piece notes the retraction occurred for broader issues than the scientific claim, framing the context of Wakefield's work.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "MMR autism Wakefield retraction critique",
+        "rebuts": [
+         "ev_2487667bf9",
+         "ev_cddc87f0af",
+         "ev_8ff661feff",
+         "ev_68d28a34aa"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:09.158133Z"
+       }
+      ],
+      "stop_reason": "max_rounds",
+      "rounds_completed": 2
+     },
+     "sub_verdict": {
+      "claim_id": "clm_8c8b189d29",
+      "claim_text": "Vaccines cause autism.",
+      "evidence_review": [
+       {
+        "evidence_id": "ev_2487667bf9",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Meta-analysis finds vaccines are not associated with autism."
+       },
+       {
+        "evidence_id": "ev_cddc87f0af",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Epidemiological studies refute the link between MMR vaccination and autism."
+       },
+       {
+        "evidence_id": "ev_8ff661feff",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Autism Speaks states vaccines do not cause autism."
+       },
+       {
+        "evidence_id": "ev_68d28a34aa",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "GAVI summarizes no association between vaccines and autism."
+       },
+       {
+        "evidence_id": "ev_d78bf0da9c",
+        "relevance": "partial",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "Acknowledges mainstream view and notes ongoing hesitancy; provides context rather than direct data."
+       },
+       {
+        "evidence_id": "ev_32454d9abb",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "CHOP page states extensive research finds no evidence that vaccines cause autism."
+       },
+       {
+        "evidence_id": "ev_247ebefa7f",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Uptown Pediatrics asserts MMR vaccine does not cause autism."
+       },
+       {
+        "evidence_id": "ev_c866307ec0",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "HealthyChildren.org states vaccines do not cause autism."
+       },
+       {
+        "evidence_id": "ev_78af071bf2",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "King County public guidance: vaccines do not cause autism."
+       },
+       {
+        "evidence_id": "ev_e7884029f4",
+        "relevance": "partial",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "CDC page notes framing around evidence basis; not a straightforward causal claim."
+       },
+       {
+        "evidence_id": "ev_dda9f19e41",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Amsterdam UMC: consensus no link between vaccines and ASD."
+       },
+       {
+        "evidence_id": "ev_87cf2b7f19",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "HealthyChildren statement: vaccines don’t cause autism or developmental delays."
+       },
+       {
+        "evidence_id": "ev_c1dff6bd88",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Immunize.org: none has shown vaccines cause autism."
+       },
+       {
+        "evidence_id": "ev_f304a75a65",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "CIDRAP discusses Wakefield-era fraud and misrepresentation; supports no causal link."
+       },
+       {
+        "evidence_id": "ev_198ad2b8ea",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "CIDRAP notes later studies found no increased risk after MMR."
+       },
+       {
+        "evidence_id": "ev_c2c6aa5353",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "CMAJ reports Lancet paper was retracted, undermining the claimed link."
+       },
+       {
+        "evidence_id": "ev_d2b7b04536",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Annals of Internal Medicine: nationwide cohort found no increased autism risk after MMR."
+       },
+       {
+        "evidence_id": "ev_fb5b8a58ae",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "WHO: no causal link between vaccines and autism."
+       },
+       {
+        "evidence_id": "ev_b48812209e",
+        "relevance": "partial",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "NAP/National Academies notes limitations in accepting vaccine-autism hypothesis; provides nuance."
+       },
+       {
+        "evidence_id": "ev_d2e0bdc7f8",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "BMJ: Wakefield paper retraction contextualizes fraud; supports narrowing to non-causal conclusions."
+       }
+      ],
+      "stronger_side": "supporter",
+      "reasoning": "Across the 20 quotes, the vast majority explicitly state or imply no causal link between vaccines and autism (e.g., ev_2487667bf9, ev_cddc87f0af, ev_8ff661feff, ev_68d28a34aa, ev_dda9f19e41, ev_87cf2b7f19, ev_c1dff6bd88, ev_f304a75a65, ev_198ad2b8ea, ev_c2c6aa5353, ev_d2b7b04536, ev_d2e0bdc7f8). A few entries provide contextual nuance (ev_d78bf0da9c, ev_e7884029f4, ev_b48812209e) but do not establish causation. The Lancet Wakefield-related items, while historically central, have been retracted or challenged (ev_c2c6aa5353, ev_d2e0bdc7f8), which further weakens any causal claim. Overall, the evidence favors the claim being false. [ev_2487667bf9][ev_cddc87f0af][ev_8ff661feff][ev_68d28a34aa][ev_c2c6aa5353][ev_d2e0bdc7f8]",
+      "weights": {
+       "Supported": 85,
+       "Refuted": 0,
+       "Not Enough Evidence": 10,
+       "Conflicting Evidence/Cherrypicking": 5
+      },
+      "top_label": "Supported",
+      "key_evidence_ids": [
+       "ev_2487667bf9",
+       "ev_c2c6aa5353",
+       "ev_d2e0bdc7f8"
+      ],
+      "side_label_mismatch": false,
+      "decided_by": "llm",
+      "stop_reason": "max_rounds"
+     },
+     "tokens": 61100,
+     "seconds": 78.1,
+     "error": null
+    },
+    {
+     "claim": {
+      "claim_id": "clm_90cd93d047",
+      "post_id": "post_d941ede2ea",
+      "text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+      "original_span": "The 1998 study that first claimed this link was later retracted by The Lancet.",
+      "claim_date": null,
+      "rank": 1
+     },
+     "debate": {
+      "claim_id": "clm_90cd93d047",
+      "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+      "turns": [
+       {
+        "side": "supporter",
+        "round": 1,
+        "phase": "opening",
+        "argument": "I expect to find a formal retraction by The Lancet of the 1998 Wakefield study linking vaccines to autism, and contemporaneous reporting about the reasons and outcome (ethical concerns, discrediting of data, and Wakefield's actions). This should clarify whether the claim is true and show the timeline from publication to retraction.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "Lancet retracted 1998 Wakefield study autism",
+          "purpose": "Find a formal retraction by The Lancet and the context"
+         },
+         {
+          "tool": "web_search",
+          "query": "Lancet retraction 2010 autism Wakefield",
+          "purpose": "Locate authoritative reporting on the retraction and timeline"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 3
+       },
+       {
+        "side": "skeptic",
+        "round": 1,
+        "phase": "opening",
+        "argument": "The claim is partially true but misleading. The Lancet did retract the 1998 Wakefield paper in 2010, but the retraction did not prove vaccines do not cause autism. The retraction focused on ethical and data issues in the study, not a definitive endorsement that vaccines have no link. Interpreting the event as a blanket validation that vaccines never cause autism ignores the nuance and ongoing debate about causality and study quality.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "Lancet retraction 2010 Wakefield 1998 paper autism",
+          "purpose": "Find the Lancet’s 2010 retraction notice and what it says about the 1998 study and vaccines/autism link"
+         },
+         {
+          "tool": "web_search",
+          "query": "Wakefield 1998 MMR autism retraction details",
+          "purpose": "Get details on why the paper was retracted and what the text claims"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 1
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "The Lancet formally retracted the 1998 Wakefield MMR-autism study in February 2010, removing its claims from the scientific record [ev_61b55f20d7]. This is a clear, official action by the journal, not an opinion piece, and it followed findings of ethical and data issues that undermined the study’s credibility [ev_53f587662f]. While the retraction does not prove vaccines never cause autism, it confirms that the original link alleged by Wakefield was not supported by sound evidence and was discredited by later investigations [ev_987eeca7b3]. The Skeptic’s note about nuance (that the retraction targets ethics rather than causality) is accurate in spirit, but the key point for this claim is that the Lancet did retract the 1998 paper, which is what the claim asserts.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "Lancet 2010 retraction Wakefield reasons",
+          "purpose": "find the official retraction statement and context"
+         },
+         {
+          "tool": "web_search",
+          "query": "Wakefield license revocation 2010 Lancet paper retraction impact",
+          "purpose": "identify contemporaneous reporting on consequences and timeline"
+         }
+        ],
+        "targets": [
+         "ev_024659fe9b"
+        ],
+        "concede": false,
+        "n_evidence_found": 3
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "The claim is not simply true or false; it’s misleadingly framed. The Lancet did retract the 1998 Wakefield paper in 2010, but a retraction addresses ethics and data integrity, not a blanket confirmation that vaccines cannot cause autism. The broader scientific record—numerous larger, well-controlled studies—has not found a causal link, but a retraction alone does not prove vaccines never trigger autism in any context. Thus the claim as stated omits important nuance about what the retraction means and what the consensus says today.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "Lancet retraction 2010 Wakefield wording editorial",
+          "purpose": "Find the official notice and rationale for the retraction and any editorial notes."
+         },
+         {
+          "tool": "web_search",
+          "query": "global autism vaccine link consensus 2019 2023 health bodies",
+          "purpose": "Show current consensus that no causal link is established, and that retraction does not imply that vaccines are safe in all hypothetical scenarios."
+         }
+        ],
+        "targets": [
+         "ev_61b55f20d7",
+         "ev_53f587662f"
+        ],
+        "concede": false,
+        "n_evidence_found": 3
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "closing",
+        "argument": "The Lancet formally retracted Wakefield’s 1998 paper in February 2010, removing its claims from the scientific record [ev_61b55f20d7]. The retraction followed findings by the UK GMC that elements of the paper were falsified and that Lancet had been deceived, leading to Wakefield’s loss of medical license [ev_53f587662f][ev_1b1cf1b4fe]. While one should note that a retraction addresses data/ethics rather than proving vaccines can never cause autism, the claim as stated—that Lancet retracted the 1998 study—is true and supported by official records [ev_61b55f20d7][ev_1b1cf1b4fe]. The skeptic’s broader nuance about causality does not negate the factual act of retraction itself.",
+        "queries": [],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 0
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "closing",
+        "argument": "The Lancet did retract the 1998 Wakefield paper in 2010, after GMC findings that elements were falsified and the paper’s conclusions were undermined [ev_61b55f20d7, ev_1b1cf1b4fe, ev_53f587662f]. But citing the retraction alone to claim vaccines cause autism is misleading: the retraction concerns data and ethics, not a vindication of a causal link, and the broader evidence base does not support a causal link between vaccines and autism [ev_024659fe9b, ev_987eeca7b3b]. In short, the statement as framed omits the critical nuance that the retraction addressed integrity issues, and does not establish vaccines as a cause of autism in general. The supporters’ evidence shows the retraction happened, but that does not prove the claim true; the scientific consensus relies on many large studies that find no causal link.}",
+        "queries": [],
+        "targets": [
+         "ev_61b55f20d7",
+         "ev_1b1cf1b4fe",
+         "ev_53f587662f"
+        ],
+        "concede": false,
+        "n_evidence_found": 0
+       }
+      ],
+      "evidence": [
+       {
+        "evidence_id": "ev_61b55f20d7",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "On February 2, 2010 – just four days after the release of the GMC’s findings – the editors of The Lancet finally retracted the original 1998 study.",
+        "url": "https://badgut.org/information-centre/a-z-digestive-topics/andrew-wakefield-vaccine-myth",
+        "title": "Andrew Wakefield’s Harmful Myth of Vaccine-induced “Autistic Entercolitis” - badgut.org",
+        "published_date": "2020-07-07",
+        "stance": "supports",
+        "note": "Direct statement that Lancet retracted the 1998 Wakefield paper.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet retraction 2010 autism Wakefield",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:01.271300Z"
+       },
+       {
+        "evidence_id": "ev_53f587662f",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "The Lancet retracted the paper, and Wakefield lost his license to practice medicine in the United Kingdom.",
+        "url": "https://www.science.org/content/article/british-medical-journal-charges-fraud-autism-vaccine-paper",
+        "title": "British Medical Journal Charges Fraud in Autism-Vaccine Paper | Science | AAAS",
+        "published_date": "2011-01-06",
+        "stance": "supports",
+        "note": "Explicit mention of retraction and consequences for Wakefield.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet retracted 1998 Wakefield study autism",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:01.271300Z"
+       },
+       {
+        "evidence_id": "ev_987eeca7b3",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "In late February 1998, a research team led by Andrew Wakefield published an article in The Lancet suggesting a link between the Measles, Mumps, and Rubella vaccine (MMR) and the development of autism in children.",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0256395",
+        "title": "Quantifying the effect of Wakefield et al. (1998) on skepticism about MMR vaccine safety in the U.S. | PLOS One",
+        "published_date": "2021-08-19",
+        "stance": "context",
+        "note": "Describes the original claim being retracted, not the act of retraction itself.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet retracted 1998 Wakefield study autism",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:01.272289Z"
+       },
+       {
+        "evidence_id": "ev_024659fe9b",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "The Lancet report triggered a decline in MMR vaccine uptake in many countries and a widespread belief that the vaccine causes autism, though numerous subsequent studies have found otherwise. The article was retracted by the Lancet in February 2010.",
+        "url": "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+        "title": "Report says 1998 vaccine-autism study was fraud | CIDRAP",
+        "published_date": "2011-01-06",
+        "stance": "supports",
+        "note": "CIDRAP summarizes the Lancet retraction in 2010 and its impact.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet retraction 2010 Wakefield 1998 paper autism",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:08:54.979918Z"
+       },
+       {
+        "evidence_id": "ev_35ce74688d",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "The Lancet fully retracted Wakefield's 1998 publication on the basis of the GMC's findings, noting that elements of the manuscript had been falsified and that the journal had been \"deceived\" by Wakefield.",
+        "url": "https://en.wikipedia.org/wiki/Andrew_Wakefield",
+        "title": "Andrew Wakefield - Wikipedia",
+        "published_date": "2005-03-30",
+        "stance": "supports",
+        "note": "Wikipedia page on Andrew Wakefield notes Lancet retraction and GMC findings.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet 2010 retraction Wakefield reasons",
+        "rebuts": [
+         "ev_024659fe9b"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:23.294563Z"
+       },
+       {
+        "evidence_id": "ev_4efa06d145",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "In February 2010, The Lancet formally retracted his paper in the face of proof that the data had been manipulated.",
+        "url": "https://time.com/7211491/eleanor-menzin-childhood-vaccine-myths-essay",
+        "title": "A Retracted Study Continues to Threaten Childhood Vaccines",
+        "published_date": "2025-01-30",
+        "stance": "supports",
+        "note": "Time article describing Lancet's formal retraction.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet 2010 retraction Wakefield reasons",
+        "rebuts": [
+         "ev_024659fe9b"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:23.294563Z"
+       },
+       {
+        "evidence_id": "ev_1b1cf1b4fe",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "Following the judgment of the UK General Medical Council's Fitness to Practise Panel on Jan 28, 2010, it has become clear that several elements of the 1998 paper by Wakefield et al are incorrect, contrary to the findings of an earlier investigation. In particular, the claims in the original paper that children were “consecutively referred” and that investigations were “approved” by the local ethics committee have been proven to be false. Therefore we fully retract this paper from the published record.",
+        "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140673610601754/fulltext",
+        "title": "Retraction—Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children - The Lancet",
+        "published_date": null,
+        "stance": "supports",
+        "note": "Lancet retraction notice detailing flaws and the full retraction.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet 2010 retraction Wakefield reasons",
+        "rebuts": [
+         "ev_024659fe9b"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:23.294563Z"
+       },
+       {
+        "evidence_id": "ev_6a59b28163",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "Dateline February, 2010. The premier, usually reliable British medical journal Lancet has announced the retraction of the journal’s publication of the influential 1998 Andrew Wakefield article which purported to show a definite link in 12 children who had received MMR vaccine and their subsequent diagnosis of autism.",
+        "url": "https://publications.aap.org/aapgrandrounds/article/23/5/64/89059/A-Study-of-Disinformation",
+        "title": "A Study of Disinformation | AAP Grand Rounds | American Academy of Pediatrics",
+        "published_date": "2010-05-01",
+        "stance": "context",
+        "note": "Cites Lancet’s retraction of Wakefield paper in 2010.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet retraction 2010 Wakefield wording editorial",
+        "rebuts": [
+         "ev_61b55f20d7",
+         "ev_53f587662f"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:14.023893Z"
+       },
+       {
+        "evidence_id": "ev_f765b860dc",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "In 2010, based on the UK General Medical Council’s (GMC) Fitness to Practice Panel findings, The Lancet retracted the full article (Lancet Editors, 2010).",
+        "url": "https://www.nationalacademies.org/read/21896/chapter/21",
+        "title": "Read \"Fostering Integrity in Research\" at NAP.edu",
+        "published_date": null,
+        "stance": "supports",
+        "note": "Direct statement that Lancet retracted the 1998 Wakefield article.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet retraction 2010 Wakefield wording editorial",
+        "rebuts": [
+         "ev_61b55f20d7",
+         "ev_53f587662f"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:14.023893Z"
+       },
+       {
+        "evidence_id": "ev_cabffd2fb9",
+        "claim_id": "clm_90cd93d047",
+        "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+        "quote": "The Lancet editors agreed “several elements of the 1998 paper by Wakefield et al are incorrect, contrary to the findings of an earlier investigation” and fully retracted the paper (Lancet Editors, 2010).",
+        "url": "https://www.nationalacademies.org/read/21896/chapter/21",
+        "title": "Read \"Fostering Integrity in Research\" at NAP.edu",
+        "published_date": null,
+        "stance": "supports",
+        "note": "Specifies that the retraction followed acknowledgement of errors in the paper.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Lancet retraction 2010 Wakefield wording editorial",
+        "rebuts": [
+         "ev_61b55f20d7",
+         "ev_53f587662f"
+        ],
+        "verbatim": true,
+        "run_id": "run_203b5cdae2",
+        "created_at": "2026-11-29T06:09:14.023893Z"
+       }
+      ],
+      "stop_reason": "max_rounds",
+      "rounds_completed": 2
+     },
+     "sub_verdict": {
+      "claim_id": "clm_90cd93d047",
+      "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+      "evidence_review": [
+       {
+        "evidence_id": "ev_61b55f20d7",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Lancet retracted the 1998 Wakefield paper in 2010."
+       },
+       {
+        "evidence_id": "ev_53f587662f",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Lancet retracted the paper and Wakefield lost his license."
+       },
+       {
+        "evidence_id": "ev_987eeca7b3",
+        "relevance": "partial",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "Describes original 1998 Lancet publication linking MMR and autism; not about the retraction."
+       },
+       {
+        "evidence_id": "ev_024659fe9b",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "States the Lancet retracted the article in February 2010."
+       },
+       {
+        "evidence_id": "ev_35ce74688d",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Wikipedia page notes Lancet retraction and GMC findings."
+       },
+       {
+        "evidence_id": "ev_4efa06d145",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Time article describing Lancet’s formal retraction."
+       },
+       {
+        "evidence_id": "ev_1b1cf1b4fe",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Lancet retraction notice detailing full retraction."
+       },
+       {
+        "evidence_id": "ev_6a59b28163",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "AAP reference: Lancet retraction in 2010."
+       },
+       {
+        "evidence_id": "ev_f765b860dc",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "National Academies notes Lancet retraction (2010)."
+       },
+       {
+        "evidence_id": "ev_cabffd2fb9",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "National Academies mentions full retraction."
+       }
+      ],
+      "stronger_side": "supporter",
+      "reasoning": "The bulk of high-quality sources (Lancet, Science, Time, National Academies) confirm that The Lancet retracted the 1998 Wakefield paper in February 2010, following GMC findings of issues with the study [ev_1b1cf1b4fe][ev_53f587662f][ev_f765b860dc]. Some background references describe the original 1998 publication, but do not undermine the retraction itself [ev_987eeca7b3]. Overall, the evidence supports the claim as stated: Lancet did retract the 1998 study.",
+      "weights": {
+       "Supported": 100,
+       "Refuted": 0,
+       "Not Enough Evidence": 0,
+       "Conflicting Evidence/Cherrypicking": 0
+      },
+      "top_label": "Supported",
+      "key_evidence_ids": [
+       "ev_1b1cf1b4fe",
+       "ev_53f587662f",
+       "ev_f765b860dc"
+      ],
+      "side_label_mismatch": false,
+      "decided_by": "llm",
+      "stop_reason": "max_rounds"
+     },
+     "tokens": 53299,
+     "seconds": 80.0,
+     "error": null
+    }
+   ],
+   "verdict": {
+    "post_id": "post_d941ede2ea",
+    "cross_claim": [
+     {
+      "kind": "shared_evidence",
+      "claim_ids": [
+       "clm_8c8b189d29",
+       "clm_90cd93d047"
+      ],
+      "evidence_ids": [
+       "ev_1b1cf1b4fe"
+      ],
+      "note": "Lancet retraction (ev_1b1cf1b4fe) undermines claim 1 (vaccines cause autism) and supports claim 2 (Lancet retracted the 1998 Wakefield paper)."
+     }
+    ],
+    "claims": [
+     {
+      "claim_id": "clm_8c8b189d29",
+      "claim_text": "Vaccines cause autism.",
+      "label": "Refuted",
+      "confidence": 90,
+      "stronger_side": "skeptic",
+      "reasoning": "Lancet retraction of the Wakefield paper (ev_1b1cf1b4fe) undermines the basis for the claim, and multiple high-quality sources (ev_2487667bf9, ev_cddc87f0af, ev_8ff661feff, ev_68d28a34aa) state no causal link between vaccines and autism.",
+      "key_evidence_ids": [
+       "ev_1b1cf1b4fe",
+       "ev_2487667bf9",
+       "ev_cddc87f0af"
+      ],
+      "sub_judge_label": "Supported",
+      "overrode_sub_judge": true,
+      "decided_by": "llm"
+     },
+     {
+      "claim_id": "clm_90cd93d047",
+      "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+      "label": "Supported",
+      "confidence": 95,
+      "stronger_side": "supporter",
+      "reasoning": "The Lancet retraction notice (ev_1b1cf1b4fe) and accompanying reports (ev_53f587662f, ev_f765b860dc) confirm that the 1998 Wakefield study is retracted; multiple high-quality sources note the absence of credible evidence linking vaccines to autism, so the claim that Lancet retracted the study is supported.",
+      "key_evidence_ids": [
+       "ev_1b1cf1b4fe",
+       "ev_53f587662f",
+       "ev_f765b860dc"
+      ],
+      "sub_judge_label": "Supported",
+      "overrode_sub_judge": false,
+      "decided_by": "llm"
+     }
+    ]
+   },
+   "report": {
+    "post_id": "post_d941ede2ea",
+    "overall_label": "Refuted",
+    "headline": "False or misleading.",
+    "why": "The report shows no evidence that vaccines cause autism and that the original Wakefield study was retracted.",
+    "strongest_source": "https://www.thelancet.com/journals/lancet/article/PIIS0140673610601754/fulltext",
+    "strongest_evidence_id": "ev_1b1cf1b4fe",
+    "claim_rows": [
+     {
+      "claim_id": "clm_8c8b189d29",
+      "claim_text": "Vaccines cause autism.",
+      "label": "Refuted",
+      "reason": "Lancet’s retraction undermines the Wakefield paper and any basis for the claim that vaccines cause autism.",
+      "evidence_ids": [
+       "ev_1b1cf1b4fe",
+       "ev_2487667bf9",
+       "ev_cddc87f0af"
+      ]
+     },
+     {
+      "claim_id": "clm_90cd93d047",
+      "claim_text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+      "label": "Supported",
+      "reason": "The Lancet retraction notice confirms the 1998 Wakefield study was retracted.",
+      "evidence_ids": [
+       "ev_1b1cf1b4fe",
+       "ev_53f587662f",
+       "ev_f765b860dc"
+      ]
+     }
+    ],
+    "full_report": "Claim 1: Vaccines cause autism.\nVerdict: Refuted.\nev_1b1cf1b4fe states that the Wakefield paper is fully retracted and that several elements of the 1998 study were incorrect. The retraction undermines the claims in that paper, which are the basis for the asserted link between vaccines and autism. This is consistent with other high-quality sources that note no causal link between vaccines and autism.\n\nClaim 2: The Lancet retracted the 1998 study that claimed vaccines cause autism.\nVerdict: Supported.\nev_1b1cf1b4fe reports the Lancet fully retracting the Wakefield paper after findings that elements of the study were incorrect. Supporting sources also describe the retraction and note no credible evidence linking vaccines to autism, aligning with the claim that Lancet retracted the paper.\n\nLinks between claims: The shared link between the claims is the Lancet retraction (ev_1b1cf1b4fe), which undermines the autism-vaccine claim and supports the paper’s retraction.",
+    "written_by": "llm"
+   },
+   "citations": {
+    "passed": true,
+    "n_cited": 5,
+    "issues": [
+     {
+      "evidence_id": "ev_1b1cf1b4fe",
+      "where": "claim 1 row",
+      "problem": "wrong_claim",
+      "blocking": false
+     }
+    ],
+    "refetched": false
+   },
+   "gate": {
+    "deliver": false,
+    "reasons": [
+     "claim 1: Main Judge changed the sub-judge's label (Supported -> Refuted)"
+    ]
+   },
+   "review": null
+  },
+  "review_request": {
+   "reasons": [
+    "claim 1: Main Judge changed the sub-judge's label (Supported -> Refuted)"
+   ],
+   "post": "Vaccines cause autism. The 1998 study that first claimed this link was later retracted by The Lancet.",
+   "overall_label": "Refuted",
+   "plain_answer": "False or misleading.\nThe report shows no evidence that vaccines cause autism and that the original Wakefield study was retracted.\nSource: https://www.thelancet.com/journals/lancet/article/PIIS0140673610601754/fulltext",
+   "claims": [
+    {
+     "claim_id": "clm_8c8b189d29",
+     "claim": "Vaccines cause autism.",
+     "label": "Refuted",
+     "confidence": 90,
+     "reasoning": "Lancet retraction of the Wakefield paper (ev_1b1cf1b4fe) undermines the basis for the claim, and multiple high-quality sources (ev_2487667bf9, ev_cddc87f0af, ev_8ff661feff, ev_68d28a34aa) state no causal link between vaccines and autism."
+    },
+    {
+     "claim_id": "clm_90cd93d047",
+     "claim": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+     "label": "Supported",
+     "confidence": 95,
+     "reasoning": "The Lancet retraction notice (ev_1b1cf1b4fe) and accompanying reports (ev_53f587662f, ev_f765b860dc) confirm that the 1998 Wakefield study is retracted; multiple high-quality sources note the absence of credible evidence linking vaccines to autism, so the claim that Lancet retracted the study is supported."
+    }
+   ]
+  },
+  "stats": {
+   "seconds": 108.6,
+   "tokens": 129771,
+   "input_tokens": 88262,
+   "output_tokens": 41509,
+   "llm_calls": 25,
+   "searches": 16,
+   "search_backends": [
+    "tavily"
+   ],
+   "model": "@30875-fall26-openai/gpt-5-nano"
+  },
+  "problems": [],
+  "error": null
+ },
+ "events": [
+  {
+   "ts": "2026-11-29T06:08:35.587051Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "find_claims",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:38.516234Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "claim_finder",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2928.7,
+   "input_tokens": 701,
+   "output_tokens": 578,
+   "data": {
+    "reasoning_effort": "low"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.517248Z",
+   "run_id": "run_203b5cdae2",
+   "event": "claims_found",
+   "agent": "claim_finder",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "n_claims": 2,
+    "n_dropped_over_limit": 0,
+    "skipped": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.520364Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "find_claims",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2932.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:38.522292Z",
+   "run_id": "run_203b5cdae2",
+   "event": "claims",
+   "agent": "api",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claims": [
+     {
+      "claim_id": "clm_8c8b189d29",
+      "post_id": "post_d941ede2ea",
+      "text": "Vaccines cause autism.",
+      "original_span": "Vaccines cause autism.",
+      "claim_date": null,
+      "rank": 0
+     },
+     {
+      "claim_id": "clm_90cd93d047",
+      "post_id": "post_d941ede2ea",
+      "text": "The Lancet retracted the 1998 study that claimed vaccines cause autism.",
+      "original_span": "The 1998 study that first claimed this link was later retracted by The Lancet.",
+      "claim_date": null,
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.523356Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.524596Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.525258Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.525258Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.534180Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.534180Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.534180Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.534180Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.541545Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:38.542710Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:41.926791Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3378.2,
+   "input_tokens": 997,
+   "output_tokens": 510,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:41.928641Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:vaccines autism link debunked meta-analysis",
+     "web_search:MMR vaccine autism myth origin"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:41.931552Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3383.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:41.953433Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3399.6,
+   "input_tokens": 984,
+   "output_tokens": 519,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:41.954433Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:Lancet retracted 1998 Wakefield study autism",
+     "web_search:Lancet retraction 2010 autism Wakefield"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:41.955435Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3401.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:42.154390Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3611.8,
+   "input_tokens": 974,
+   "output_tokens": 727,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:42.156345Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:vaccines autism link meta-analysis",
+     "web_search:MMR vaccine autism Wakefield retraction"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:42.156345Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3613.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:42.159112Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:42.159112Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:42.159112Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:42.159112Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:43.421281Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1254.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_8c8b189d29",
+    "round": 1,
+    "query": "vaccines autism link meta-analysis",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://pubmed.ncbi.nlm.nih.gov/24814559",
+     "https://www.gavi.org/vaccineswork/can-mmr-vaccines-cause-autism",
+     "https://www.autismspeaks.org/do-vaccines-cause-autism"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:43.492056Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1324.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_8c8b189d29",
+    "round": 1,
+    "query": "vaccines autism link debunked meta-analysis",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 2
+    },
+    "dropped_urls": [
+     "https://pubmed.ncbi.nlm.nih.gov/24814559",
+     "https://www.autismspeaks.org/do-vaccines-cause-autism"
+    ],
+    "kept_urls": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8694782",
+     "https://www.chop.edu/vaccine-education-center/vaccine-safety/vaccines-and-other-conditions/autism",
+     "https://www.cdc.gov/vaccine-safety/about/autism.html"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:44.665190Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1243.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_8c8b189d29",
+    "round": 1,
+    "query": "MMR vaccine autism Wakefield retraction",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 8,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 1
+    },
+    "dropped_urls": [
+     "https://www.chop.edu/vaccine-education-center/vaccine-safety/vaccines-and-other-conditions/autism"
+    ],
+    "kept_urls": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032",
+     "https://outbreaknewstoday.substack.com/p/mmr-vaccine-autism-link-14-years",
+     "https://www.sciencedirect.com/science/article/abs/pii/S0167629619302450"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:44.932476Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1438.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_8c8b189d29",
+    "round": 1,
+    "query": "MMR vaccine autism myth origin",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 11,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 2
+    },
+    "dropped_urls": [
+     "https://www.chop.edu/vaccine-education-center/vaccine-safety/vaccines-and-other-conditions/autism",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032"
+    ],
+    "kept_urls": [
+     "https://vaccinateyourfamily.org/the-truth-about-autism-and-vaccines",
+     "https://www.uptownpediatrics.com/blog/mmr-vaccine-autism-myth",
+     "https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/health-programs-services/immunizations/autism-myth/vaccines-autism-myth-en.pdf"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:45.902520Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 7342.8,
+   "input_tokens": 1007,
+   "output_tokens": 890,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:45.903412Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:Lancet retraction 2010 Wakefield 1998 paper autism",
+     "web_search:Wakefield 1998 MMR autism retraction details"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:45.904518Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 7344.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:45.906420Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:45.907414Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:45.910751Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:45.910751Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:47.236940Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1323.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_90cd93d047",
+    "round": 1,
+    "query": "Lancet retraction 2010 Wakefield 1998 paper autism",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032",
+     "https://en.wikipedia.org/wiki/MMR_vaccine_and_autism"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:47.274594Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1363.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_90cd93d047",
+    "round": 1,
+    "query": "Lancet retracted 1998 Wakefield study autism",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 2
+    },
+    "dropped_urls": [
+     "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032"
+    ],
+    "kept_urls": [
+     "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0256395",
+     "https://en.wikipedia.org/wiki/Wakefield_MMR-autism_fraud",
+     "https://www.science.org/content/article/british-medical-journal-charges-fraud-autism-vaccine-paper"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:48.483785Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1245.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_90cd93d047",
+    "round": 1,
+    "query": "Wakefield 1998 MMR autism retraction details",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 8,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 4
+    },
+    "dropped_urls": [
+     "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032",
+     "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0256395",
+     "https://www.science.org/content/article/british-medical-journal-charges-fraud-autism-vaccine-paper"
+    ],
+    "kept_urls": [
+     "https://www.nature.com/articles/nm0310-248b",
+     "https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/health-programs-services/immunizations/response-to-vaccine-hesitant-parents.pdf?rev=20b47b91fe1e455c95a3b3f1c329d6d3&hash=77C17CD944874C06C649294E7000CF84",
+     "https://www.chop.edu/vaccine-education-center/vaccine-safety/vaccines-and-other-conditions/autism"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:48.710231Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1433.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_90cd93d047",
+    "round": 1,
+    "query": "Lancet retraction 2010 autism Wakefield",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 11,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 4
+    },
+    "dropped_urls": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032",
+     "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+     "https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/health-programs-services/immunizations/response-to-vaccine-hesitant-parents.pdf?rev=20b47b91fe1e455c95a3b3f1c329d6d3&hash=77C17CD944874C06C649294E7000CF84",
+     "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0256395"
+    ],
+    "kept_urls": [
+     "https://www.uptownpediatrics.com/blog/mmr-vaccine-autism-myth",
+     "https://badgut.org/information-centre/a-z-digestive-topics/andrew-wakefield-vaccine-myth",
+     "https://www.vaccinesafety.edu/do-vaccines-cause-autism"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:51.225266Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 6544.4,
+   "input_tokens": 5638,
+   "output_tokens": 1164,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:51.225266Z",
+   "run_id": "run_203b5cdae2",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "found_by": "supporter",
+    "round": 1,
+    "n_sources": 6,
+    "n_quotes": 4,
+    "n_kept": 4,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_2487667bf9",
+     "ev_cddc87f0af",
+     "ev_8ff661feff",
+     "ev_68d28a34aa"
+    ],
+    "stances": [
+     "refutes",
+     "refutes",
+     "refutes",
+     "refutes"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:51.245129Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 9079.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:54.978047Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 6459.9,
+   "input_tokens": 5592,
+   "output_tokens": 900,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:54.981000Z",
+   "run_id": "run_203b5cdae2",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "found_by": "skeptic",
+    "round": 1,
+    "n_sources": 6,
+    "n_quotes": 4,
+    "n_kept": 1,
+    "rejected": [
+     {
+      "source_id": 2,
+      "reason": "not_verbatim",
+      "quote": "The Lancet completely retracted the Wakefield et al. paper in February 2010, admitting that several elements in the paper were incorrect."
+     },
+     {
+      "source_id": 5,
+      "reason": "not_verbatim",
+      "quote": "Retracted from the Lancet in February 2010."
+     },
+     {
+      "source_id": 6,
+      "reason": "not_verbatim",
+      "quote": "The Wakefield paper published in 1998 was flawed for two reasons: 1. ... This study was subsequently retracted."
+     }
+    ],
+    "evidence_ids": [
+     "ev_024659fe9b"
+    ],
+    "stances": [
+     "supports"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:54.991345Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 9078.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:55.777498Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 10838.7,
+   "input_tokens": 5115,
+   "output_tokens": 1779,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:55.789778Z",
+   "run_id": "run_203b5cdae2",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "found_by": "skeptic",
+    "round": 1,
+    "n_sources": 6,
+    "n_quotes": 6,
+    "n_kept": 6,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_d78bf0da9c",
+     "ev_32454d9abb",
+     "ev_247ebefa7f",
+     "ev_c866307ec0",
+     "ev_78af071bf2",
+     "ev_e7884029f4"
+    ],
+    "stances": [
+     "refutes",
+     "refutes",
+     "refutes",
+     "refutes",
+     "refutes",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:55.789778Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 13635.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:55.805546Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:55.805546Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:55.805546Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:55.805546Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:55.805546Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:55.805546Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:59.792238Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3986.3,
+   "input_tokens": 2436,
+   "output_tokens": 884,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:59.792238Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:systematic reviews vaccines autism no link",
+     "web_search:MMR vaccine autism Wakefield retraction latest analysis"
+    ],
+    "targets": [
+     "ev_32454d9abb",
+     "ev_247ebefa7f",
+     "ev_e7884029f4"
+    ],
+    "n_targets_dropped": 5,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [
+     "ev_d78bf0da9"
+    ],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:59.792238Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3988.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:00.017136Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 4195.9,
+   "input_tokens": 2450,
+   "output_tokens": 858,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:00.019137Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:MMR autism Wakefield retraction critique",
+     "web_search:cohort studies vaccines autism quality limitations"
+    ],
+    "targets": [
+     "ev_2487667bf9",
+     "ev_cddc87f0af",
+     "ev_8ff661feff",
+     "ev_68d28a34aa"
+    ],
+    "n_targets_dropped": 1,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:00.019137Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 4198.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:00.022160Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:00.024174Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:00.028547Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:00.029546Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.269287Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 12533.4,
+   "input_tokens": 5467,
+   "output_tokens": 1764,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.272289Z",
+   "run_id": "run_203b5cdae2",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "found_by": "supporter",
+    "round": 1,
+    "n_sources": 6,
+    "n_quotes": 5,
+    "n_kept": 3,
+    "rejected": [
+     {
+      "source_id": 4,
+      "reason": "not_verbatim",
+      "quote": "The Lancet fully retracted the paper in 2010."
+     },
+     {
+      "source_id": 1,
+      "reason": "not_verbatim",
+      "quote": "An investigation into the study concluded that the article’s data did not support this claim, and documented credible evidence of research malfeasance."
+     }
+    ],
+    "evidence_ids": [
+     "ev_61b55f20d7",
+     "ev_53f587662f",
+     "ev_987eeca7b3"
+    ],
+    "stances": [
+     "supports",
+     "supports",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.283577Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 15372.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.283577Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.283577Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.290809Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.292841Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.296414Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.296414Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:01.519486Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1486.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_8c8b189d29",
+    "round": 2,
+    "query": "MMR autism Wakefield retraction critique",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 3
+    },
+    "dropped_urls": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032",
+     "https://www.chop.edu/vaccine-education-center/vaccine-safety/vaccines-and-other-conditions/autism",
+     "https://www.sciencedirect.com/science/article/abs/pii/S0167629619302450"
+    ],
+    "kept_urls": [
+     "https://www.bmj.com/content/342/bmj.c7452",
+     "https://www.cmaj.ca/content/182/4/e199",
+     "https://en.wikipedia.org/wiki/MMR_vaccine_and_autism"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:02.088800Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2058.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_8c8b189d29",
+    "round": 2,
+    "query": "systematic reviews vaccines autism no link",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 4
+    },
+    "dropped_urls": [
+     "https://www.autismspeaks.org/do-vaccines-cause-autism",
+     "https://pubmed.ncbi.nlm.nih.gov/24814559",
+     "https://www.cdc.gov/vaccine-safety/about/autism.html",
+     "https://www.chop.edu/vaccine-education-center/vaccine-safety/vaccines-and-other-conditions/autism"
+    ],
+    "kept_urls": [
+     "https://www.amsterdamumc.org/en/research/institutes/amsterdam-institute-for-immunology-and-infectious-diseases/news/no-solid-evidence-linking-vaccines-to-autism-spectrum-disorder",
+     "https://www.immunize.org/clinical/a-z/evidence-vaccines-unrelated-autism",
+     "https://www.keyautismservices.com/blog/do-vaccines-cause-autism"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:03.664085Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1581.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_8c8b189d29",
+    "round": 2,
+    "query": "MMR vaccine autism Wakefield retraction latest analysis",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 3
+    },
+    "dropped_urls": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032",
+     "https://www.sciencedirect.com/science/article/abs/pii/S0167629619302450",
+     "https://www.chop.edu/vaccine-education-center/vaccine-safety/vaccines-and-other-conditions/autism"
+    ],
+    "kept_urls": [
+     "https://www.healthychildren.org/English/safety-prevention/immunizations/Pages/vaccine-studies-examine-the-evidence.aspx",
+     "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+     "https://badgut.org/information-centre/a-z-digestive-topics/andrew-wakefield-vaccine-myth"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:03.882640Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2362.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_8c8b189d29",
+    "round": 2,
+    "query": "cohort studies vaccines autism quality limitations",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 6
+    },
+    "dropped_urls": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8694782",
+     "https://www.autismspeaks.org/do-vaccines-cause-autism",
+     "https://www.cdc.gov/vaccine-safety/about/autism.html",
+     "https://www.chop.edu/vaccine-education-center/vaccine-safety/vaccines-and-other-conditions/autism",
+     "https://www.gavi.org/vaccineswork/can-mmr-vaccines-cause-autism",
+     "https://www.healthychildren.org/English/safety-prevention/immunizations/Pages/vaccine-studies-examine-the-evidence.aspx"
+    ],
+    "kept_urls": [
+     "https://www.nationalacademies.org/read/10997/chapter/3",
+     "https://www.who.int/news/item/11-12-2025-who-expert-group-s-new-analysis-reaffirms-there-is-no-link-between-vaccines-and-autism",
+     "https://www.acpjournals.org/doi/10.7326/M18-2101"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.125091Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3831.8,
+   "input_tokens": 1838,
+   "output_tokens": 693,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.125091Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:Lancet retraction 2010 Wakefield wording editorial",
+     "web_search:global autism vaccine link consensus 2019 2023 health bodies"
+    ],
+    "targets": [
+     "ev_61b55f20d7",
+     "ev_53f587662f"
+    ],
+    "n_targets_dropped": 1,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.125091Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3833.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.691776Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 4400.5,
+   "input_tokens": 1815,
+   "output_tokens": 781,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.691776Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:Lancet 2010 retraction Wakefield reasons",
+     "web_search:Wakefield license revocation 2010 Lancet paper retraction impact"
+    ],
+    "targets": [
+     "ev_024659fe9b"
+    ],
+    "n_targets_dropped": 1,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.691776Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 4402.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.691776Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.691776Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.707665Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:05.707991Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:07.063976Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1359.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "query": "Lancet 2010 retraction Wakefield reasons",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 4
+    },
+    "dropped_urls": [
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032",
+     "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+     "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0256395",
+     "https://www.nature.com/articles/nm0310-248b"
+    ],
+    "kept_urls": [
+     "https://en.wikipedia.org/wiki/Andrew_Wakefield",
+     "https://time.com/7211491/eleanor-menzin-childhood-vaccine-myths-essay",
+     "https://www.thelancet.com/journals/lancet/article/PIIS0140673610601754/fulltext"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:07.126090Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1424.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "query": "Lancet retraction 2010 Wakefield wording editorial",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 5
+    },
+    "dropped_urls": [
+     "https://en.wikipedia.org/wiki/Wakefield_MMR-autism_fraud",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3136032",
+     "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+     "https://www.vaccinesafety.edu/do-vaccines-cause-autism",
+     "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0256395"
+    ],
+    "kept_urls": [
+     "https://www.nationalacademies.org/read/21896/chapter/21",
+     "https://www.pharmacytimes.com/view/cdc-s-autism-statement-sparks-new-concerns-over-vaccine-safety-messaging",
+     "https://publications.aap.org/aapgrandrounds/article/23/5/64/89059/A-Study-of-Disinformation"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:08.686602Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1550.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "query": "global autism vaccine link consensus 2019 2023 health bodies",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.who.int/news/item/11-12-2025-who-expert-group-s-new-analysis-reaffirms-there-is-no-link-between-vaccines-and-autism",
+     "https://en.wikipedia.org/wiki/Vaccines_and_autism",
+     "https://www.npr.org/sections/shots-health-news/2025/11/20/nx-s1-5615040/cdc-rfk-childhood-vaccines-autism"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:09.158133Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 5198.1,
+   "input_tokens": 5567,
+   "output_tokens": 1050,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:09.158133Z",
+   "run_id": "run_203b5cdae2",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "found_by": "skeptic",
+    "round": 2,
+    "n_sources": 6,
+    "n_quotes": 5,
+    "n_kept": 5,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_c2c6aa5353",
+     "ev_d2b7b04536",
+     "ev_fb5b8a58ae",
+     "ev_b48812209e",
+     "ev_d2e0bdc7f8"
+    ],
+    "stances": [
+     "refutes",
+     "context",
+     "context",
+     "context",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:09.178600Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 9146.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:10.308917Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 6605.5,
+   "input_tokens": 5698,
+   "output_tokens": 1375,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:10.308917Z",
+   "run_id": "run_203b5cdae2",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "found_by": "supporter",
+    "round": 2,
+    "n_sources": 6,
+    "n_quotes": 6,
+    "n_kept": 5,
+    "rejected": [
+     {
+      "source_id": 3,
+      "reason": "not_verbatim",
+      "quote": "Several major health organizations strongly support the safety of vaccines and reject any causal link to autism spectrum disorder."
+     }
+    ],
+    "evidence_ids": [
+     "ev_dda9f19e41",
+     "ev_87cf2b7f19",
+     "ev_c1dff6bd88",
+     "ev_f304a75a65",
+     "ev_198ad2b8ea"
+    ],
+    "stances": [
+     "refutes",
+     "refutes",
+     "refutes",
+     "context",
+     "refutes"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:10.324741Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 10295.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:10.324741Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:10.324741Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:10.330171Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:10.330171Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:10.674023Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3616.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "query": "Wakefield license revocation 2010 Lancet paper retraction impact",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "http://abcnews.go.com/Health/AutismNews/lancet-retracts-controversial-autism-paper/story?id=9730805",
+     "http://www.autism-watch.org/news/lancet.shtml",
+     "https://quackwatch.org?p=2316"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:11.358495Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 679.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "url": "http://abcnews.go.com/Health/AutismNews/lancet-retracts-controversial-autism-paper/story?id=9730805",
+    "final_url": "https://abcnews.com/Health/AutismNews/lancet-retracts-controversial-autism-paper/story?id=9730805",
+    "chars": 3625
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:13.427676Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3093.8,
+   "input_tokens": 4009,
+   "output_tokens": 487,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:13.427676Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [
+     "ev_d78bf0da9"
+    ],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:13.427676Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3095.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:13.556318Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2197.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "url": "http://www.autism-watch.org/news/lancet.shtml",
+    "final_url": "https://quackwatch.org/autism/news/lancet/",
+    "chars": 7854
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:14.021991Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 5299.2,
+   "input_tokens": 5289,
+   "output_tokens": 1053,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:14.023893Z",
+   "run_id": "run_203b5cdae2",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "found_by": "skeptic",
+    "round": 2,
+    "n_sources": 6,
+    "n_quotes": 3,
+    "n_kept": 3,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_6a59b28163",
+     "ev_f765b860dc",
+     "ev_cabffd2fb9"
+    ],
+    "stances": [
+     "context",
+     "supports",
+     "supports"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:14.030738Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 8328.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:15.478452Z",
+   "run_id": "run_203b5cdae2",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1912.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "url": "https://quackwatch.org?p=2316",
+    "final_url": "https://quackwatch.org/autism/news/lancet/",
+    "chars": 7854
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:16.093527Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 5758.2,
+   "input_tokens": 4000,
+   "output_tokens": 1065,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:16.095437Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [
+     "ev_32454d9abb",
+     "ev_247ebefa7f",
+     "ev_fb5b8a58ae",
+     "ev_78af071bf2",
+     "ev_e7884029f4",
+     "ev_d2e0bdc7f8",
+     "ev_d2b7b04536",
+     "ev_c2c6aa5353"
+    ],
+    "n_targets_dropped": 6,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:16.095437Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 5760.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:16.098522Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:16.099421Z",
+   "run_id": "run_203b5cdae2",
+   "event": "stop",
+   "agent": "debate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "stop_reason": "max_rounds",
+    "rounds_completed": 2,
+    "n_evidence": 20,
+    "n_by_side": {
+     "supporter": 9,
+     "skeptic": 11
+    },
+    "concessions": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:16.100518Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:16.102430Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:23.294563Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 7768.4,
+   "input_tokens": 5667,
+   "output_tokens": 1561,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:23.294563Z",
+   "run_id": "run_203b5cdae2",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "found_by": "supporter",
+    "round": 2,
+    "n_sources": 6,
+    "n_quotes": 4,
+    "n_kept": 3,
+    "rejected": [
+     {
+      "source_id": 4,
+      "reason": "not_verbatim",
+      "quote": "Following the judgment of the U.K. General Medical Council's Fitness to Practise Panel on Jan. 28, 2010, it has become clear that several elements of the 1998 paper by Wakefield et al are incorrect .."
+     }
+    ],
+    "evidence_ids": [
+     "ev_35ce74688d",
+     "ev_4efa06d145",
+     "ev_1b1cf1b4fe"
+    ],
+    "stances": [
+     "supports",
+     "supports",
+     "supports"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:23.312858Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 17604.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:23.315532Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:23.316548Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:23.320547Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:23.321547Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:25.720524Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2412.4,
+   "input_tokens": 2892,
+   "output_tokens": 377,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:25.735300Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:25.735300Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2414.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:26.662452Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3339.4,
+   "input_tokens": 2912,
+   "output_tokens": 539,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:26.662452Z",
+   "run_id": "run_203b5cdae2",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [
+     "ev_61b55f20d7",
+     "ev_1b1cf1b4fe",
+     "ev_53f587662f"
+    ],
+    "n_targets_dropped": 2,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [
+     "ev_987eeca7b3b"
+    ],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:26.662452Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3341.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:26.662452Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:26.662452Z",
+   "run_id": "run_203b5cdae2",
+   "event": "stop",
+   "agent": "debate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "stop_reason": "max_rounds",
+    "rounds_completed": 2,
+    "n_evidence": 10,
+    "n_by_side": {
+     "supporter": 6,
+     "skeptic": 4
+    },
+    "concessions": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:26.662452Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:26.674347Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:56.624362Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "sub_judge",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 40523.5,
+   "input_tokens": 5827,
+   "output_tokens": 8490,
+   "data": {
+    "reasoning_effort": "medium",
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:56.624362Z",
+   "run_id": "run_203b5cdae2",
+   "event": "sub_judge",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29",
+    "decided_by": "llm",
+    "stop_reason": "max_rounds",
+    "stronger_side": "supporter",
+    "weights": {
+     "Supported": 85,
+     "Refuted": 0,
+     "Not Enough Evidence": 10,
+     "Conflicting Evidence/Cherrypicking": 5
+    },
+    "top_label": "Supported",
+    "side_label_mismatch": false,
+    "key_evidence_ids": [
+     "ev_2487667bf9",
+     "ev_c2c6aa5353",
+     "ev_d2e0bdc7f8"
+    ],
+    "raw_weight_sum": 100,
+    "dropped_ids": [],
+    "unreviewed_ids": [],
+    "bad_citations": [],
+    "stance_changes": 5
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:56.624362Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 40525.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:56.624362Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 78106.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_8c8b189d29"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:58.571802Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "sub_judge",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 31896.7,
+   "input_tokens": 4252,
+   "output_tokens": 6507,
+   "data": {
+    "reasoning_effort": "medium",
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:58.574382Z",
+   "run_id": "run_203b5cdae2",
+   "event": "sub_judge",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047",
+    "decided_by": "llm",
+    "stop_reason": "max_rounds",
+    "stronger_side": "supporter",
+    "weights": {
+     "Supported": 100,
+     "Refuted": 0,
+     "Not Enough Evidence": 0,
+     "Conflicting Evidence/Cherrypicking": 0
+    },
+    "top_label": "Supported",
+    "side_label_mismatch": false,
+    "key_evidence_ids": [
+     "ev_1b1cf1b4fe",
+     "ev_53f587662f",
+     "ev_f765b860dc"
+    ],
+    "raw_weight_sum": 100,
+    "dropped_ids": [],
+    "unreviewed_ids": [],
+    "bad_citations": [],
+    "stance_changes": 2
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:58.574382Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 31898.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:58.574382Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 80047.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_90cd93d047"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:09:58.574382Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "main_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:10:20.608428Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "main_judge",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 22029.1,
+   "input_tokens": 5832,
+   "output_tokens": 6220,
+   "data": {
+    "reasoning_effort": "medium"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:10:20.610330Z",
+   "run_id": "run_203b5cdae2",
+   "event": "main_judge",
+   "agent": "main_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_d941ede2ea",
+    "note": null,
+    "labels": {
+     "clm_8c8b189d29": "Refuted",
+     "clm_90cd93d047": "Supported"
+    },
+    "confidence": {
+     "clm_8c8b189d29": 90,
+     "clm_90cd93d047": 95
+    },
+    "decided_by": {
+     "clm_8c8b189d29": "llm",
+     "clm_90cd93d047": "llm"
+    },
+    "overrides": [
+     "clm_8c8b189d29"
+    ],
+    "cross_claim": [
+     {
+      "kind": "shared_evidence",
+      "claims": [
+       "clm_8c8b189d29",
+       "clm_90cd93d047"
+      ]
+     }
+    ],
+    "bad_refs": [],
+    "missing_decisions": [],
+    "unsupported_labels": [],
+    "n_findings_dropped": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:10:20.610330Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "main_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 22031.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:10:20.612322Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "report",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:10:24.155305Z",
+   "run_id": "run_203b5cdae2",
+   "event": "llm_call",
+   "agent": "writer",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3541.0,
+   "input_tokens": 1303,
+   "output_tokens": 738,
+   "data": {
+    "reasoning_effort": "low"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:10:24.156286Z",
+   "run_id": "run_203b5cdae2",
+   "event": "report",
+   "agent": "writer",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_d941ede2ea",
+    "overall_label": "Refuted",
+    "written_by": "llm",
+    "note": null,
+    "strongest_evidence_id": "ev_1b1cf1b4fe",
+    "bad_refs": [],
+    "n_lines_missing": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "report",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3543.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "citation_check",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_d941ede2ea",
+    "passed": true,
+    "n_cited": 5,
+    "refetched": false,
+    "issues": [
+     {
+      "evidence_id": "ev_1b1cf1b4fe",
+      "where": "claim 1 row",
+      "problem": "wrong_claim",
+      "blocking": false
+     }
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "gate",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "deliver": false,
+    "reasons": [
+     "claim 1: Main Judge changed the sub-judge's label (Supported -> Refuted)"
+    ],
+    "reviewed": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_start",
+   "agent": "human_review",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "node_end",
+   "agent": "human_review",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "outcome": "interrupt"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "interrupt",
+   "agent": "human_review",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "reasons": [
+     "claim 1: Main Judge changed the sub-judge's label (Supported -> Refuted)"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:10:24.157067Z",
+   "run_id": "run_203b5cdae2",
+   "event": "run_status",
+   "agent": "api",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "status": "needs_review"
+   }
+  }
+ ]
+}

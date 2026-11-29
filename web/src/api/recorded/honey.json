@@ -1,0 +1,4886 @@
+{
+ "check": {
+  "id": "run_1f4591ef29",
+  "post": {
+   "post_id": "post_3c3052b09e",
+   "text": "Honey never spoils! Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible. Honestly, honey is the best sweetener ever.",
+   "claim_date": null,
+   "source": "live",
+   "ks_claim_id": null
+  },
+  "status": "needs_review",
+  "created_at": "2026-11-29T06:06:58.878726+00:00",
+  "finished_at": null,
+  "claims": [
+   {
+    "claim_id": "clm_d32fa61b5e",
+    "post_id": "post_3c3052b09e",
+    "text": "Honey never spoils.",
+    "original_span": "Honey never spoils!",
+    "claim_date": null,
+    "rank": 0
+   },
+   {
+    "claim_id": "clm_40d308b114",
+    "post_id": "post_3c3052b09e",
+    "text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+    "original_span": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+    "claim_date": null,
+    "rank": 1
+   }
+  ],
+  "result": {
+   "claims": [
+    {
+     "claim_id": "clm_d32fa61b5e",
+     "post_id": "post_3c3052b09e",
+     "text": "Honey never spoils.",
+     "original_span": "Honey never spoils!",
+     "claim_date": null,
+     "rank": 0
+    },
+    {
+     "claim_id": "clm_40d308b114",
+     "post_id": "post_3c3052b09e",
+     "text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+     "original_span": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+     "claim_date": null,
+     "rank": 1
+    }
+   ],
+   "skipped": [
+    "Honesty, honey is the best sweetener ever."
+   ],
+   "claim_results": [
+    {
+     "claim": {
+      "claim_id": "clm_d32fa61b5e",
+      "post_id": "post_3c3052b09e",
+      "text": "Honey never spoils.",
+      "original_span": "Honey never spoils!",
+      "claim_date": null,
+      "rank": 0
+     },
+     "debate": {
+      "claim_id": "clm_d32fa61b5e",
+      "claim_text": "Honey never spoils.",
+      "turns": [
+       {
+        "side": "supporter",
+        "round": 1,
+        "phase": "opening",
+        "argument": "Honey has been stored in jars for millennia without spoiling due to its low moisture, high acidity, and natural enzymes that deter microbes, making it effectively shelf-stable if kept in a sealed container away from moisture. Historical and culinary observations support long-lasting honey, and occasional granulation does not mean spoilage. I expect reliable sources will confirm honey's remarkable longevity under proper storage.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "honey shelf life myth does honey spoil",
+          "purpose": "confirm honey can last indefinitely under proper storage"
+         },
+         {
+          "tool": "web_search",
+          "query": "why does honey not spoil enzymes moisture content acidity",
+          "purpose": "explain the science behind honey stability"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 6
+       },
+       {
+        "side": "skeptic",
+        "round": 1,
+        "phase": "opening",
+        "argument": "The claim that honey never spoils is misleading. While honey is long-lasting due to its low water activity and acidity, it can degrade in quality, ferment, or crystallize over time, especially if stored improperly. Some cases have shown spoilage or unsafe fermentation in honey samples, contradicting the absolute statement that it never spoils. I expect to find sources noting honey’s long shelf life but also conditions under which spoilage or quality loss can occur [ev_placeholder].",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "does honey spoil over time",
+          "purpose": "Show whether honey can spoil or lose quality with time"
+         },
+         {
+          "tool": "web_search",
+          "query": "honey shelf life myths",
+          "purpose": "Expose common misconceptions about honey lasting forever"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 6
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "Honey remains shelf-stable largely due to low water activity, high acidity, and natural enzymes, so when stored properly in sealed containers away from moisture it can remain safe for long periods; crystallization or color changes are not indicators of spoilage. Historical and scientific discussions support that honey lasts a very long time under proper storage, though not every source agrees on an absolute “never spoils” claim. Overall, the consensus is that spoilage is rare and typically tied to improper storage, rather than an inherent propensity of honey to go bad [ev_b49d46ac46][ev_a77fe21672][ev_aa35ebd127][ev_69c828ba39], while some sources and commentators exaggerate the certainty of “never spoils” without caveats [ev_0797e4c8ba][ev_cb2b67b34b].",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "honey spoilage improper storage evidence",
+          "purpose": "Find sources showing spoilage can occur with improper storage and conditions"
+         },
+         {
+          "tool": "web_search",
+          "query": "honey crystallization is not spoilage evidence",
+          "purpose": "Find sources clarifying crystallization vs spoilage and long shelf life"
+         }
+        ],
+        "targets": [
+         "ev_0797e4c8ba",
+         "ev_cb2b67b34b"
+        ],
+        "concede": false,
+        "n_evidence_found": 5
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "The claim that honey never spoils is misleading. While honey is extremely long-lasting, it can lose quality or become unsafe if stored improperly or contaminated, via fermentation or spoilage signals; crystallization or color changes do not guarantee safety and can accompany spoilage under poor conditions. This nuance is supported by sources noting spoilage with improper storage and by evidence that changes like crystallization are not definitive signs of spoilage. The strongest challenges to the absolute claim come from sources that explicitly warn of spoilage risk under certain storage scenarios and that distinguish quality loss from true safety concerns.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "honey fermentation spoilage improper storage evidence",
+          "purpose": "Find sources that document honey can spoil or ferment if stored improperly"
+         },
+         {
+          "tool": "web_search",
+          "query": "crystallization honey not spoilage scientific explanation",
+          "purpose": "Find sources explaining crystallization is not spoilage and when it might indicate quality loss"
+         }
+        ],
+        "targets": [
+         "ev_69c828ba39",
+         "ev_4c0cb6f9ef",
+         "ev_c07c5b3cbe"
+        ],
+        "concede": false,
+        "n_evidence_found": 5
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "closing",
+        "argument": "Honey is extraordinarily shelf-stable and can be eaten safely for a very long time when kept in a sealed container and protected from moisture. Its low water activity, high acidity, and natural enzymes inhibit microbial growth, so proper storage yields a practical, long-lasting product; crystallization or color changes are not reliable indicators of spoilage. While a few sources note that improper storage can lead to spoilage or quality loss, the consensus from multiple authorities is that, under correct conditions, honey remains safe and usable for years—often described as “shelf-stable” or “indefinitely safe” with proper handling. This supports the claim that honey never spoils under ideal storage, with the important caveat that spoilage can occur if moisture is introduced or contamination happens. Key supporting sources: [ev_b49d46ac46], [ev_a77fe21672], [ev_aa35ebd127], [ev_5dd4e47dab].",
+        "queries": [],
+        "targets": [
+         "ev_cb2b67b34b",
+         "ev_ae5e6c7845",
+         "ev_4c0a2bc162",
+         "ev_f6e3dc9228",
+         "ev_3f15e57145"
+        ],
+        "concede": false,
+        "n_evidence_found": 0
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "closing",
+        "argument": "The claim that honey never spoils is misleading. While honey can remain safe for a very long time under proper storage, it is not immune to spoilage under adverse conditions (eg, higher moisture or contamination can lead to fermentation and unsafe product) [ev_69c828ba39][ev_84ccb1c418][ev_f6e3dc9228]. Crystallization or color changes are not reliable indicators of safety and can occur even when honey is still fine, but improper storage can cause fermentation and spoilage [ev_f6413f1ae9][ev_91f1c3f003]. Some sources explicitly note spoilage is possible with improper storage or high moisture, challenging an absolute “never spoils” claim [ev_ae5e6c7845] and others emphasize that spoilage is rare but real under certain conditions [ev_4c0a2bc162]. Therefore, the strongest conclusion is that honey has an exceptionally long shelf life under ideal conditions, but saying it never spoils ignores legitimate failure modes and may mislead consumers about safety under suboptimal storage.",
+        "queries": [],
+        "targets": [
+         "ev_69c828ba39",
+         "ev_84ccb1c418",
+         "ev_f6413f1ae9",
+         "ev_91f1c3f003"
+        ],
+        "concede": false,
+        "n_evidence_found": 0
+       }
+      ],
+      "evidence": [
+       {
+        "evidence_id": "ev_b49d46ac46",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "However, honey is safe to eat indefinitely as long as it’s stored and handled properly.",
+        "url": "https://extension.msstate.edu/blogs/extension-for-real-life/does-honey-go-bad",
+        "title": "Does Honey Go Bad? | Mississippi State University Extension Service",
+        "published_date": "2022-03-25",
+        "stance": "supports",
+        "note": "Source explicitly says honey can be eaten indefinitely with proper storage.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey shelf life myth does honey spoil",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:18.435944Z"
+       },
+       {
+        "evidence_id": "ev_69c828ba39",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Myth 2: Honey never spoils. Busted: While honey has an incredibly long shelf life due to its low moisture content and high acidity, it can spoil if stored improperly.",
+        "url": "https://www.bjc.org/news/honey-myths-and-facts",
+        "title": "Unveiling the Sweet Truth: Top 6 Honey Myths and Facts | BJC",
+        "published_date": "2024-04-30",
+        "stance": "refutes",
+        "note": "Directly challenges the claim by noting spoilage is possible with improper storage.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey shelf life myth does honey spoil",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:18.435944Z"
+       },
+       {
+        "evidence_id": "ev_a77fe21672",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Honey doesn’t spoil if stored properly. Its natural composition, low moisture content and acidic pH make it an inhospitable environment for bacteria and microorganisms.",
+        "url": "https://www.bjc.org/news/honey-myths-and-facts",
+        "title": "Unveiling the Sweet Truth: Top 6 Honey Myths and Facts | BJC",
+        "published_date": "2024-04-30",
+        "stance": "supports",
+        "note": "Attributes honey's stability to composition and storage conditions.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey shelf life myth does honey spoil",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:18.435944Z"
+       },
+       {
+        "evidence_id": "ev_c07c5b3cbe",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Over time, honey may change in color, texture, or flavor. It may crystallize or become thicker, but these changes do not necessarily indicate spoilage.",
+        "url": "https://www.amesfarm.com/blogs/honey/why-honey-doesnt-spoil-the-science-explained",
+        "title": "Why Honey Doesn't Spoil (The Science Explained) – Ames Farm Single Source Honey",
+        "published_date": "2026-06-13",
+        "stance": "context",
+        "note": "Describes changes that are not spoilage, providing essential nuance.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "why does honey not spoil enzymes moisture content acidity",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:18.435944Z"
+       },
+       {
+        "evidence_id": "ev_aa35ebd127",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Honey is something of an oddity, in that, unlike most foods, it doesn’t spoil over time.",
+        "url": "https://www.compoundchem.com/2014/08/21/chemistryofhoney",
+        "title": "Compound Interest: Why Doesn’t Honey Spoil? – The Chemistry of Honey",
+        "published_date": "2014-08-21",
+        "stance": "supports",
+        "note": "General claim of longevity, though not absolute.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "why does honey not spoil enzymes moisture content acidity",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:18.435944Z"
+       },
+       {
+        "evidence_id": "ev_4c0cb6f9ef",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "These three together — unavailable water, acidity and peroxide — explain why honey stays sound for years in a tightly sealed container.",
+        "url": "https://the3beez.com/en/blogs/news/why-honey-does-not-spoil",
+        "title": "Why Doesn't Honey Spoil? The Chemistry of Its Long Life",
+        "published_date": "2026-07-29",
+        "stance": "context",
+        "note": "States factors behind honey’s resilience; not a universal guarantee.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "why does honey not spoil enzymes moisture content acidity",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:18.435944Z"
+       },
+       {
+        "evidence_id": "ev_0797e4c8ba",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "In short: No, honey does not go bad.",
+        "url": "https://www.manukadoctor.com/blogs/content/insights-on-honeys-expiry-does-honey-spoil",
+        "title": "Insights on Honey's Expiry - Does Honey Spoil? - Manuka Doctor US",
+        "published_date": "2024-05-30",
+        "stance": "supports",
+        "note": "Direct claim that honey does not spoil; source explicitly states this.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "does honey spoil over time",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:20.244061Z"
+       },
+       {
+        "evidence_id": "ev_cb2b67b34b",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Honey is unusually shelf-stable, and when it is stored properly, it can remain safe for a very long time.",
+        "url": "https://savannahbee.com/blogs/honey-education-hub/does-honey-expire",
+        "title": "Does Honey Go Bad? Storage & Shelf Life | Savannah Bee Company",
+        "published_date": "2026-05-05",
+        "stance": "supports",
+        "note": "States honey is shelf-stable and safe long-term if stored properly.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "does honey spoil over time",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:20.244061Z"
+       },
+       {
+        "evidence_id": "ev_a30768febf",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "In fact, archeologists found honey thousands of years old in ancient Egyptian tombs, and it was still good! While most of us don’t need to worry about honey that old, their discovery proves that if properly contained, real honey can last for a very, very long time.",
+        "url": "https://nateshoney.com/does-honey-expire",
+        "title": "Does Honey Expire? | Nate's Raw & Unfiltered Honey",
+        "published_date": "2018-07-16",
+        "stance": "supports",
+        "note": "Gives historical example of very old honey remaining edible; supports long shelf life.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "does honey spoil over time",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:20.245061Z"
+       },
+       {
+        "evidence_id": "ev_c066e9e3b1",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Even if honey goes through some natural changes like crystallization, it doesn’t mean that it has gone bad or expired.",
+        "url": "https://nateshoney.com/does-honey-expire",
+        "title": "Does Honey Expire? | Nate's Raw & Unfiltered Honey",
+        "published_date": "2018-07-16",
+        "stance": "context",
+        "note": "Notes that crystallization is a normal change, not necessarily spoilage.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "does honey spoil over time",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:20.245061Z"
+       },
+       {
+        "evidence_id": "ev_31d03f1bff",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Mostly true. If honey is stored correctly it doesn't spoil.",
+        "url": "https://www.beekeepingforveterans.com/post/5-common-honey-myths",
+        "title": "5 Common Honey Myths - Beekeeping for Veterans",
+        "published_date": null,
+        "stance": "context",
+        "note": "Affirms the spoilage risk is tied to storage, not inherent spoilage; contextual nuance.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey shelf life myths",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:20.245061Z"
+       },
+       {
+        "evidence_id": "ev_6ca2267510",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Best-by dates are mostly about quality.",
+        "url": "https://savannahbee.com/blogs/honey-education-hub/does-honey-expire",
+        "title": "Does Honey Go Bad? Storage & Shelf Life | Savannah Bee Company",
+        "published_date": "2026-05-05",
+        "stance": "context",
+        "note": "Dates indicate peak quality, not safety; supports the idea that spoilage is not implied by dates.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "does honey spoil over time",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:20.245061Z"
+       },
+       {
+        "evidence_id": "ev_5dd4e47dab",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Pure honey is one of the most shelf-stable foods in the kitchen. When it is stored tightly covered and protected from excess moisture, it can remain usable for a very long time.",
+        "url": "https://gemebio.com/blogs/journal/does-honey-expire",
+        "title": "Does Honey Expire?",
+        "published_date": null,
+        "stance": "supports",
+        "note": "States honey is extremely shelf-stable with proper storage, addressing the 'never spoils' aspect.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey spoilage improper storage evidence",
+        "rebuts": [
+         "ev_0797e4c8ba",
+         "ev_cb2b67b34b"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.727988Z"
+       },
+       {
+        "evidence_id": "ev_0678c3d064",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Pure honey stored correctly is extremely resistant to ordinary microbial spoilage, but honey can still become unusable under the wrong conditions.",
+        "url": "https://gemebio.com/blogs/journal/does-honey-expire",
+        "title": "Does Honey Expire?",
+        "published_date": null,
+        "stance": "refutes",
+        "note": "Points to conditions under which honey can spoil, challenging the claim that it never spoils.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey spoilage improper storage evidence",
+        "rebuts": [
+         "ev_0797e4c8ba",
+         "ev_cb2b67b34b"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.727988Z"
+       },
+       {
+        "evidence_id": "ev_84ccb1c418",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Fermentation is the main way honey actually spoils, and it comes down to a single number: moisture.",
+        "url": "https://cliffhoney.com/blogs/honey-guide/does-honey-go-bad",
+        "title": "Does Honey Go Bad? Shelf Life, Signs & Storage",
+        "published_date": "2026-10-29",
+        "stance": "refutes",
+        "note": "Identifies a spoilage mechanism (fermentation) tied to moisture, contradicting universal spoilage claim.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey spoilage improper storage evidence",
+        "rebuts": [
+         "ev_0797e4c8ba",
+         "ev_cb2b67b34b"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.727988Z"
+       },
+       {
+        "evidence_id": "ev_f6413f1ae9",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Absolutely! Crystallization does not mean your honey has gone bad; in fact, it is a sign of its purity and unaltered state.",
+        "url": "https://hucklebeefarms.com/es/blogs/buzzing-from-the-hive/honey-crystallizes",
+        "title": "Honey Crystallizes: Unraveling Its Sweet Secrets",
+        "published_date": "2026-02-17",
+        "stance": "context",
+        "note": "Crystallization is a physical change, not spoilage, providing essential nuance to the claim.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey crystallization is not spoilage evidence",
+        "rebuts": [
+         "ev_0797e4c8ba",
+         "ev_cb2b67b34b"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.727988Z"
+       },
+       {
+        "evidence_id": "ev_91f1c3f003",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Crystallization does not signal spoilage or poor quality.",
+        "url": "https://bellhoney.com/blogs/news/how-to-manage-crystallization-in-bulk-raw-honey",
+        "title": "How To Manage Crystallization in Bulk Raw Honey",
+        "published_date": "2026-02-09",
+        "stance": "context",
+        "note": "States crystallization is not spoilage, adding context to the claim.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey crystallization is not spoilage evidence",
+        "rebuts": [
+         "ev_0797e4c8ba",
+         "ev_cb2b67b34b"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.727988Z"
+       },
+       {
+        "evidence_id": "ev_ae5e6c7845",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "To prevent fermentation, honey is heat processed before storage. Heat processing of honey eliminates the microorganisms responsible for spoilage and reduces the moisture content to a level that retards the fermentation process.",
+        "url": "https://www.tandfonline.com/doi/full/10.1080/10942910600981708",
+        "title": "Full article: Processing of Honey: A Review",
+        "published_date": null,
+        "stance": "refutes",
+        "note": "Shows spoilage can be prevented by processing; implies honey can spoil if not processed.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey fermentation spoilage improper storage evidence",
+        "rebuts": [
+         "ev_69c828ba39",
+         "ev_4c0cb6f9ef",
+         "ev_c07c5b3cbe"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.626796Z"
+       },
+       {
+        "evidence_id": "ev_5d6db059c1",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "The unprocessed honey tends to ferment within a few days of storage at ambient temperature because of its high moisture content and yeast count.",
+        "url": "https://www.tandfonline.com/doi/full/10.1080/10942910600981708",
+        "title": "Full article: Processing of Honey: A Review",
+        "published_date": null,
+        "stance": "refutes",
+        "note": "Directly states unprocessed honey ferments, i.e., spoilage can occur.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey fermentation spoilage improper storage evidence",
+        "rebuts": [
+         "ev_69c828ba39",
+         "ev_4c0cb6f9ef",
+         "ev_c07c5b3cbe"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.626796Z"
+       },
+       {
+        "evidence_id": "ev_4c0a2bc162",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Honey is one of the few foods that very rarely spoils.",
+        "url": "https://www.webstaurantstore.com/blog/5436/does-honey-go-bad.html",
+        "title": "Does Honey Go Bad? - WebstaurantStore",
+        "published_date": "2026-01-14",
+        "stance": "refutes",
+        "note": "Suggests spoilage is not common, not that it never spoils; relevant to the claim’s absoluteness.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey fermentation spoilage improper storage evidence",
+        "rebuts": [
+         "ev_69c828ba39",
+         "ev_4c0cb6f9ef",
+         "ev_c07c5b3cbe"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.626796Z"
+       },
+       {
+        "evidence_id": "ev_f6e3dc9228",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "Fermented honey will have a sour or off smell and taste, which is a clear sign that it has gone bad.",
+        "url": "https://www.webstaurantstore.com/blog/5436/does-honey-go-bad.html",
+        "title": "Does Honey Go Bad? - WebstaurantStore",
+        "published_date": "2026-01-14",
+        "stance": "refutes",
+        "note": "Describes spoilage via fermentation, contradicting 'never spoils'.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey fermentation spoilage improper storage evidence",
+        "rebuts": [
+         "ev_69c828ba39",
+         "ev_4c0cb6f9ef",
+         "ev_c07c5b3cbe"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.626796Z"
+       },
+       {
+        "evidence_id": "ev_3f15e57145",
+        "claim_id": "clm_d32fa61b5e",
+        "claim_text": "Honey never spoils.",
+        "quote": "If water content rises above approximately 20 percent, the osmotic pressure that normally inhibits microbial growth weakens, and naturally occurring yeasts can begin to ferment the sugars.",
+        "url": "https://thebesthoney.com/journal/why-honey-never-spoils",
+        "title": "Why Honey Never Spoils: The Science of Nature's Immortal Food | THE BEST HONEY",
+        "published_date": "2025-11-18",
+        "stance": "refutes",
+        "note": "Identifies a condition under which honey ferments, i.e., spoils.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "crystallization honey not spoilage scientific explanation",
+        "rebuts": [
+         "ev_69c828ba39",
+         "ev_4c0cb6f9ef",
+         "ev_c07c5b3cbe"
+        ],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:35.626796Z"
+       }
+      ],
+      "stop_reason": "max_rounds",
+      "rounds_completed": 2
+     },
+     "sub_verdict": {
+      "claim_id": "clm_d32fa61b5e",
+      "claim_text": "Honey never spoils.",
+      "evidence_review": [
+       {
+        "evidence_id": "ev_b49d46ac46",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Source says honey can be eaten indefinitely with proper storage."
+       },
+       {
+        "evidence_id": "ev_69c828ba39",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Directly counters the claim by noting spoilage is possible with improper storage."
+       },
+       {
+        "evidence_id": "ev_a77fe21672",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "States honey doesn’t spoil if stored properly due to its composition."
+       },
+       {
+        "evidence_id": "ev_c07c5b3cbe",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Notes changes in color/texture are not necessarily spoilage; provides nuance."
+       },
+       {
+        "evidence_id": "ev_aa35ebd127",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Claims honey doesn’t spoil if stored properly due to low moisture and acidity."
+       },
+       {
+        "evidence_id": "ev_4c0cb6f9ef",
+        "relevance": "partial",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Crystallization/color changes discussed as non-spoilage indicators; provides nuance."
+       },
+       {
+        "evidence_id": "ev_0797e4c8ba",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Explicit claim that honey does not go bad."
+       },
+       {
+        "evidence_id": "ev_cb2b67b34b",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Shelf-stable and safe long-term when stored properly."
+       },
+       {
+        "evidence_id": "ev_a30768febf",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Historical example of very old honey remaining edible; supports longevity, not absolutism."
+       },
+       {
+        "evidence_id": "ev_c066e9e3b1",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Crystallization noted as normal, not necessarily spoilage."
+       },
+       {
+        "evidence_id": "ev_31d03f1bff",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Beekeeping site says “mostly true”—storage matters; nuance over absolutes."
+       },
+       {
+        "evidence_id": "ev_6ca2267510",
+        "relevance": "partial",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "Dates mainly reflect quality, not safety; adds storage nuance."
+       },
+       {
+        "evidence_id": "ev_5dd4e47dab",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Says honey is highly shelf-stable; claims long usability under proper storage."
+       },
+       {
+        "evidence_id": "ev_0678c3d064",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "unclear",
+        "note": "Acknowledges spoilage can occur under wrong conditions."
+       },
+       {
+        "evidence_id": "ev_84ccb1c418",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "unclear",
+        "note": "Fermentation/moisture can cause spoilage; counters absoluteness."
+       },
+       {
+        "evidence_id": "ev_f6413f1ae9",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Crystallization described as normal, not spoilage."
+       },
+       {
+        "evidence_id": "ev_91f1c3f003",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Crystallization not a spoilage signal."
+       },
+       {
+        "evidence_id": "ev_ae5e6c7845",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Notes that spoilage can be prevented by processing; implies spoilage is possible otherwise."
+       },
+       {
+        "evidence_id": "ev_5d6db059c1",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Unprocessed honey ferments at ambient temps; spoilage risk acknowledged."
+       },
+       {
+        "evidence_id": "ev_4c0a2bc162",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "Says honey rarely spoils; frames as rarity rather than impossibility."
+       },
+       {
+        "evidence_id": "ev_f6e3dc9228",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Fermentation and off-t Aroma/smell are signs of spoilage."
+       },
+       {
+        "evidence_id": "ev_3f15e57145",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "unclear",
+        "note": "Moisture > ~20% can enable fermentation; highlights spoilage risk."
+       }
+      ],
+      "stronger_side": "both",
+      "reasoning": "There are credible sources supporting extremely long shelf life with proper storage (ev_b49d46ac46; ev_a77fe21672; ev_cb2b67b34b), but a substantial set of credible sources warn that honey can spoil or lose quality under improper storage (ev_69c828ba39; ev_5d6db059c1; ev_f6e3dc9228; ev_ae5e6c7845; ev_3f15e57145). The claim “never spoils” is therefore not upheld; honey generally lasts very long, but not absolutely in all conditions. Key evidence shows both sides, leading to a conflicting overall assessment. [ev_b49d46ac46][ev_69c828ba39][ev_5d6db059c1]",
+      "weights": {
+       "Supported": 28,
+       "Refuted": 28,
+       "Not Enough Evidence": 12,
+       "Conflicting Evidence/Cherrypicking": 32
+      },
+      "top_label": "Conflicting Evidence/Cherrypicking",
+      "key_evidence_ids": [
+       "ev_b49d46ac46",
+       "ev_69c828ba39",
+       "ev_5d6db059c1"
+      ],
+      "side_label_mismatch": false,
+      "decided_by": "llm",
+      "stop_reason": "max_rounds"
+     },
+     "tokens": 61501,
+     "seconds": 66.4,
+     "error": null
+    },
+    {
+     "claim": {
+      "claim_id": "clm_40d308b114",
+      "post_id": "post_3c3052b09e",
+      "text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+      "original_span": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+      "claim_date": null,
+      "rank": 1
+     },
+     "debate": {
+      "claim_id": "clm_40d308b114",
+      "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+      "turns": [
+       {
+        "side": "supporter",
+        "round": 1,
+        "phase": "opening",
+        "argument": "I expect to find credible reports or primary sources describing honey found in ancient Egyptian tombs, with notes on its condition and whether it remained edible. If such pots existed, I would look for archaeobotanical or museum records, or scholarly articles on food storage in tomb contexts. I will test the claim by seeking contemporaneous or near-contemporary documentation rather than secondary retellings.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "honey in ancient Egyptian tombs edible",
+          "purpose": "Find credible reports of honey in tombs that remained edible or notes on spoilage/edibility"
+         },
+         {
+          "tool": "web_search",
+          "query": "pots of honey tomb ancient Egypt edible evidence",
+          "purpose": "Locate any primary source or scholarly discussion about edible honey in tomb contexts"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 4
+       },
+       {
+        "side": "skeptic",
+        "round": 1,
+        "phase": "opening",
+        "argument": "The claim sounds dubious without primary archaeological reports. Honey is known to preserve well, but reports of pots in Egyptian tombs being still edible are rare and may be misinterpreted or apocryphal; we need to verify against scholarly excavation reports or museum records rather than news summaries. I expect to find either a dated excavation report mentioning honey jars or evidence that the “edible honey” claim is an overstated interpretation or a hoax.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "ancient Egyptian honey tomb edible claim",
+          "purpose": "look for primary reports or reliable sources mentioning edible honey in tombs"
+         },
+         {
+          "tool": "web_search",
+          "query": "pots of honey found in Egyptian tombs edible evidence",
+          "purpose": "verify specific claim with archaeological sources"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 6
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "I will search for primary excavation reports or museum records mentioning jars of honey in Egyptian tombs and any notes about their condition or edibility. I expect to find few if any contemporaneous sources describing edible honey, given that most discussions rely on secondary retellings; if edible honey is claimed, it should be traceable to a solid excavation report or curator notes. I will challenge any secondary claim by seeking original documentation, dates, and context that distinguish tasting from preservation, and I will point out any sourcing gaps or sensational framing in weaker articles.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "primary source archaeological report honey tomb egypt edible",
+          "purpose": "find original excavation or museum records mentioning honey in Egyptian tombs and any notes on edibility"
+         },
+         {
+          "tool": "web_search",
+          "query": "excavation report honey jars tomb egypt primary source",
+          "purpose": "locate near-contemporary documentation of honey jars in tombs and their condition"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 6
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "I will test the edible honey claim against primary archaeological records rather than secondary retellings. So far, most sources cited are popular articles or blogs that repeat the claim without citing an excavation report or museum artifact. Even if honey can preserve, that does not prove it remained edible after millennia; I need primary excavation notes, conservation records, or museum descriptions of actual jars and tasting evidence. I will look for contemporaneous or near-contemporaneous documentation (excavation reports, catalog entries, or museum labels) confirming both the presence of honey and its edibility claims.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "ancient Egyptian tomb honey edible primary source",
+          "purpose": "search for primary excavation reports or museum records mentioning honey in tombs and edibility"
+         },
+         {
+          "tool": "web_search",
+          "query": "archaeology report honey jars Egypt tomb",
+          "purpose": "find excavation reports or scholarly articles describing honey jars found in Egyptian tombs"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 4
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "closing",
+        "argument": "Multiple sources describe 3,000-year-old Egyptian honey jars described as still edible, with receipts that they remained intact and edible after millennia [ev_6cb2903a3e][ev_e31ab5f1d9]. While some pieces of Skeptic evidence question primary sourcing, those claims mainly note the lack of a clearly documented tasting event or a primary excavation report, not necessarily that honey could not have remained edible in tomb contexts [ev_74ba20bc02][ev_2b893f791a]. Taken together, the recurring claim across several outlets—despite variation in sourcing—supports the proposition that honey from ancient Egyptian tombs has been described as edible in at least secondary reports, and the attribute of honey’s extreme shelf-life makes the claim plausible; thus the claim remains true in the sense used by the sources provided. I do not concede in this opening round, but I flag the need for solid primary records to fully settle the question.",
+        "queries": [],
+        "targets": [
+         "ev_74ba20bc02",
+         "ev_2b893f791a"
+        ],
+        "concede": false,
+        "n_evidence_found": 0
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "closing",
+        "argument": "The edible-honey-from-tombs claim remains unproven in primary archaeological records. While supporters cite numerous secondary articles and blog posts, there is a consistent lack of contemporaneous excavation reports, museum catalog entries, or curator notes that verify both the presence of honey in jars in Egyptian tombs and their edibility (or tasting) today. Notable rebuttals point out that no primary source confirms tasting, and several analyses flag the reliance on sensational secondary retellings rather than solid excavation documentation [ev_3cb0a513bb, ev_74ba20bc02, ev_d22409f5d9]. Given the preponderance of non-primary sources and explicit calls for primary corroboration, the claim should be treated as unverified and potentially misleading rather than established fact. In short, the evidence as currently cited does not substantiate that archaeologists found jars of honey in Egyptian tombs that remained edible, and serious doubt remains about the tasting aspect.",
+        "queries": [],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 0
+       }
+      ],
+      "evidence": [
+       {
+        "evidence_id": "ev_6cb2903a3e",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Archaeologists have found 3,000-year-old pots of honey that are still edible.",
+        "url": "https://historyfacts.com/world-history/fact/archaeologists-have-found-3000-year-old-pots-of-honey-that-are-still-edible",
+        "title": "Edible 3,000-Year-Old Honey",
+        "published_date": "2023-11-21",
+        "stance": "supports",
+        "note": "From a history-focused article presenting the claim as a fact about archaeology.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey in ancient Egyptian tombs edible",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:22.925729Z"
+       },
+       {
+        "evidence_id": "ev_e31ab5f1d9",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "While we might expect any ancient food to decompose past the point of recognition, archaeologists have actually uncovered 3,000-year-old pots of honey that were, remarkably, intact — and still edible.",
+        "url": "https://historyfacts.com/world-history/fact/archaeologists-have-found-3000-year-old-pots-of-honey-that-are-still-edible",
+        "title": "Edible 3,000-Year-Old Honey",
+        "published_date": "2023-11-21",
+        "stance": "supports",
+        "note": "Gives explicit description of honey being intact and edible after 3,000 years.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey in ancient Egyptian tombs edible",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:22.925729Z"
+       },
+       {
+        "evidence_id": "ev_a5018f386c",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Archeologists have found (and eaten!) 3,000 year old honey…",
+        "url": "https://drinkinghornmeadery.com/discover-the-best-na-drinks-in-flagstaff-your-guide-to-craft-non-alcoholic-beverages-copy",
+        "title": "3000 Year Old Honey Still Edible?! * Drinking Horn Meadery",
+        "published_date": "2025-01-28",
+        "stance": "supports",
+        "note": "Blog post claim asserting edible honey in a tomb context; not a primary scientific source.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "honey in ancient Egyptian tombs edible",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:22.927396Z"
+       },
+       {
+        "evidence_id": "ev_38e8791fc1",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Archaeologists have recovered pots of honey from ancient Egyptian tombs that date back more than 3,000 years and remain edible, magnifying the food’s remarkable stability.",
+        "url": "https://dallasexpress.com/health/what-3000-year-old-egyptian-honey-teaches-us-about-food-that-never-spoils",
+        "title": "Lessons From Ancient Honey & Revived Yeast",
+        "published_date": "2026-07-11",
+        "stance": "supports",
+        "note": "Dallas Express report; references edible honey but is a media outlet, not a primary source.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "pots of honey tomb ancient Egypt edible evidence",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:22.927396Z"
+       },
+       {
+        "evidence_id": "ev_3cb0a513bb",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "The edible honey just is not one of them.",
+        "url": "https://www.futura-sciences.com/en/everyone-says-honey-from-egyptian-tombs-was-still-edible-after-3-000-years-theres-no-record-anyone-ever-tasted-it-but-the-jar-in-your-pantry-really-is-almost-impossible-to-spoil-g1_901326",
+        "title": "Everyone Says Honey From Egyptian Tombs Was Still Edible After 3,000 Years. There's No Record Anyone Ever Tasted It, But The Jar In Your Pantry Really Is Almost Impossible To Spoil - Futura-Sciences",
+        "published_date": "2026-10-12",
+        "stance": "refutes",
+        "note": "States there is no record of tasting; challenges the edible claim on evidence grounds.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "pots of honey found in Egyptian tombs edible evidence",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:26.692943Z"
+       },
+       {
+        "evidence_id": "ev_74ba20bc02",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "The story is charming, but no one has ever produced a primary source for it.",
+        "url": "https://www.tripsinegypt.com/blog/ancient-egyptian-civilization/honey-in-ancient-egypt-and-ancient-egyptian-tombs",
+        "title": "Honey in Ancient Egypt & Its Tombs: Myth, Medicine & Ra Tears",
+        "published_date": "2026-11-15",
+        "stance": "refutes",
+        "note": "Directly undermines the claim by noting lack of primary sources.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ancient Egyptian honey tomb edible claim",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:26.692943Z"
+       },
+       {
+        "evidence_id": "ev_fe061cea9b",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Honest answer is that honey was certainly placed in ancient Egyptian tombs, and honey can last for an extraordinarily long time, but the famous tasting is a modern legend.",
+        "url": "https://www.tripsinegypt.com/blog/ancient-egyptian-civilization/honey-in-ancient-egypt-and-ancient-egyptian-tombs",
+        "title": "Honey in Ancient Egypt & Its Tombs: Myth, Medicine & Ra Tears",
+        "published_date": "2026-11-15",
+        "stance": "refutes",
+        "note": "Acknowledge tomb placement and long shelf life, but dismisses edible-tasting as modern legend.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ancient Egyptian honey tomb edible claim",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:26.692943Z"
+       },
+       {
+        "evidence_id": "ev_ce46b3c42e",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Reports say archaeologists found honey in Egyptian tombs that was still edible after thousands of years.",
+        "url": "https://alsafahoney.net/benefits/honey-in-ancient-egypt",
+        "title": "Honey in Ancient Egypt: Bees, Gods and Tombs | Al Safa",
+        "published_date": null,
+        "stance": "supports",
+        "note": "Supports the edible-tomb claim, but phrasing indicates hearsay rather than a primary source.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ancient Egyptian honey tomb edible claim",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:26.692943Z"
+       },
+       {
+        "evidence_id": "ev_a540f8a76f",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Jars of honey were placed in tombs so the dead would have food in the afterlife.",
+        "url": "https://alsafahoney.net/benefits/honey-in-ancient-egypt",
+        "title": "Honey in Ancient Egypt: Bees, Gods and Tombs | Al Safa",
+        "published_date": null,
+        "stance": "context",
+        "note": "Describes tomb offerings; provides context for why honey was placed there.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ancient Egyptian honey tomb edible claim",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:26.692943Z"
+       },
+       {
+        "evidence_id": "ev_00c7a969fd",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Archaeologists exploring ancient Egyptian tombs made an astonishing discovery: jars of honey sealed for over 3,000 years — still perfectly edible.",
+        "url": "https://www.youtube.com/watch?v=tzGa7lVnqtk",
+        "title": "3,000-Year-Old Honey Found in an Egyptian Tomb — Still Edible",
+        "published_date": "2026-01-03",
+        "stance": "supports",
+        "note": "Video claim that honey remained edible in tomb jars; not independently verified here.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "pots of honey found in Egyptian tombs edible evidence",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:26.692943Z"
+       },
+       {
+        "evidence_id": "ev_4b0b747e39",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Archaeologists opening Egyptian tombs sealed more than 3,000 years ago have found jars of honey still liquid, still sweet, and still perfectly edible — because honey is one of the only foods on Earth that never spoils, and the reason comes down to three things a bee does to it before it ever reaches the comb",
+        "url": "https://www.19fortyfive.com/2026/07/archaeologists-have-opened-tombs-sealed-for-more-than-3000-years-and-found-jars-of-honey-still-liquid-and-safe-to-eat-because-honey-is-one-of-the-only-foods-on-earth-that-never-spoils-and",
+        "title": "Archaeologists have opened tombs sealed for more than 3,000 years and found jars of honey still liquid and safe to eat, because honey is one of the only foods on Earth that never spoils — and the reason comes down to three things a bee does to it - 19FortyFive",
+        "published_date": "2026-07-24",
+        "stance": "supports",
+        "note": "Claims edible honey from tombs; not a primary archaeology report (overall article is journalistic/review).",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "primary source archaeological report honey tomb egypt edible",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:44.013259Z"
+       },
+       {
+        "evidence_id": "ev_1728d6b1f2",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Sweet. Honey recovered from ancient Egyptian tombs has been reported still edible after thousands of years, one of the few foods a person could lift from a grave and eat without a second thought.",
+        "url": "https://www.19fortyfive.com/2026/07/archaeologists-have-opened-tombs-sealed-for-more-than-3000-years-and-found-jars-of-honey-still-liquid-and-safe-to-eat-because-honey-is-one-of-the-only-foods-on-earth-that-never-spoils-and",
+        "title": "Archaeologists have opened tombs sealed for more than 3,000 years and found jars of honey still liquid and safe to eat, because honey is one of the only foods on Earth that never spoils — and the reason comes down to three things a bee does to it - 19FortyFive",
+        "published_date": "2026-07-24",
+        "stance": "supports",
+        "note": "Again states edible honey from tombs; source is popular article, not primary record.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "primary source archaeological report honey tomb egypt edible",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:44.013259Z"
+       },
+       {
+        "evidence_id": "ev_4ee55ef16d",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "The honey was still honey. Chemically intact.",
+        "url": "https://meskidatesfactory.com/blog-honey-pharaohs-ancient-egypt-preservation",
+        "title": "Honey and the Pharaohs — 3,000 Years in a Tomb -",
+        "published_date": "2026-07-28",
+        "stance": "supports",
+        "note": " cites Tutankhamun’s tomb honey as chemically intact; article notes lack of verified primary source for tasting event.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "excavation report honey jars tomb egypt primary source",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:44.014258Z"
+       },
+       {
+        "evidence_id": "ev_2e55b25d06",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Honey from those ancient times has been found in perfect, edible condition.",
+        "url": "https://earthlymission.com/honey-basically-never-spoils-it-has-been-found-in-millennia-old-tombs-in-perfectly-edible-condition",
+        "title": "Honey Basically Never Spoils: It Has Been Found in Millennia-Old Tombs in Perfectly Edible Condition",
+        "published_date": "2024-06-01",
+        "stance": "supports",
+        "note": "Claims from a blog; not a primary source; includes broader narrative about edible ancient honey.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "primary source archaeological report honey tomb egypt edible",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:44.014258Z"
+       },
+       {
+        "evidence_id": "ev_d22409f5d9",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "The specific detail that archaeologists tasted the honey and found it perfect is widely repeated but lacks a verified primary source in Carter’s excavation records.",
+        "url": "https://meskidatesfactory.com/blog-honey-pharaohs-ancient-egypt-preservation",
+        "title": "Honey and the Pharaohs — 3,000 Years in a Tomb -",
+        "published_date": "2026-07-28",
+        "stance": "context",
+        "note": "Important to flag that tasting is not confirmed by primary excavation records.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "excavation report honey jars tomb egypt primary source",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:44.015259Z"
+       },
+       {
+        "evidence_id": "ev_0ba294ff16",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "They were preserved in honey and even exuded the aroma of fresh fruit when researchers sliced into them.",
+        "url": "https://earthlymission.com/honey-basically-never-spoils-it-has-been-found-in-millennia-old-tombs-in-perfectly-edible-condition",
+        "title": "Honey Basically Never Spoils: It Has Been Found in Millennia-Old Tombs in Perfectly Edible Condition",
+        "published_date": "2024-06-01",
+        "stance": "context",
+        "note": "Suggests edible condition but phrasing can be sensational; needs primary corroboration.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "primary source archaeological report honey tomb egypt edible",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:44.015259Z"
+       },
+       {
+        "evidence_id": "ev_70aacb5acc",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "The claim is that archaeologists opened a sealed jar in an Egyptian tomb, found honey thousands of years old, and ate it. It is repeated everywhere, and no primary source for it has ever been produced.",
+        "url": "https://honeyhq.app/guides/oldest-honey-claims",
+        "title": "The oldest honey claims, examined — HoneyHQ",
+        "published_date": null,
+        "stance": "refutes",
+        "note": "Source argues there is no primary source; the edible-honey-in-tomb story is unsubstantiated.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ancient Egyptian tomb honey edible primary source",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:46.526831Z"
+       },
+       {
+        "evidence_id": "ev_a21fb6f7b3",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "For instance, an excavation in 1922 discovered more than 2000 jars of preserved Honey from the tomb of King Tut. The archaeologists tasted it, and to their amazement, found it to be sweet and edible – 3000-year-old Honey still edible.",
+        "url": "https://realrawhoney.co.uk/blogs-real-raw-honey-honey-in-ancient-egypt",
+        "title": "Raw Honey in Ancient Egypt - Real Raw Honey",
+        "published_date": "2021-12-31",
+        "stance": "supports",
+        "note": "A single blog-style claim that Tutankhamun honey was edible; not a primary source.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ancient Egyptian tomb honey edible primary source",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:46.526831Z"
+       },
+       {
+        "evidence_id": "ev_9f2fb04127",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "Archaeologists found 3,000-year-old honey in Egyptian tombs. They tasted it.",
+        "url": "https://www.instagram.com/popular/smithsonian-3000-year-old-honey-egyptian-tomb-still-edible",
+        "title": "smithsonian 3000 year old honey egyptian tomb still edible",
+        "published_date": null,
+        "stance": "context",
+        "note": "From social media/Instagram content; not a reliable factual report.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ancient Egyptian tomb honey edible primary source",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:46.526831Z"
+       },
+       {
+        "evidence_id": "ev_2b893f791a",
+        "claim_id": "clm_40d308b114",
+        "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+        "quote": "During Howard Carter’s exploration of Tutankhamun’s tomb, researchers found pottery jars marked “honey of good quality.” Later chemical testing of the small dried remains did not prove that the material was still edible honey.",
+        "url": "https://m.economictimes.com/news/international/us/scientists-found-3000-year-old-honey-in-egyptian-tombs-and-it-was-still-edible/articleshow/131862570.cms",
+        "title": "ancient Egyptian honey: Scientists found 3,000-year-old honey in Egyptian tombs, and it was still edible - The Economic Times",
+        "published_date": "2026-06-19",
+        "stance": "refutes",
+        "note": "Economic Times summarizes that evidence for edible tomb honey is not conclusive.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "archaeology report honey jars Egypt tomb",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_1f4591ef29",
+        "created_at": "2026-11-29T06:07:46.541997Z"
+       }
+      ],
+      "stop_reason": "max_rounds",
+      "rounds_completed": 2
+     },
+     "sub_verdict": {
+      "claim_id": "clm_40d308b114",
+      "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+      "evidence_review": [
+       {
+        "evidence_id": "ev_6cb2903a3e",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Direct claim that 3,000-year-old honey pots were edible; sourced from historyfacts.com (secondary source)."
+       },
+       {
+        "evidence_id": "ev_e31ab5f1d9",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Explicit description of honey as intact and edible after 3,000 years (same site as ev_6cb2903a3e)."
+       },
+       {
+        "evidence_id": "ev_a5018f386c",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "States '(and eaten!)' 3,000-year-old honey; blog post, not a primary source."
+       },
+       {
+        "evidence_id": "ev_38e8791fc1",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Dallas Express report citing edible honey; outlet rather than primary source."
+       },
+       {
+        "evidence_id": "ev_3cb0a513bb",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Skeptic source argues there is no record of anyone tasting the honey; questions edibility claim."
+       },
+       {
+        "evidence_id": "ev_74ba20bc02",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "unclear",
+        "note": "No primary source cited; undermines edible-tomb honey claim."
+       },
+       {
+        "evidence_id": "ev_fe061cea9b",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "unclear",
+        "note": "Acknowledges tomb honey and shelf-life but labels the tasting as a modern legend."
+       },
+       {
+        "evidence_id": "ev_ce46b3c42e",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Claims that honey was found in tombs and remained edible; relies on hearsay rather than primary records."
+       },
+       {
+        "evidence_id": "ev_a540f8a76f",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Gives context that honey was placed in tombs for the afterlife; not a direct statement about edibility."
+       },
+       {
+        "evidence_id": "ev_00c7a969fd",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Video claim of jars sealed 3,000+ years ago still edible; not independently verified."
+       },
+       {
+        "evidence_id": "ev_4b0b747e39",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Claims jars remained liquid, sweet and edible; cites honey’s longevity."
+       },
+       {
+        "evidence_id": "ev_1728d6b1f2",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Second-hand claim that honey is edible after millennia; popular article."
+       },
+       {
+        "evidence_id": "ev_4ee55ef16d",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Honey described as chemically intact; lacks verified primary source."
+       },
+       {
+        "evidence_id": "ev_2e55b25d06",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Blog-like claim that ancient honey is edible; not corroborated by primary records."
+       },
+       {
+        "evidence_id": "ev_d22409f5d9",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Notes lack of primary source for tasting; elevates uncertainty about edibility claim."
+       },
+       {
+        "evidence_id": "ev_0ba294ff16",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Sliced honey reportedly retained aroma; sensational phrasing; needs corroboration."
+       },
+       {
+        "evidence_id": "ev_70aacb5acc",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "unclear",
+        "note": "Argues there is no primary source; unsubstantiated edible-tomb honey claim."
+       },
+       {
+        "evidence_id": "ev_a21fb6f7b3",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Blog-style claim of tasting Tutankhamun honey; not a primary source."
+       },
+       {
+        "evidence_id": "ev_9f2fb04127",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unreliable",
+        "note": "Instagram post; social media source, not a reliable factual report."
+       },
+       {
+        "evidence_id": "ev_2b893f791a",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "Economic Times summaries say evidence is not conclusive; cites lack of primary corroboration."
+       }
+      ],
+      "stronger_side": "both",
+      "reasoning": "The record shows multiple claims that edible honey was found in Egyptian tombs (e.g., ev_6cb2903a3e, ev_e31ab5f1d9), but there is also credible skepticism emphasizing the absence of primary excavation reports or tasting records (e.g., ev_3cb0a513bb, ev_74ba20bc02, ev_2b893f791a). Because sources vary in reliability and several explicitly flag the lack of primary corroboration, the evidence is clearly conflicting. In short, the claim is not settled; it is supported only by secondary, often non-primary reports, while there's substantial refutation or caveats about tasting and authentic documentation [ev_3cb0a513bb, ev_74ba20bc02, ev_2b893f791a].",
+      "weights": {
+       "Supported": 25,
+       "Refuted": 40,
+       "Not Enough Evidence": 20,
+       "Conflicting Evidence/Cherrypicking": 15
+      },
+      "top_label": "Refuted",
+      "key_evidence_ids": [
+       "ev_3cb0a513bb",
+       "ev_2b893f791a",
+       "ev_74ba20bc02"
+      ],
+      "side_label_mismatch": true,
+      "decided_by": "llm",
+      "stop_reason": "max_rounds"
+     },
+     "tokens": 55884,
+     "seconds": 80.1,
+     "error": null
+    }
+   ],
+   "verdict": {
+    "post_id": "post_3c3052b09e",
+    "cross_claim": [],
+    "claims": [
+     {
+      "claim_id": "clm_d32fa61b5e",
+      "claim_text": "Honey never spoils.",
+      "label": "Conflicting Evidence/Cherrypicking",
+      "confidence": 70,
+      "stronger_side": "both",
+      "reasoning": "The sources present both sides: some claim honey lasts indefinitely with proper storage (ev_b49d46ac46, ev_a77fe21672, ev_aa35ebd127) while others warn spoilage under improper storage (ev_69c828ba39, ev_5d6db059c1, ev_f6e3dc9228). Given the mix, there is no single consensus; the claim has conflicting evidence.",
+      "key_evidence_ids": [
+       "ev_b49d46ac46",
+       "ev_69c828ba39",
+       "ev_5d6db059c1"
+      ],
+      "sub_judge_label": "Conflicting Evidence/Cherrypicking",
+      "overrode_sub_judge": false,
+      "decided_by": "llm"
+     },
+     {
+      "claim_id": "clm_40d308b114",
+      "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+      "label": "Not Enough Evidence",
+      "confidence": 65,
+      "stronger_side": "both",
+      "reasoning": "The claim is supported by several secondary reports of edible honey in tombs (ev_6cb2903a3e, ev_e31ab5f1d9, ev_a5018f386c, ev_38e8791fc1, ev_ce46b3c42e–ev_2e55b25d06), but there is credible skepticism and lack of primary corroboration (ev_3cb0a513bb, ev_74ba20bc02, ev_2b893f791a). Not enough evidence to confirm or refute.",
+      "key_evidence_ids": [
+       "ev_3cb0a513bb",
+       "ev_74ba20bc02",
+       "ev_2b893f791a"
+      ],
+      "sub_judge_label": "Refuted",
+      "overrode_sub_judge": true,
+      "decided_by": "llm"
+     }
+    ]
+   },
+   "report": {
+    "post_id": "post_3c3052b09e",
+    "overall_label": "Not Enough Evidence",
+    "headline": "Couldn't verify.",
+    "why": "There isn't enough solid proof to clearly confirm or refute the claims.",
+    "strongest_source": "https://www.tripsinegypt.com/blog/ancient-egyptian-civilization/honey-in-ancient-egypt-and-ancient-egyptian-tombs",
+    "strongest_evidence_id": "ev_74ba20bc02",
+    "claim_rows": [
+     {
+      "claim_id": "clm_d32fa61b5e",
+      "claim_text": "Honey never spoils.",
+      "label": "Conflicting Evidence/Cherrypicking",
+      "reason": "Sources disagree: some say honey lasts indefinitely with proper storage, others warn it can spoil if not stored well.",
+      "evidence_ids": [
+       "ev_b49d46ac46",
+       "ev_69c828ba39",
+       "ev_5d6db059c1"
+      ]
+     },
+     {
+      "claim_id": "clm_40d308b114",
+      "claim_text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+      "label": "Not Enough Evidence",
+      "reason": "There are reports of edible honey in tombs, but no primary sources; credible testing does not confirm edibility.",
+      "evidence_ids": [
+       "ev_3cb0a513bb",
+       "ev_74ba20bc02",
+       "ev_2b893f791a"
+      ]
+     }
+    ],
+    "full_report": "Claim 1: Honey never spoils.\nVerdict: Conflicting Evidence/Cherrypicking.\nev_b49d46ac46 states honey is safe to eat indefinitely when stored and handled properly. ev_69c828ba39 notes that while honey has a long shelf life, it can spoil if stored improperly. ev_5d6db059c1 adds that unprocessed honey can ferment at ambient temperature due to high moisture and yeast, supporting the spoilage concern.\n\nClaim 2: Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.\nVerdict: Not Enough Evidence.\nev_3cb0a513bb and ev_74ba20bc02 point to lack of primary sources for edible honey in tombs. ev_2b893f791a reports that chemical testing did not prove the material was still edible honey. Taken together, these undermine a solid confirmation of the claim.",
+    "written_by": "llm"
+   },
+   "citations": {
+    "passed": true,
+    "n_cited": 6,
+    "issues": [],
+    "refetched": false
+   },
+   "gate": {
+    "deliver": false,
+    "reasons": [
+     "claim 2: Main Judge changed the sub-judge's label (Refuted -> Not Enough Evidence)"
+    ]
+   },
+   "review": null
+  },
+  "review_request": {
+   "reasons": [
+    "claim 2: Main Judge changed the sub-judge's label (Refuted -> Not Enough Evidence)"
+   ],
+   "post": "Honey never spoils! Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible. Honestly, honey is the best sweetener ever.",
+   "overall_label": "Not Enough Evidence",
+   "plain_answer": "Couldn't verify.\nThere isn't enough solid proof to clearly confirm or refute the claims.\nSource: https://www.tripsinegypt.com/blog/ancient-egyptian-civilization/honey-in-ancient-egypt-and-ancient-egyptian-tombs",
+   "claims": [
+    {
+     "claim_id": "clm_d32fa61b5e",
+     "claim": "Honey never spoils.",
+     "label": "Conflicting Evidence/Cherrypicking",
+     "confidence": 70,
+     "reasoning": "The sources present both sides: some claim honey lasts indefinitely with proper storage (ev_b49d46ac46, ev_a77fe21672, ev_aa35ebd127) while others warn spoilage under improper storage (ev_69c828ba39, ev_5d6db059c1, ev_f6e3dc9228). Given the mix, there is no single consensus; the claim has conflicting evidence."
+    },
+    {
+     "claim_id": "clm_40d308b114",
+     "claim": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+     "label": "Not Enough Evidence",
+     "confidence": 65,
+     "reasoning": "The claim is supported by several secondary reports of edible honey in tombs (ev_6cb2903a3e, ev_e31ab5f1d9, ev_a5018f386c, ev_38e8791fc1, ev_ce46b3c42e–ev_2e55b25d06), but there is credible skepticism and lack of primary corroboration (ev_3cb0a513bb, ev_74ba20bc02, ev_2b893f791a). Not enough evidence to confirm or refute."
+    }
+   ]
+  },
+  "stats": {
+   "seconds": 110.1,
+   "tokens": 133385,
+   "input_tokens": 89603,
+   "output_tokens": 43782,
+   "llm_calls": 25,
+   "searches": 16,
+   "search_backends": [
+    "tavily"
+   ],
+   "model": "@30875-fall26-openai/gpt-5-nano"
+  },
+  "problems": [],
+  "error": null
+ },
+ "events": [
+  {
+   "ts": "2026-11-29T06:07:00.993400Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "find_claims",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:03.860402Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "claim_finder",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2870.9,
+   "input_tokens": 709,
+   "output_tokens": 471,
+   "data": {
+    "reasoning_effort": "low"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.860402Z",
+   "run_id": "run_1f4591ef29",
+   "event": "claims_found",
+   "agent": "claim_finder",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "n_claims": 2,
+    "n_dropped_over_limit": 0,
+    "skipped": [
+     "Honesty, honey is the best sweetener ever."
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.876154Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "find_claims",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2874.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:03.878507Z",
+   "run_id": "run_1f4591ef29",
+   "event": "claims",
+   "agent": "api",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claims": [
+     {
+      "claim_id": "clm_d32fa61b5e",
+      "post_id": "post_3c3052b09e",
+      "text": "Honey never spoils.",
+      "original_span": "Honey never spoils!",
+      "claim_date": null,
+      "rank": 0
+     },
+     {
+      "claim_id": "clm_40d308b114",
+      "post_id": "post_3c3052b09e",
+      "text": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+      "original_span": "Archaeologists have found pots of honey in ancient Egyptian tombs that were still edible.",
+      "claim_date": null,
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.879500Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.880533Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.885400Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.888070Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.888070Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.891058Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.891058Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.890058Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.892897Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:03.894061Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.317779Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2423.8,
+   "input_tokens": 997,
+   "output_tokens": 355,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.318786Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:does honey spoil over time",
+     "web_search:honey shelf life myths"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.319785Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2425.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.386050Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2488.3,
+   "input_tokens": 974,
+   "output_tokens": 331,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.387050Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:honey shelf life myth does honey spoil",
+     "web_search:why does honey not spoil enzymes moisture content acidity"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.387050Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2489.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.388952Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.390032Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.392668Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.394924Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.809813Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2908.5,
+   "input_tokens": 987,
+   "output_tokens": 408,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.810966Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:honey in ancient Egyptian tombs edible",
+     "web_search:pots of honey tomb ancient Egypt edible evidence"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.811977Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2910.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.224716Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3323.1,
+   "input_tokens": 1010,
+   "output_tokens": 490,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.227368Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:ancient Egyptian honey tomb edible claim",
+     "web_search:pots of honey found in Egyptian tombs edible evidence"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.228500Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3326.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.231292Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.232070Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.234095Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.234095Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.627158Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1237.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 1,
+    "query": "does honey spoil over time",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.manukadoctor.com/blogs/content/insights-on-honeys-expiry-does-honey-spoil",
+     "https://savannahbee.com/blogs/honey-education-hub/does-honey-expire",
+     "https://nateshoney.com/does-honey-expire"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.957297Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1560.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 1,
+    "query": "honey shelf life myth does honey spoil",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.bjc.org/news/honey-myths-and-facts",
+     "https://www.facebook.com/HukaHoneyHive/posts/myth-buster-mondaymyth-honey-lasts-forever-because-its-full-of-preservativesbust/1468805898615761",
+     "https://extension.msstate.edu/blogs/extension-for-real-life/does-honey-go-bad"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:08.484233Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1248.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_40d308b114",
+    "round": 1,
+    "query": "honey in ancient Egyptian tombs edible",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://drinkinghornmeadery.com/discover-the-best-na-drinks-in-flagstaff-your-guide-to-craft-non-alcoholic-beverages-copy",
+     "https://localhivehoney.com/blogs/blog/historical-honey-ancient-egypt",
+     "https://historyfacts.com/world-history/fact/archaeologists-have-found-3000-year-old-pots-of-honey-that-are-still-edible"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:08.493196Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 534.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 1,
+    "url": "https://www.facebook.com/HukaHoneyHive/posts/myth-buster-mondaymyth-honey-lasts-forever-because-its-full-of-preservativesbust/1468805898615761",
+    "final_url": "https://www.facebook.com/HukaHoneyHive/posts/myth-buster-mondaymyth-honey-lasts-forever-because-its-full-of-preservativesbust/1468805898615761",
+    "chars": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:08.680526Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1443.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_40d308b114",
+    "round": 1,
+    "query": "ancient Egyptian honey tomb edible claim",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.tripsinegypt.com/blog/ancient-egyptian-civilization/honey-in-ancient-egypt-and-ancient-egyptian-tombs",
+     "https://alsafahoney.net/benefits/honey-in-ancient-egypt",
+     "https://www.reddit.com/r/ancientegypt/comments/1tckw3a/fact_check_did_king_tuts_tomb_contain_edible_honey"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:08.793789Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1157.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 1,
+    "query": "honey shelf life myths",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 8,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 2
+    },
+    "dropped_urls": [
+     "https://extension.msstate.edu/blogs/extension-for-real-life/does-honey-go-bad",
+     "https://www.bjc.org/news/honey-myths-and-facts"
+    ],
+    "kept_urls": [
+     "https://goodfriendhoney.com/journal/honey-storage-myths.html",
+     "https://www.aucklandbeekeepersclub.org.nz/articles/the-shelf-life-of-honey-a-sticky-myth-uncovered",
+     "https://www.beekeepingforveterans.com/post/5-common-honey-myths"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:09.019234Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 222.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 1,
+    "url": "https://goodfriendhoney.com/journal/honey-storage-myths.html",
+    "final_url": "https://goodfriendhoney.com/journal/honey-storage-myths.html",
+    "chars": 4047
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:09.038341Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 357.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_40d308b114",
+    "round": 1,
+    "url": "https://www.reddit.com/r/ancientegypt/comments/1tckw3a/fact_check_did_king_tuts_tomb_contain_edible_honey",
+    "final_url": "https://www.reddit.com/r/ancientegypt/comments/1tckw3a/fact_check_did_king_tuts_tomb_contain_edible_honey/",
+    "chars": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:09.460035Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 446.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 1,
+    "url": "https://www.beekeepingforveterans.com/post/5-common-honey-myths",
+    "final_url": "https://www.beekeepingforveterans.com/post/5-common-honey-myths",
+    "chars": 3895
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:09.960584Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1467.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 1,
+    "query": "why does honey not spoil enzymes moisture content acidity",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 11,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.amesfarm.com/blogs/honey/why-honey-doesnt-spoil-the-science-explained",
+     "https://www.compoundchem.com/2014/08/21/chemistryofhoney",
+     "https://the3beez.com/en/blogs/news/why-honey-does-not-spoil"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:09.960584Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1478.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_40d308b114",
+    "round": 1,
+    "query": "pots of honey tomb ancient Egypt edible evidence",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 8,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 3
+    },
+    "dropped_urls": [
+     "https://historyfacts.com/world-history/fact/archaeologists-have-found-3000-year-old-pots-of-honey-that-are-still-edible",
+     "https://localhivehoney.com/blogs/blog/historical-honey-ancient-egypt",
+     "https://www.reddit.com/r/ancientegypt/comments/1tckw3a/fact_check_did_king_tuts_tomb_contain_edible_honey"
+    ],
+    "kept_urls": [
+     "https://www.facebook.com/RecordedRealityHQ/videos/the-ancient-honey-still-edible-after-thousands-of-yearsin-1922-howard-carters-te/2215888748979589",
+     "https://dallasexpress.com/health/what-3000-year-old-egyptian-honey-teaches-us-about-food-that-never-spoils",
+     "https://gwern.net/doc/history/1975-leek.pdf"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:12.126684Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3097.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_40d308b114",
+    "round": 1,
+    "query": "pots of honey found in Egyptian tombs edible evidence",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 11,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 5
+    },
+    "dropped_urls": [
+     "https://dallasexpress.com/health/what-3000-year-old-egyptian-honey-teaches-us-about-food-that-never-spoils",
+     "https://historyfacts.com/world-history/fact/archaeologists-have-found-3000-year-old-pots-of-honey-that-are-still-edible",
+     "https://gwern.net/doc/history/1975-leek.pdf",
+     "https://localhivehoney.com/blogs/blog/historical-honey-ancient-egypt",
+     "https://www.reddit.com/r/ancientegypt/comments/1tckw3a/fact_check_did_king_tuts_tomb_contain_edible_honey"
+    ],
+    "kept_urls": [
+     "https://www.futura-sciences.com/en/everyone-says-honey-from-egyptian-tombs-was-still-edible-after-3-000-years-theres-no-record-anyone-ever-tasted-it-but-the-jar-in-your-pantry-really-is-almost-impossible-to-spoil-g1_901326",
+     "https://www.facebook.com/fishworldgame/posts/-did-you-know-honey-can-last-for-thousands-of-years-pots-of-honey-found-in-ancie/1195167979710006",
+     "https://www.youtube.com/watch?v=tzGa7lVnqtk"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:12.524759Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 386.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_40d308b114",
+    "round": 1,
+    "url": "https://www.facebook.com/fishworldgame/posts/-did-you-know-honey-can-last-for-thousands-of-years-pots-of-honey-found-in-ancie/1195167979710006",
+    "final_url": "https://www.facebook.com/fishworldgame/posts/-did-you-know-honey-can-last-for-thousands-of-years-pots-of-honey-found-in-ancie/1195167979710006",
+    "chars": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:18.432313Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 8457.1,
+   "input_tokens": 4510,
+   "output_tokens": 1788,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:18.435944Z",
+   "run_id": "run_1f4591ef29",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "found_by": "supporter",
+    "round": 1,
+    "n_sources": 5,
+    "n_quotes": 6,
+    "n_kept": 6,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_b49d46ac46",
+     "ev_69c828ba39",
+     "ev_a77fe21672",
+     "ev_c07c5b3cbe",
+     "ev_aa35ebd127",
+     "ev_4c0cb6f9ef"
+    ],
+    "stances": [
+     "supports",
+     "refutes",
+     "supports",
+     "context",
+     "supports",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:18.450169Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 12054.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:20.242999Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 10770.3,
+   "input_tokens": 5644,
+   "output_tokens": 1680,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:20.245061Z",
+   "run_id": "run_1f4591ef29",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "found_by": "skeptic",
+    "round": 1,
+    "n_sources": 6,
+    "n_quotes": 6,
+    "n_kept": 6,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_0797e4c8ba",
+     "ev_cb2b67b34b",
+     "ev_a30768febf",
+     "ev_c066e9e3b1",
+     "ev_31d03f1bff",
+     "ev_6ca2267510"
+    ],
+    "stances": [
+     "supports",
+     "supports",
+     "supports",
+     "context",
+     "context",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:20.254059Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 13855.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:20.257066Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:20.258061Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:20.259946Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:20.259946Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:20.259946Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:20.259946Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:22.924177Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 12933.6,
+   "input_tokens": 5027,
+   "output_tokens": 1252,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:22.927396Z",
+   "run_id": "run_1f4591ef29",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "found_by": "supporter",
+    "round": 1,
+    "n_sources": 6,
+    "n_quotes": 5,
+    "n_kept": 4,
+    "rejected": [
+     {
+      "source_id": 2,
+      "reason": "not_verbatim",
+      "quote": "they would even be taken to the grave. … honey was also valuable enough to be stashed in King Tut’s golden tomb—still edible after 3,000 long years."
+     }
+    ],
+    "evidence_ids": [
+     "ev_6cb2903a3e",
+     "ev_e31ab5f1d9",
+     "ev_a5018f386c",
+     "ev_38e8791fc1"
+    ],
+    "stances": [
+     "supports",
+     "supports",
+     "supports",
+     "supports"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:22.938002Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 15703.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:23.959991Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3705.9,
+   "input_tokens": 2683,
+   "output_tokens": 763,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:23.959991Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:honey spoilage improper storage evidence",
+     "web_search:honey crystallization is not spoilage evidence"
+    ],
+    "targets": [
+     "ev_0797e4c8ba",
+     "ev_cb2b67b34b"
+    ],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:23.959991Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3707.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.548930Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 4279.9,
+   "input_tokens": 2699,
+   "output_tokens": 663,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.549938Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:honey fermentation spoilage improper storage evidence",
+     "web_search:crystallization honey not spoilage scientific explanation"
+    ],
+    "targets": [
+     "ev_69c828ba39",
+     "ev_4c0cb6f9ef",
+     "ev_c07c5b3cbe"
+    ],
+    "n_targets_dropped": 1,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.549938Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 4281.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.551489Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.552627Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.555591Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.556602Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.062407Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1517.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 2,
+    "query": "honey spoilage improper storage evidence",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 4
+    },
+    "dropped_urls": [
+     "https://www.bjc.org/news/honey-myths-and-facts",
+     "https://extension.msstate.edu/blogs/extension-for-real-life/does-honey-go-bad",
+     "https://www.compoundchem.com/2014/08/21/chemistryofhoney",
+     "https://nateshoney.com/does-honey-expire"
+    ],
+    "kept_urls": [
+     "https://gemebio.com/blogs/journal/does-honey-expire",
+     "https://cliffhoney.com/blogs/honey-guide/does-honey-go-bad",
+     "https://www.apiceuticals.com/does-honey-expire"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.418369Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1859.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 2,
+    "query": "honey fermentation spoilage improper storage evidence",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 6
+    },
+    "dropped_urls": [
+     "https://cliffhoney.com/blogs/honey-guide/does-honey-go-bad",
+     "https://gemebio.com/blogs/journal/does-honey-expire",
+     "https://www.apiceuticals.com/does-honey-expire",
+     "https://www.bjc.org/news/honey-myths-and-facts",
+     "https://www.compoundchem.com/2014/08/21/chemistryofhoney",
+     "https://extension.msstate.edu/blogs/extension-for-real-life/does-honey-go-bad"
+    ],
+    "kept_urls": [
+     "https://www.tandfonline.com/doi/full/10.1080/10942910600981708",
+     "https://www.webstaurantstore.com/blog/5436/does-honey-go-bad.html",
+     "https://www.facebook.com/homershoney/videos/honey-never-expires-youve-probably-heard-that-one-a-thousand-times-and-theres-a/1383274630667731"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.692943Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 14164.0,
+   "input_tokens": 3686,
+   "output_tokens": 2179,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.692943Z",
+   "run_id": "run_1f4591ef29",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "found_by": "skeptic",
+    "round": 1,
+    "n_sources": 4,
+    "n_quotes": 6,
+    "n_kept": 6,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_3cb0a513bb",
+     "ev_74ba20bc02",
+     "ev_fe061cea9b",
+     "ev_ce46b3c42e",
+     "ev_a540f8a76f",
+     "ev_00c7a969fd"
+    ],
+    "stances": [
+     "refutes",
+     "refutes",
+     "refutes",
+     "supports",
+     "context",
+     "supports"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.692943Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 19469.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.708526Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.709122Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.710432Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.711423Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.713434Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.713434Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:27.983233Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1563.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 2,
+    "query": "crystallization honey not spoilage scientific explanation",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 1
+    },
+    "dropped_urls": [
+     "https://cliffhoney.com/blogs/honey-guide/does-honey-go-bad"
+    ],
+    "kept_urls": [
+     "https://www.lappesbeesupply.com/beekeeping-blog/embracing-crystallized-honey-a-natural-transformation",
+     "https://thebesthoney.com/journal/why-honey-never-spoils",
+     "https://www.intertek.com/blog/2021/04-20-honey-crystallization"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:28.536880Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2460.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_d32fa61b5e",
+    "round": 2,
+    "query": "honey crystallization is not spoilage evidence",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 3
+    },
+    "dropped_urls": [
+     "https://www.lappesbeesupply.com/beekeeping-blog/embracing-crystallized-honey-a-natural-transformation",
+     "https://cliffhoney.com/blogs/honey-guide/does-honey-go-bad",
+     "https://www.intertek.com/blog/2021/04-20-honey-crystallization"
+    ],
+    "kept_urls": [
+     "https://hucklebeefarms.com/es/blogs/buzzing-from-the-hive/honey-crystallizes",
+     "https://honeyhivefarms.com/blogs/news/crystallized-honey-an-arizona-quality-indicator-not-a-flaw",
+     "https://bellhoney.com/blogs/news/how-to-manage-crystallization-in-bulk-raw-honey"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.293424Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2583.1,
+   "input_tokens": 2605,
+   "output_tokens": 443,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.293424Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:primary source archaeological report honey tomb egypt edible",
+     "web_search:excavation report honey jars tomb egypt primary source"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.293424Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2585.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.489358Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2771.5,
+   "input_tokens": 2619,
+   "output_tokens": 512,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.490357Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:ancient Egyptian tomb honey edible primary source",
+     "web_search:archaeology report honey jars Egypt tomb"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.491353Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2773.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.493249Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.493249Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.497298Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.497298Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:31.685307Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2185.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "query": "primary source archaeological report honey tomb egypt edible",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 1
+    },
+    "dropped_urls": [
+     "https://gwern.net/doc/history/1975-leek.pdf"
+    ],
+    "kept_urls": [
+     "https://earthlymission.com/honey-basically-never-spoils-it-has-been-found-in-millennia-old-tombs-in-perfectly-edible-condition",
+     "https://www.19fortyfive.com/2026/07/archaeologists-have-opened-tombs-sealed-for-more-than-3000-years-and-found-jars-of-honey-still-liquid-and-safe-to-eat-because-honey-is-one-of-the-only-foods-on-earth-that-never-spoils-and",
+     "https://www.instagram.com/p/Dff8LBWAv9H?__d=11%2F"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:31.959450Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2458.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "query": "ancient Egyptian tomb honey edible primary source",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 5
+    },
+    "dropped_urls": [
+     "https://www.tripsinegypt.com/blog/ancient-egyptian-civilization/honey-in-ancient-egypt-and-ancient-egyptian-tombs",
+     "https://drinkinghornmeadery.com/discover-the-best-na-drinks-in-flagstaff-your-guide-to-craft-non-alcoholic-beverages-copy",
+     "https://localhivehoney.com/blogs/blog/historical-honey-ancient-egypt",
+     "https://www.reddit.com/r/ancientegypt/comments/1tckw3a/fact_check_did_king_tuts_tomb_contain_edible_honey",
+     "https://gwern.net/doc/history/1975-leek.pdf"
+    ],
+    "kept_urls": [
+     "https://honeyhq.app/guides/oldest-honey-claims",
+     "https://realrawhoney.co.uk/blogs-real-raw-honey-honey-in-ancient-egypt",
+     "https://www.instagram.com/popular/smithsonian-3000-year-old-honey-egyptian-tomb-still-edible"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:32.228263Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 544.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "url": "https://www.instagram.com/p/Dff8LBWAv9H?__d=11%2F",
+    "final_url": "https://www.instagram.com/p/Dff8LBWAv9H?__d=11%2F",
+    "chars": 14
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:33.326617Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1373.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "query": "archaeology report honey jars Egypt tomb",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 3
+    },
+    "dropped_urls": [
+     "https://www.19fortyfive.com/2026/07/archaeologists-have-opened-tombs-sealed-for-more-than-3000-years-and-found-jars-of-honey-still-liquid-and-safe-to-eat-because-honey-is-one-of-the-only-foods-on-earth-that-never-spoils-and",
+     "https://gwern.net/doc/history/1975-leek.pdf",
+     "https://dallasexpress.com/health/what-3000-year-old-egyptian-honey-teaches-us-about-food-that-never-spoils"
+    ],
+    "kept_urls": [
+     "https://m.economictimes.com/news/international/us/scientists-found-3000-year-old-honey-in-egyptian-tombs-and-it-was-still-edible/articleshow/131862570.cms",
+     "https://www.instagram.com/p/DajC28noXDL",
+     "https://www.instagram.com/reel/Db6hId0kVQQ"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:33.869556Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 534.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "url": "https://www.instagram.com/p/DajC28noXDL",
+    "final_url": "https://www.instagram.com/p/DajC28noXDL",
+    "chars": 14
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.626796Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 7618.7,
+   "input_tokens": 5546,
+   "output_tokens": 1611,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.626796Z",
+   "run_id": "run_1f4591ef29",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "found_by": "skeptic",
+    "round": 2,
+    "n_sources": 6,
+    "n_quotes": 6,
+    "n_kept": 5,
+    "rejected": [
+     {
+      "source_id": 4,
+      "reason": "not_verbatim",
+      "quote": "Crystallization itself is not evidence of microbial spoilage. Honey crystallization is a natural process that occurs in virtually all genuine honey."
+     }
+    ],
+    "evidence_ids": [
+     "ev_ae5e6c7845",
+     "ev_5d6db059c1",
+     "ev_4c0a2bc162",
+     "ev_f6e3dc9228",
+     "ev_3f15e57145"
+    ],
+    "stances": [
+     "refutes",
+     "refutes",
+     "refutes",
+     "refutes",
+     "refutes"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.643984Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 11085.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.727988Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 7164.3,
+   "input_tokens": 5452,
+   "output_tokens": 1503,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.727988Z",
+   "run_id": "run_1f4591ef29",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "found_by": "supporter",
+    "round": 2,
+    "n_sources": 6,
+    "n_quotes": 5,
+    "n_kept": 5,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_5dd4e47dab",
+     "ev_0678c3d064",
+     "ev_84ccb1c418",
+     "ev_f6413f1ae9",
+     "ev_91f1c3f003"
+    ],
+    "stances": [
+     "supports",
+     "refutes",
+     "refutes",
+     "context",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.743552Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 11187.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.746971Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.748928Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.752973Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:35.753975Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.210482Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 5979.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "query": "excavation report honey jars tomb egypt primary source",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 1
+    },
+    "dropped_urls": [
+     "https://drinkinghornmeadery.com/discover-the-best-na-drinks-in-flagstaff-your-guide-to-craft-non-alcoholic-beverages-copy"
+    ],
+    "kept_urls": [
+     "https://meskidatesfactory.com/blog-honey-pharaohs-ancient-egypt-preservation",
+     "https://www.reddit.com/r/interestingasfuck/comments/1ivprqr/3000yearold_intact_honey_found_in_an_ancient",
+     "https://www.facebook.com/61585788574368/videos/imagine-uncovering-pots-of-honey-in-an-ancient-egyptian-tomb-over-3000-years-old/1822787989170268"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.434312Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 223.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "url": "https://www.reddit.com/r/interestingasfuck/comments/1ivprqr/3000yearold_intact_honey_found_in_an_ancient",
+    "final_url": "https://www.reddit.com/r/interestingasfuck/comments/1ivprqr/3000yearold_intact_honey_found_in_an_ancient/",
+    "chars": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.841621Z",
+   "run_id": "run_1f4591ef29",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 402.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "url": "https://www.facebook.com/61585788574368/videos/imagine-uncovering-pots-of-honey-in-an-ancient-egyptian-tomb-over-3000-years-old/1822787989170268",
+    "final_url": "https://www.facebook.com/61585788574368/videos/imagine-uncovering-pots-of-honey-in-an-ancient-egyptian-tomb-over-3000-years-old/1822787989170268",
+    "chars": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.930907Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3179.1,
+   "input_tokens": 4084,
+   "output_tokens": 574,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.930907Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [
+     "ev_cb2b67b34b",
+     "ev_ae5e6c7845",
+     "ev_4c0a2bc162",
+     "ev_f6e3dc9228",
+     "ev_3f15e57145"
+    ],
+    "n_targets_dropped": 1,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.930907Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3184.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.728610Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3976.4,
+   "input_tokens": 4095,
+   "output_tokens": 637,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.728610Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [
+     "ev_69c828ba39",
+     "ev_84ccb1c418",
+     "ev_f6413f1ae9",
+     "ev_91f1c3f003"
+    ],
+    "n_targets_dropped": 3,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.728610Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3978.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.728610Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.742358Z",
+   "run_id": "run_1f4591ef29",
+   "event": "stop",
+   "agent": "debate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "stop_reason": "max_rounds",
+    "rounds_completed": 2,
+    "n_evidence": 22,
+    "n_by_side": {
+     "supporter": 11,
+     "skeptic": 11
+    },
+    "concessions": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.742358Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.744645Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:44.011270Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 5156.9,
+   "input_tokens": 3258,
+   "output_tokens": 1051,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:44.015259Z",
+   "run_id": "run_1f4591ef29",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "found_by": "supporter",
+    "round": 2,
+    "n_sources": 4,
+    "n_quotes": 6,
+    "n_kept": 6,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_4b0b747e39",
+     "ev_1728d6b1f2",
+     "ev_4ee55ef16d",
+     "ev_2e55b25d06",
+     "ev_d22409f5d9",
+     "ev_0ba294ff16"
+    ],
+    "stances": [
+     "supports",
+     "supports",
+     "supports",
+     "supports",
+     "context",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:44.027642Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 14529.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:46.526831Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 12662.4,
+   "input_tokens": 4356,
+   "output_tokens": 1590,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:46.542320Z",
+   "run_id": "run_1f4591ef29",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "found_by": "skeptic",
+    "round": 2,
+    "n_sources": 6,
+    "n_quotes": 4,
+    "n_kept": 4,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_70aacb5acc",
+     "ev_a21fb6f7b3",
+     "ev_9f2fb04127",
+     "ev_2b893f791a"
+    ],
+    "stances": [
+     "refutes",
+     "supports",
+     "context",
+     "refutes"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:46.552333Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 17051.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:46.555326Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:46.556388Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:46.561743Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:46.562710Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:48.959928Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2399.3,
+   "input_tokens": 4277,
+   "output_tokens": 407,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:48.959928Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:48.959928Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2401.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:49.595433Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3035.7,
+   "input_tokens": 4265,
+   "output_tokens": 438,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:49.595433Z",
+   "run_id": "run_1f4591ef29",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [
+     "ev_74ba20bc02",
+     "ev_2b893f791a"
+    ],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:49.595433Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3038.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:49.595433Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:49.595433Z",
+   "run_id": "run_1f4591ef29",
+   "event": "stop",
+   "agent": "debate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "stop_reason": "max_rounds",
+    "rounds_completed": 2,
+    "n_evidence": 20,
+    "n_by_side": {
+     "supporter": 10,
+     "skeptic": 10
+    },
+    "concessions": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:49.595433Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:49.595433Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:10.255520Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "sub_judge",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 30510.2,
+   "input_tokens": 5828,
+   "output_tokens": 9084,
+   "data": {
+    "reasoning_effort": "medium",
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:10.256521Z",
+   "run_id": "run_1f4591ef29",
+   "event": "sub_judge",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e",
+    "decided_by": "llm",
+    "stop_reason": "max_rounds",
+    "stronger_side": "both",
+    "weights": {
+     "Supported": 28,
+     "Refuted": 28,
+     "Not Enough Evidence": 12,
+     "Conflicting Evidence/Cherrypicking": 32
+    },
+    "top_label": "Conflicting Evidence/Cherrypicking",
+    "side_label_mismatch": false,
+    "key_evidence_ids": [
+     "ev_b49d46ac46",
+     "ev_69c828ba39",
+     "ev_5d6db059c1"
+    ],
+    "raw_weight_sum": 100,
+    "dropped_ids": [],
+    "unreviewed_ids": [],
+    "bad_citations": [],
+    "stance_changes": 1
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:10.257472Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 30512.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:10.261571Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 66380.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_d32fa61b5e"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:23.992242Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "sub_judge",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 34388.7,
+   "input_tokens": 5575,
+   "output_tokens": 9449,
+   "data": {
+    "reasoning_effort": "medium",
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:23.992242Z",
+   "run_id": "run_1f4591ef29",
+   "event": "sub_judge",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114",
+    "decided_by": "llm",
+    "stop_reason": "max_rounds",
+    "stronger_side": "both",
+    "weights": {
+     "Supported": 25,
+     "Refuted": 40,
+     "Not Enough Evidence": 20,
+     "Conflicting Evidence/Cherrypicking": 15
+    },
+    "top_label": "Refuted",
+    "side_label_mismatch": true,
+    "key_evidence_ids": [
+     "ev_3cb0a513bb",
+     "ev_2b893f791a",
+     "ev_74ba20bc02"
+    ],
+    "raw_weight_sum": 100,
+    "dropped_ids": [],
+    "unreviewed_ids": [],
+    "bad_citations": [],
+    "stance_changes": 1
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:23.992242Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 34390.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:23.992242Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 80119.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_40d308b114"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:23.992242Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "main_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:47.077210Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "main_judge",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 23069.5,
+   "input_tokens": 7607,
+   "output_tokens": 5206,
+   "data": {
+    "reasoning_effort": "medium"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:47.077210Z",
+   "run_id": "run_1f4591ef29",
+   "event": "main_judge",
+   "agent": "main_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_3c3052b09e",
+    "note": null,
+    "labels": {
+     "clm_d32fa61b5e": "Conflicting Evidence/Cherrypicking",
+     "clm_40d308b114": "Not Enough Evidence"
+    },
+    "confidence": {
+     "clm_d32fa61b5e": 70,
+     "clm_40d308b114": 65
+    },
+    "decided_by": {
+     "clm_d32fa61b5e": "llm",
+     "clm_40d308b114": "llm"
+    },
+    "overrides": [
+     "clm_40d308b114"
+    ],
+    "cross_claim": [],
+    "bad_refs": [],
+    "missing_decisions": [],
+    "unsupported_labels": [],
+    "n_findings_dropped": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:47.077210Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "main_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 23072.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:47.077210Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "report",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:51.119210Z",
+   "run_id": "run_1f4591ef29",
+   "event": "llm_call",
+   "agent": "writer",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 4034.8,
+   "input_tokens": 1110,
+   "output_tokens": 897,
+   "data": {
+    "reasoning_effort": "low"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:51.120208Z",
+   "run_id": "run_1f4591ef29",
+   "event": "report",
+   "agent": "writer",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_3c3052b09e",
+    "overall_label": "Not Enough Evidence",
+    "written_by": "llm",
+    "note": null,
+    "strongest_evidence_id": "ev_74ba20bc02",
+    "bad_refs": [],
+    "n_lines_missing": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:51.121107Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "report",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 4037.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124106Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124942Z",
+   "run_id": "run_1f4591ef29",
+   "event": "citation_check",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_3c3052b09e",
+    "passed": true,
+    "n_cited": 6,
+    "refetched": false,
+    "issues": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124942Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124942Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124942Z",
+   "run_id": "run_1f4591ef29",
+   "event": "gate",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "deliver": false,
+    "reasons": [
+     "claim 2: Main Judge changed the sub-judge's label (Refuted -> Not Enough Evidence)"
+    ],
+    "reviewed": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124942Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124942Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_start",
+   "agent": "human_review",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124942Z",
+   "run_id": "run_1f4591ef29",
+   "event": "node_end",
+   "agent": "human_review",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "outcome": "interrupt"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124942Z",
+   "run_id": "run_1f4591ef29",
+   "event": "interrupt",
+   "agent": "human_review",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "reasons": [
+     "claim 2: Main Judge changed the sub-judge's label (Refuted -> Not Enough Evidence)"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:51.124942Z",
+   "run_id": "run_1f4591ef29",
+   "event": "run_status",
+   "agent": "api",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "status": "needs_review"
+   }
+  }
+ ]
+}

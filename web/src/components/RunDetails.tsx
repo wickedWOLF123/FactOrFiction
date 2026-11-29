@@ -85,7 +85,9 @@ export function RunDetails({ run }: { run: CheckRun }) {
             const [first, ...rest] = para.split('\n')
             return (
               <div key={i}>
-                <p className="font-semibold text-stone-800">{first}</p>
+                <p className={rest.length ? 'font-semibold text-stone-800' : 'leading-relaxed text-stone-700'}>
+                  <RichText text={first} />
+                </p>
                 {rest.map((line, j) => (
                   <p key={j} className="leading-relaxed text-stone-700">
                     <RichText text={line} />
@@ -100,7 +102,7 @@ export function RunDetails({ run }: { run: CheckRun }) {
       <Disclosure
         icon={ShieldCheck}
         title="Quality checks"
-        subtitle={`Citations: ${citations.passed ? 'passed' : 'failed'} · Gate: ${gate.deliver ? 'sent straight away' : 'held for review'}`}
+        subtitle={`Citations: ${citations.passed ? 'passed' : 'failed'} · Gate: ${gate.deliver ? 'no review needed' : 'held for review'}`}
         className="py-2"
       >
         <div className="space-y-4 pb-2 pl-8">
@@ -110,7 +112,7 @@ export function RunDetails({ run }: { run: CheckRun }) {
               Citation check {citations.passed ? 'passed' : 'failed'}
             </p>
             <p className="text-stone-600">
-              {plural(citations.n_cited, 'cited quote')} checked against the evidence store{citations.refetched && ' and the live pages'}.
+              {plural(citations.n_cited, 'cited quote')} compared with the page text the pipeline read{citations.refetched && ' and with the live pages'}. This does not check whether a source is right.
             </p>
             {citations.issues.length > 0 && (
               <ul className="mt-2 space-y-1 text-sm">

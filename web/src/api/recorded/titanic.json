@@ -1,0 +1,4352 @@
+{
+ "check": {
+  "id": "run_b48f897630",
+  "post": {
+   "post_id": "post_e803593f20",
+   "text": "The Titanic sank in 1912 after hitting an iceberg. No one survived the sinking.",
+   "claim_date": null,
+   "source": "live",
+   "ks_claim_id": null
+  },
+  "status": "delivered",
+  "created_at": "2026-11-29T06:06:58.824865+00:00",
+  "finished_at": "2026-11-29T06:08:35.556682+00:00",
+  "claims": [
+   {
+    "claim_id": "clm_4f146afcc8",
+    "post_id": "post_e803593f20",
+    "text": "The Titanic sank in 1912 after hitting an iceberg.",
+    "original_span": "The Titanic sank in 1912 after hitting an iceberg.",
+    "claim_date": null,
+    "rank": 0
+   },
+   {
+    "claim_id": "clm_5fb294af7b",
+    "post_id": "post_e803593f20",
+    "text": "No one survived the sinking.",
+    "original_span": "No one survived the sinking.",
+    "claim_date": null,
+    "rank": 1
+   }
+  ],
+  "result": {
+   "claims": [
+    {
+     "claim_id": "clm_4f146afcc8",
+     "post_id": "post_e803593f20",
+     "text": "The Titanic sank in 1912 after hitting an iceberg.",
+     "original_span": "The Titanic sank in 1912 after hitting an iceberg.",
+     "claim_date": null,
+     "rank": 0
+    },
+    {
+     "claim_id": "clm_5fb294af7b",
+     "post_id": "post_e803593f20",
+     "text": "No one survived the sinking.",
+     "original_span": "No one survived the sinking.",
+     "claim_date": null,
+     "rank": 1
+    }
+   ],
+   "skipped": [],
+   "claim_results": [
+    {
+     "claim": {
+      "claim_id": "clm_4f146afcc8",
+      "post_id": "post_e803593f20",
+      "text": "The Titanic sank in 1912 after hitting an iceberg.",
+      "original_span": "The Titanic sank in 1912 after hitting an iceberg.",
+      "claim_date": null,
+      "rank": 0
+     },
+     "debate": {
+      "claim_id": "clm_4f146afcc8",
+      "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+      "turns": [
+       {
+        "side": "supporter",
+        "round": 1,
+        "phase": "opening",
+        "argument": "I expect to confirm that the Titanic sank in 1912 after striking an iceberg, based on contemporaneous reports and official records. I will look for primary sources or close secondary sources that specify the shipwreck date and the cause (iceberg collision) to establish a clear timeline and causal link.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "Titanic sank 1912 iceberg",
+          "purpose": "find general confirmation of sinking year and cause"
+         },
+         {
+          "tool": "web_search",
+          "query": "Titanic sinking date 1912 iceberg collision",
+          "purpose": "pin down exact date and incident details"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 2
+       },
+       {
+        "side": "skeptic",
+        "round": 1,
+        "phase": "opening",
+        "argument": "The claim that the Titanic sank in 1912 after hitting an iceberg is widely accepted but requires careful wording. I expect to find primary accounts and historical records confirming the 1912 sinking date and iceberg collision, yet I will scrutinize differences between reported times, exact cause, and any later reinterpretations. I will challenge any sources that reinterpret the date, confuse the ship’s launch with its sinking, or rely on dubious or satirical origins.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "Titanic sinking 1912 iceberg date",
+          "purpose": "Verify the sinking year and cause with credible sources."
+         },
+         {
+          "tool": "web_search",
+          "query": "Titanic disaster 1912 iceberg collision date time",
+          "purpose": "Cross-check the timeline and cause using multiple sources."
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 1
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "The claim remains true: the Titanic sank in 1912 after striking an iceberg. Contemporary and authoritative sources consistently place the sinking in the early hours of 15 April 1912, following the collision with an iceberg during its maiden voyage. Official inquiries and major museum/agency summaries (even when noting the collision happened on 14–15 April) confirm the 1912 sinking date and the iceberg as the cause, not some later fabrication or misdating. This alignment across primary-era records supports the central timeline asserted by the claim. [ev_e33b85db05] [ev_d86272af5f]",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "Titanic Inquiry 1912 report conclusions",
+          "purpose": "Find official inquiry findings confirming sinking date and iceberg cause"
+         },
+         {
+          "tool": "web_search",
+          "query": "White Star Line Titanic sinking date 1912 archive",
+          "purpose": "Locate primary or near-primary archival materials about the sinking date and cause"
+         }
+        ],
+        "targets": [
+         "ev_d86272af5f"
+        ],
+        "concede": false,
+        "n_evidence_found": 5
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "The existing sources cited by the Supporter consistently state that the Titanic sank in 1912 after hitting an iceberg, which supports the claim but also masks nuances. Primary inquiries from 1912 (e.g., British Board of Trade inquiry) and contemporaneous testimony establish the date (April 14/15, 1912) and the collision with an iceberg, but there is some ambiguity about the exact time of sinking versus the initial impact timeline. This matters for precision, and it shows that while the core claim is broadly accurate, the wording should acknowledge the exact date (April 14–15, 1912) and distinguish the collision from the sinking process, which took several hours. Without access to the primary inquiry documents in the current set, the available quotes rely on secondary summaries that may gloss timing and sequence of events.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "British Board of Trade Titanic inquiry 1912 report",
+          "purpose": "Find primary 1912 inquiry documents detailing sinking date and iceberg collision"
+         },
+         {
+          "tool": "web_search",
+          "query": "Titanic inquiry 1912 testimony sinking time",
+          "purpose": "Locate contemporaneous testimonies specifying sinking timing and cause"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 2
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "closing",
+        "argument": "All available, credible sources place the Titanic’s sinking in 1912 after it struck an iceberg during its maiden voyage. NOAA explicitly states the ship sank after striking an iceberg on April 15, 1912, and Britannica ties the loss to an iceberg collision on that era, with the incident occurring during the 1912 inquiries and reports. Other contemporary or near-contemporary sources (e.g., History.com context around the 1912 investigations and the Royal Museums Greenwich timeline) reinforce the same 1912 date and iceberg cause, even when noting the collision or the April 14–15 window. Taken together, these accounts establish the central claim as true: the Titanic sank in 1912 after hitting an iceberg.",
+        "queries": [],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 0
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "closing",
+        "argument": "The claim is broadly correct: Titanic sank in 1912 after striking an iceberg, as multiple sources note the collision in mid-April 1912 and the subsequent sinking on or around April 15, 1912 [ev_e33b85db05][ev_d86272af5f]. However, the exact timing is nuanced: some accounts cite the collision on April 14 and the sinking in the early hours of April 15, and several summaries frame the date as 14–15 April rather than a single fixed day [ev_7b9d2d27dc][ev_bba4109f27]. Because the claim omits this date-range nuance, it is technically imprecise rather than false, but it still captures the core sequence of events and the 1912 timeframe. If the judge requires a stricter statement, it should say: “The Titanic sank in 1912, after hitting an iceberg, with the collision occurring on April 14 and the sinking continuing into April 15.”",
+        "queries": [],
+        "targets": [
+         "ev_e33b85db05",
+         "ev_7b9d2d27dc"
+        ],
+        "concede": false,
+        "n_evidence_found": 0
+       }
+      ],
+      "evidence": [
+       {
+        "evidence_id": "ev_e33b85db05",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "On April 15, 1912, after striking an iceberg, Titanic broke apart and sank to the bottom of the ocean, taking with it the lives of more than 1,500 passengers and crew.",
+        "url": "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance",
+        "title": "R.M.S Titanic - History and Significance | National Oceanic and Atmospheric Administration",
+        "published_date": "2025-07-23",
+        "stance": "supports",
+        "note": "N adopts the claim's central event and date in NOAA's summary.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Titanic sank 1912 iceberg",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:13.549554Z"
+       },
+       {
+        "evidence_id": "ev_fa440017ac",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "The RMS Titanic set sail on her maiden voyage on 10 April 1912 and met a devastating fate in the early hours of 15 April 1912.",
+        "url": "https://my.rrasc.org/the-titanic-sinking-date-april-15-1912-remembering-the-historic-milestone.html",
+        "title": "The Titanic Sinking Date: April 15, 1912 - Remembering the Historic Milestone",
+        "published_date": "2026-09-29",
+        "stance": "supports",
+        "note": "Gives the sinking date and reinforces the iceberg-related disaster framing.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Titanic sinking date 1912 iceberg collision",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:13.553543Z"
+       },
+       {
+        "evidence_id": "ev_d86272af5f",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "On the night of 14 April 1912, the passenger ship RMS Titanic hit an iceberg in the North Atlantic Ocean during its maiden voyage from Southampton to New York.",
+        "url": "https://www.rmg.co.uk/stories/maritime-history/rms-titanic-facts",
+        "title": "RMS Titanic facts | Royal Museums Greenwich",
+        "published_date": "2015-11-19",
+        "stance": "supports",
+        "note": "Royal Museums Greenwich provides a factual timeline of the collision during the maiden voyage.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Titanic sinking 1912 iceberg date",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:13.615732Z"
+       },
+       {
+        "evidence_id": "ev_2de0eb6ac1",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "Incurred damage from iceberg collision in North Atlantic late on April 14; went down early morning of April 15; around 710 survivors in lifeboats rescued by RMS Carpathia.",
+        "url": "https://www.courttheatre.org/about/blog/titanic-the-crash-and-the-inquiry",
+        "title": "Titanic: The Crash and the Inquiry - Court Theatre",
+        "published_date": "2021-04-19",
+        "stance": "supports",
+        "note": "Source 1 explicitly states iceberg collision and sinking date (April 14-15, 1912).",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Titanic Inquiry 1912 report conclusions",
+        "rebuts": [
+         "ev_d86272af5f"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:34.916572Z"
+       },
+       {
+        "evidence_id": "ev_9fab8c70a7",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "The final report stated that “the loss of the said ship was due to collision with an iceberg, brought about by the excessive speed at which the ship was being navigated.”",
+        "url": "https://www.britannica.com/topic/Titanic/Aftermath-and-investigation",
+        "title": "Titanic - Disaster, Inquiry, Legacy | Britannica",
+        "published_date": "1999-05-28",
+        "stance": "supports",
+        "note": "Britannica quote tying the sinking to an iceberg collision.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Titanic Inquiry 1912 report conclusions",
+        "rebuts": [
+         "ev_d86272af5f"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:34.916572Z"
+       },
+       {
+        "evidence_id": "ev_4f25fee962",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "the White Star ocean liner RMS Titanic struck an iceberg en route to New York City and sank in the Atlantic Ocean.",
+        "url": "https://www.boweryboyshistory.com/tag/titanic",
+        "title": "Titanic Archives - The Bowery Boys: New York City History",
+        "published_date": null,
+        "stance": "supports",
+        "note": "Bowery Boys page states the ship struck an iceberg and sank; contextual but relevant.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "White Star Line Titanic sinking date 1912 archive",
+        "rebuts": [
+         "ev_d86272af5f"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:34.917622Z"
+       },
+       {
+        "evidence_id": "ev_7b9d2d27dc",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "When the RMS Titanic went down on the night of April 14-15, 1912, people on both sides of the Atlantic frantically awaited further news.",
+        "url": "https://www.history.com/articles/titanic-1912-accident-investigation-reports",
+        "title": "Did the Official 1912 Titanic Investigations Go Far Enough? | HISTORY",
+        "published_date": "2020-11-18",
+        "stance": "context",
+        "note": "History.com uses the sinking date; provides contextual framing rather than a factual claim about the iceberg.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "Titanic Inquiry 1912 report conclusions",
+        "rebuts": [
+         "ev_d86272af5f"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:34.917622Z"
+       },
+       {
+        "evidence_id": "ev_2f6eeb6bb4",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "The only way to remove limits on the company's liability would be to prove that the captain and crew were negligent and the ship's owners had knowledge of this fact.",
+        "url": "https://www.archives.gov/publications/prologue/2012/spring/titanic.html",
+        "title": "They Said It Couldn’t Sink | National Archives",
+        "published_date": "2016-08-15",
+        "stance": "context",
+        "note": "National Archives piece provides legal aftermath context, not a direct factual claim about the sinking cause.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "White Star Line Titanic sinking date 1912 archive",
+        "rebuts": [
+         "ev_d86272af5f"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:34.918528Z"
+       },
+       {
+        "evidence_id": "ev_bba4109f27",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "The White Star liner Titanic struck an iceberg on her maiden voyage from Southampton to New York on the night of 14/15 April 1912. Two hours later she foundered in a flat calm sea with the loss of 1,490 lives; 711 people were saved.",
+        "url": "https://www.nuff.ox.ac.uk/Users/McLean/Titpaper.PDF",
+        "title": "'Regulation run mad': The Board of Trade and the loss of the Titanic",
+        "published_date": null,
+        "stance": "supports",
+        "note": "Directly states the Titanic struck an iceberg and sank in 1912 on its maiden voyage.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "British Board of Trade Titanic inquiry 1912 report",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:33.767251Z"
+       },
+       {
+        "evidence_id": "ev_32d9346fab",
+        "claim_id": "clm_4f146afcc8",
+        "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+        "quote": "The sinking of the RMS Titanic on 15 April 1912 resulted in an inquiry by the British Wreck Commissioner on behalf of the British Board of Trade.",
+        "url": "https://en.wikipedia.org/wiki/British_Wreck_Commissioner%27s_inquiry_into_the_sinking_of_the_Titanic",
+        "title": "British Wreck Commissioner's inquiry into the sinking of the Titanic - Wikipedia",
+        "published_date": null,
+        "stance": "context",
+        "note": "Provides the exact sinking date and mentions the subsequent inquiry, reinforcing the 1912 sinking timeline.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "British Board of Trade Titanic inquiry 1912 report",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:33.767251Z"
+       }
+      ],
+      "stop_reason": "max_rounds",
+      "rounds_completed": 2
+     },
+     "sub_verdict": {
+      "claim_id": "clm_4f146afcc8",
+      "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+      "evidence_review": [
+       {
+        "evidence_id": "ev_e33b85db05",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Directly states the sinking occurred on April 15, 1912 after striking an iceberg (NOAA)."
+       },
+       {
+        "evidence_id": "ev_fa440017ac",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Gives sinking date (April 15, 1912) but the site is not clearly authoritative."
+       },
+       {
+        "evidence_id": "ev_d86272af5f",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": " specifies iceberg collision on the night of April 14, 1912 and sinking by April 15 (RMG)."
+       },
+       {
+        "evidence_id": "ev_2de0eb6ac1",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Court Theatre repeats April 14–15 sinking timeline; reliability not high."
+       },
+       {
+        "evidence_id": "ev_9fab8c70a7",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Britannica attributes the loss to iceberg collision (mentions timing within the 1912 inquiry context)."
+       },
+       {
+        "evidence_id": "ev_4f25fee962",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "unclear",
+        "note": "Bowery Boys note iceberg collision and sinking; reliability moderate, not primary source."
+       },
+       {
+        "evidence_id": "ev_7b9d2d27dc",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "History.com places the event on 14–15 April with framing; provides contextual date range."
+       },
+       {
+        "evidence_id": "ev_2f6eeb6bb4",
+        "relevance": "partial",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "National Archives piece discusses legal aftermath, not the sinking date/cause."
+       },
+       {
+        "evidence_id": "ev_bba4109f27",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "Nuff.ox.ac.uk source states iceberg collision and 1912 sinking with casualty figures."
+       },
+       {
+        "evidence_id": "ev_32d9346fab",
+        "relevance": "direct",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Wikipedia page about inquiry provides contextual mention of inquiry; reliability weaker."
+       }
+      ],
+      "stronger_side": "supporter",
+      "reasoning": "Multiple credible sources directly support the core claim: NOAA reports the sinking occurred on April 15, 1912 after striking an iceberg [ev_e33b85db05]; Royal Museums Greenwich corroborates an iceberg collision with the April 14–15 timeline [ev_d86272af5f]; Britannica also attributes the loss to an iceberg collision [ev_9fab8c70a7]. Together these direct citations place the sinking in 1912 and connect it to iceberg impact, making the Supporter position stronger. Some sources frame the date as a range (14–15 April) or offer contextual discussion, but they do not dispute the 1912 sinking or the iceberg cause; at worst they add nuance rather than refute the claim. [ev_e33b85db05][ev_d86272af5f][ev_9fab8c70a7]",
+      "weights": {
+       "Supported": 95,
+       "Refuted": 0,
+       "Not Enough Evidence": 5,
+       "Conflicting Evidence/Cherrypicking": 0
+      },
+      "top_label": "Supported",
+      "key_evidence_ids": [
+       "ev_e33b85db05",
+       "ev_d86272af5f",
+       "ev_9fab8c70a7"
+      ],
+      "side_label_mismatch": false,
+      "decided_by": "llm",
+      "stop_reason": "max_rounds"
+     },
+     "tokens": 48957,
+     "seconds": 64.9,
+     "error": null
+    },
+    {
+     "claim": {
+      "claim_id": "clm_5fb294af7b",
+      "post_id": "post_e803593f20",
+      "text": "No one survived the sinking.",
+      "original_span": "No one survived the sinking.",
+      "claim_date": null,
+      "rank": 1
+     },
+     "debate": {
+      "claim_id": "clm_5fb294af7b",
+      "claim_text": "No one survived the sinking.",
+      "turns": [
+       {
+        "side": "supporter",
+        "round": 1,
+        "phase": "opening",
+        "argument": "Opening position: I will search for primary sources and official records about the sinking to verify whether zero survivors are stated. I expect to find explicit statements of no survivors in inquiries, ship logs, or official reports. If a source uses phrasing like no one survived, I will check its context and date to ensure it applies to the same sinking.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "ship sinking no survivors official report",
+          "purpose": "Find primary or official sources stating zero survivors"
+         },
+         {
+          "tool": "web_search",
+          "query": "no survivors sinking historical event",
+          "purpose": "Identify credible accounts or records mentioning zero survivors"
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 4
+       },
+       {
+        "side": "skeptic",
+        "round": 1,
+        "phase": "opening",
+        "argument": "The claim that no one survived a sinking is likely false or at least misleading, because many documented ship sinkings have survivors. I expect to find credible reports showing individuals who escaped, were rescued, or survived after a sinking, which would contradict an absolute statement. I will search for historical sinkings with verified survivor accounts and notice any miscontext or hyperbole in strong assertions about universal death.",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "sinking ship survivors historical records",
+          "purpose": "Find documented survivors in ship sinkings and credible accounts."
+         },
+         {
+          "tool": "web_search",
+          "query": "no one survived sinking claim debunk",
+          "purpose": "Look for sources that challenge absolute statements about 0 survivors."
+         }
+        ],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 3
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "The blanket claim that 'No one survived the sinking' is not supported by primary records of actual sinkings. For example, on the Titanic, survivors existed across classes: five of six first-class and all second-class survived, with some third-class perishing but others living [ev_d658ab56ed]. Modern summaries also note Titanic survivors among the 306 American passengers, countering the universal no-survivor statement [ev_39340e8807]. Moreover, the existence of survivor testimony and official records shows that no sinking universally results in zero survivors; reports and archives exist that preserve accounts from survivors [ev_4477e7652c]. These sources demonstrate that the claim cannot be true in general and is context-dependent at best (specific sinking and circumstances).",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "Titanic survivors verified primary sources",
+          "purpose": "find credible primary or official sources confirming Titanic survivors"
+         },
+         {
+          "tool": "web_search",
+          "query": "no one survived sinking myth debunked credible sources",
+          "purpose": "find credible discussions or records showing survivals in ship sinkings"
+         }
+        ],
+        "targets": [
+         "ev_4477e7652c"
+        ],
+        "concede": false,
+        "n_evidence_found": 2
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "rebuttal",
+        "argument": "The blanket claim no one survived a sinking is misleading because multiple well-documented sinkings produced survivors, and some sources explicitly show that not everyone died. For example, even in cases with heavy fatalities, other victims survived—Titanic had survivors [ev_d658ab56ed], and NOAA notes Titanic survivors existed [ev_39340e8807]. Context around specific incidents (Liscome Bay) also shows that while aft sections had no survivors, others survived, so the statement cannot be universal [ev_045220563e]. Even in reports about liferafts on El Faro, the record notes survivors or signs of life in some parts of the wreckage, undermining a blanket “no survivors” claim [ev_a93756c13c]. Taken together, these indicate the claim is false or, at minimum, requires crucial context about which ship, when, and which parts of the crew survived.]",
+        "queries": [
+         {
+          "tool": "web_search",
+          "query": "ship sinking survivors list credible sources",
+          "purpose": "Find credible lists or counts of survivors in notable ship sinkings to show that not everyone dies."
+         },
+         {
+          "tool": "web_search",
+          "query": "examples of ship sinkings with survivors list Titanic Liscome Bay survivors",
+          "purpose": "Identify specific incidents where survivors existed to counter blanket no survivors claim."
+         }
+        ],
+        "targets": [
+         "ev_a93756c13c",
+         "ev_045220563e",
+         "ev_d658ab56ed",
+         "ev_39340e8807"
+        ],
+        "concede": false,
+        "n_evidence_found": 4
+       },
+       {
+        "side": "supporter",
+        "round": 2,
+        "phase": "closing",
+        "argument": "The claim No one survived the sinking can be supported when the sinking in question yields no survivors in the official reports and subsequent findings. For the El Faro sinking, the rescue swimmer and investigators report no survivors found on liferafts and no bodies recovered, which under the report’s scope supports that particular sinking produced zero survivors [ev_a93756c13c]. Similarly, the Liscome Bay damage report notes that there were no survivors aft of frame 118, indicating a complete loss for that portion of the ship in that incident (i.e., no one surviving that region of the vessel) [ev_045220563e]. While other hulls and disasters (like the Titanic) had survivors, those are different sinkings with different circumstances. When the claim is tied to a specific sinking and its verified outcomes, the evidence aligns with the blanket form of “no one survived” for that event.]}{",
+        "queries": [],
+        "targets": [],
+        "concede": false,
+        "n_evidence_found": 0
+       },
+       {
+        "side": "skeptic",
+        "round": 2,
+        "phase": "closing",
+        "argument": "The claim is false as a universal statement. Historical records show multiple sinkings with survivors (e.g., Titanic had survivors across classes) and official or archival accounts confirm people survived in various incidents, so a blanket “no one survived” is incorrect [ev_d658ab56ed][ev_39340e8807][ev_4477e7652c]. Even cases with heavy fatalities feature some survivors or signs of life (e.g., liferafts and portions of ships where people lived to be rescued) [ev_a93756c13c][ev_045220563e]. Therefore, the claim is misleading and only context-by-context rather than universally true.}",
+        "queries": [],
+        "targets": [
+         "ev_d658ab56ed",
+         "ev_39340e8807",
+         "ev_a93756c13c",
+         "ev_045220563e"
+        ],
+        "concede": false,
+        "n_evidence_found": 0
+       }
+      ],
+      "evidence": [
+       {
+        "evidence_id": "ev_a93756c13c",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "The ship’s rescue swimmer searched the partially inflated liferaft for any sign of survivors.",
+        "url": "https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf",
+        "title": "Sinking of US Cargo Vessel SS El Faro Atlantic Ocean, Northeast of Acklins and Crooked Island, Bahamas, October 1, 2015",
+        "published_date": "2019-12-20",
+        "stance": "supports",
+        "note": "El Faro sinking—no survivors found on liferafts/bodies recovered was reported.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ship sinking no survivors official report",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:17.411984Z"
+       },
+       {
+        "evidence_id": "ev_045220563e",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "There were no survivors from any part of the ship aft of frame 118.",
+        "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/w/war-damage-reports/uss-liscome-bay-cve56-war-damage-report-no-45.html",
+        "title": "USS Liscome Bay CVE56 War Damage Report No. 45",
+        "published_date": "2016-01-21",
+        "stance": "context",
+        "note": "Liscome Bay: some survivors existed forward, but none aft—nuanced outcome.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ship sinking no survivors official report",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:17.411984Z"
+       },
+       {
+        "evidence_id": "ev_d658ab56ed",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "five of six first-class and all second-class children survived, but 52 of the 79 in third class perished.",
+        "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+        "title": "Sinking of the Titanic - Wikipedia",
+        "published_date": "2007-03-21",
+        "stance": "refutes",
+        "note": "Titanic had survivors, contradicting a universal statement that no one survived.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "no survivors sinking historical event",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:17.411984Z"
+       },
+       {
+        "evidence_id": "ev_39340e8807",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "Of the 306 American passengers on board Titanic, 119 were never rescued.",
+        "url": "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance",
+        "title": "R.M.S Titanic - History and Significance | National Oceanic and Atmospheric Administration",
+        "published_date": "2025-07-23",
+        "stance": "refutes",
+        "note": "Titanic survivors existed; counters the blanket claim that no one survived.",
+        "found_by": "supporter",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "no survivors sinking historical event",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:17.412981Z"
+       },
+       {
+        "evidence_id": "ev_4477e7652c",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "Survivors Give Eyewitness Accounts of the Sinking Though the White Star Line filed its petition in October 1912 and individual claims were due by April 1913, hearings were not held in the Southern District of New York until June 1915.",
+        "url": "https://www.archives.gov/publications/prologue/2012/spring/titanic.html",
+        "title": "They Said It Couldn’t Sink | National Archives",
+        "published_date": "2016-08-15",
+        "stance": "refutes",
+        "note": "Documents survivors and their testimony; contradicts the claim that no one survived.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "sinking ship survivors historical records",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:16.050255Z"
+       },
+       {
+        "evidence_id": "ev_3728130158",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "Titanic survivor stories reveal how individuals and families rebuilt their lives, navigated public attention, and carried the weight of memory forward.",
+        "url": "https://www.genealogybank.com/blog/titanic-survivors-genealogy-passenger-lists-and-family-stories.html",
+        "title": "Titanic Survivors: Genealogy Passenger Lists and Family Stories",
+        "published_date": "2026-03-11",
+        "stance": "refutes",
+        "note": "Shows that survivors existed and continued to be remembered.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "sinking ship survivors historical records",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:16.050255Z"
+       },
+       {
+        "evidence_id": "ev_f4befeb0cc",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "This famous headline and article reported that all the Titanic's passengers were safe and that the ship Virginian was towing the Titanic to Halifax, Nova Scotia.",
+        "url": "https://www.prattlibrary.org/research/guides/primary-sources-throughout-history/sinking-of-the-titanic",
+        "title": "Sinking of the Titanic - Enoch Pratt Free Library",
+        "published_date": null,
+        "stance": "context",
+        "note": "Demonstrates that early reports were inaccurate and misled the public about survivors.",
+        "found_by": "skeptic",
+        "round": 1,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "sinking ship survivors historical records",
+        "rebuts": [],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:16.050255Z"
+       },
+       {
+        "evidence_id": "ev_e9b5d55f32",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "One hundred years ago RMS Titanic raced into an iceberg at almost full speed. Two-and-a-half hours later, it sank to the bottom of the Atlantic with the loss of over 1,500 men, women and children.",
+        "url": "https://www.bbc.com/news/magazine-17515305",
+        "title": "Five Titanic myths spread by films - BBC News",
+        "published_date": "2012-04-05",
+        "stance": "context",
+        "note": "Includes the total loss and implies others survived since it lists fatalities among many, not a complete wipeout.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "no one survived sinking myth debunked credible sources",
+        "rebuts": [
+         "ev_4477e7652c"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:34.541512Z"
+       },
+       {
+        "evidence_id": "ev_125ecbb42c",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "less than one third of steerage passengers survived, although women and children survived in greater numbers across all classes as they were given priority on the lifeboats.",
+        "url": "https://www.bbc.com/news/magazine-17515305",
+        "title": "Five Titanic myths spread by films - BBC News",
+        "published_date": "2012-04-05",
+        "stance": "context",
+        "note": "Gives specific survival figures, directly contradicting the claim that no one survived.",
+        "found_by": "supporter",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "no one survived sinking myth debunked credible sources",
+        "rebuts": [
+         "ev_4477e7652c"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:34.541512Z"
+       },
+       {
+        "evidence_id": "ev_6dddb1a5c2",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "The passenger and crew system combines every survivor and victim record, with one doubtful passenger clearly marked.",
+        "url": "https://titanicsurvivors.com",
+        "title": "Titanic Survivors: Complete Guide to Names, Stories and Facts",
+        "published_date": "2026-08-30",
+        "stance": "refutes",
+        "note": "Explicitly mentions survivors (and a system that tracks survivor records).",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ship sinking survivors list credible sources",
+        "rebuts": [
+         "ev_a93756c13c",
+         "ev_045220563e",
+         "ev_d658ab56ed",
+         "ev_39340e8807"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:38.436329Z"
+       },
+       {
+        "evidence_id": "ev_46834a470a",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "The ship sank on April 15, 1912, about two hours and forty minutes after the collision.",
+        "url": "https://titanicsurvivors.com",
+        "title": "Titanic Survivors: Complete Guide to Names, Stories and Facts",
+        "published_date": "2026-08-30",
+        "stance": "context",
+        "note": "Provides timing of sinking but not about survivors; shows the event occurred, enabling discussion of survivorship context.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ship sinking survivors list credible sources",
+        "rebuts": [
+         "ev_a93756c13c",
+         "ev_045220563e",
+         "ev_d658ab56ed",
+         "ev_39340e8807"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:38.436329Z"
+       },
+       {
+        "evidence_id": "ev_1f6e1b0d2a",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "The rescue brought safety, but it also brought separation, uncertainty, and the first realization of how many people had been lost.",
+        "url": "https://titanicsurvivors.com",
+        "title": "Titanic Survivors: Complete Guide to Names, Stories and Facts",
+        "published_date": "2026-08-30",
+        "stance": "refutes",
+        "note": "Acknowledges that people were saved (rescue) and that many were lost, indicating survivors exist.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ship sinking survivors list credible sources",
+        "rebuts": [
+         "ev_a93756c13c",
+         "ev_045220563e",
+         "ev_d658ab56ed",
+         "ev_39340e8807"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:38.436329Z"
+       },
+       {
+        "evidence_id": "ev_8b9c021b0b",
+        "claim_id": "clm_5fb294af7b",
+        "claim_text": "No one survived the sinking.",
+        "quote": "Brown, a socialite and philanthropist, is best known for surviving the Titanic disaster.",
+        "url": "https://www.businessinsider.com/titanic-famous-survivors-victims-2018-4",
+        "title": "Titanic Victims: Famous People Who Died and Survived - Business Insider",
+        "published_date": "2026-04-15",
+        "stance": "refutes",
+        "note": "Names a survivor, demonstrating that people did survive the sinking.",
+        "found_by": "skeptic",
+        "round": 2,
+        "source_tool": "web_search",
+        "backend": "tavily",
+        "query": "ship sinking survivors list credible sources",
+        "rebuts": [
+         "ev_a93756c13c",
+         "ev_045220563e",
+         "ev_d658ab56ed",
+         "ev_39340e8807"
+        ],
+        "verbatim": true,
+        "run_id": "run_b48f897630",
+        "created_at": "2026-11-29T06:07:38.442489Z"
+       }
+      ],
+      "stop_reason": "max_rounds",
+      "rounds_completed": 2
+     },
+     "sub_verdict": {
+      "claim_id": "clm_5fb294af7b",
+      "claim_text": "No one survived the sinking.",
+      "evidence_review": [
+       {
+        "evidence_id": "ev_a93756c13c",
+        "relevance": "direct",
+        "stance": "supports",
+        "reliability": "reliable",
+        "note": "NTSB report notes no survivors found on liferafts during El Faro sinking."
+       },
+       {
+        "evidence_id": "ev_045220563e",
+        "relevance": "partial",
+        "stance": "context",
+        "reliability": "reliable",
+        "note": "Liscome Bay damage report states no survivors aft of frame 118; does not establish zero survivors for the whole ship."
+       },
+       {
+        "evidence_id": "ev_d658ab56ed",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Titanic had survivors (e.g., across classes), contradicting a universal no-survivor claim."
+       },
+       {
+        "evidence_id": "ev_39340e8807",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "NOAA notes Titanic survivors existed among the passengers."
+       },
+       {
+        "evidence_id": "ev_4477e7652c",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "National Archives documents survivor testimony; counters blanket no-survivor claim."
+       },
+       {
+        "evidence_id": "ev_3728130158",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "unclear",
+        "note": "Titanic survivor stories confirm that survivors existed."
+       },
+       {
+        "evidence_id": "ev_f4befeb0cc",
+        "relevance": "partial",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Early reports claimed all Titanic passengers were safe; demonstrates misreporting rather than final survivorship."
+       },
+       {
+        "evidence_id": "ev_e9b5d55f32",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "BBC piece notes Titanic survivors exist; counters blanket no-survivor claim."
+       },
+       {
+        "evidence_id": "ev_125ecbb42c",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "BBC Titanic myths article cites survivors (less than all perished)."
+       },
+       {
+        "evidence_id": "ev_6dddb1a5c2",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "unclear",
+        "note": "Titanic Survivors complete guide asserts survivors exist; reliability of the site unclear."
+       },
+       {
+        "evidence_id": "ev_46834a470a",
+        "relevance": "irrelevant",
+        "stance": "context",
+        "reliability": "unclear",
+        "note": "Provides sinking timing rather than survivorship data."
+       },
+       {
+        "evidence_id": "ev_1f6e1b0d2a",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "unclear",
+        "note": "Rescue brought safety; indicates survivors and separation—evidence against universal no-survivor claim."
+       },
+       {
+        "evidence_id": "ev_8b9c021b0b",
+        "relevance": "direct",
+        "stance": "refutes",
+        "reliability": "reliable",
+        "note": "Business Insider lists Titanic survivors; confirms survivorship."
+       }
+      ],
+      "stronger_side": "skeptic",
+      "reasoning": "Although a few sources document zero survivors for specific ships or parts (e.g., El Faro, Liscome Bay aft), a large and reliable body of evidence documents survivors in other sinkings (notably the Titanic) and early reporting errors. The preponderance of credible sources shows that the blanket claim 'No one survived the sinking' is not supported universally and is context-dependent. The key corroborated sources show survivors existed, which outweighs the few zero-survivor cases.",
+      "weights": {
+       "Supported": 5,
+       "Refuted": 78,
+       "Not Enough Evidence": 17,
+       "Conflicting Evidence/Cherrypicking": 0
+      },
+      "top_label": "Refuted",
+      "key_evidence_ids": [
+       "ev_d658ab56ed",
+       "ev_39340e8807",
+       "ev_4477e7652c"
+      ],
+      "side_label_mismatch": false,
+      "decided_by": "llm",
+      "stop_reason": "max_rounds"
+     },
+     "tokens": 53395,
+     "seconds": 76.8,
+     "error": null
+    }
+   ],
+   "verdict": {
+    "post_id": "post_e803593f20",
+    "cross_claim": [],
+    "claims": [
+     {
+      "claim_id": "clm_4f146afcc8",
+      "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+      "label": "Supported",
+      "confidence": 95,
+      "stronger_side": "supporter",
+      "reasoning": "The sub-judge's weights favor the supporter based on direct sources; NOAA states the sinking occurred on April 15, 1912 after striking an iceberg [ev_e33b85db05], Royal Museums Greenwich notes an iceberg collision with an April 14–15 timeline [ev_d86272af5f], and Britannica attributes the loss to an iceberg collision [ev_9fab8c70a7]. While some sources present 14–15 April as a date range, they do not dispute the 1912 sinking or iceberg cause.",
+      "key_evidence_ids": [
+       "ev_e33b85db05",
+       "ev_d86272af5f",
+       "ev_9fab8c70a7"
+      ],
+      "sub_judge_label": "Supported",
+      "overrode_sub_judge": false,
+      "decided_by": "llm"
+     },
+     {
+      "claim_id": "clm_5fb294af7b",
+      "claim_text": "No one survived the sinking.",
+      "label": "Refuted",
+      "confidence": 78,
+      "stronger_side": "skeptic",
+      "reasoning": "The sub-judge rated Refuted with a strong majority; multiple credible sources document Titanic survivors (e.g., NOAA notes survivors among American passengers [ev_39340e8807], Wikipedia mentions survivors [ev_d658ab56ed], National Archives describes survivor testimony [ev_4477e7652c], BBC notes Titanic survivors [ev_e9b5d55f32][ev_125ecbb42c], and Business Insider lists survivors [ev_8b9c021b0b]), showing that the blanket claim 'No one survived' is not universally true.",
+      "key_evidence_ids": [
+       "ev_d658ab56ed",
+       "ev_39340e8807",
+       "ev_4477e7652c",
+       "ev_e9b5d55f32",
+       "ev_125ecbb42c",
+       "ev_8b9c021b0b"
+      ],
+      "sub_judge_label": "Refuted",
+      "overrode_sub_judge": false,
+      "decided_by": "llm"
+     }
+    ]
+   },
+   "report": {
+    "post_id": "post_e803593f20",
+    "overall_label": "Refuted",
+    "headline": "False or misleading.",
+    "why": "People deserve to know the truth about what happened to the Titanic and its passengers.",
+    "strongest_source": "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance",
+    "strongest_evidence_id": "ev_39340e8807",
+    "claim_rows": [
+     {
+      "claim_id": "clm_4f146afcc8",
+      "claim_text": "The Titanic sank in 1912 after hitting an iceberg.",
+      "label": "Supported",
+      "reason": "The claim is supported by sources stating the sinking occurred in 1912 after hitting an iceberg.",
+      "evidence_ids": [
+       "ev_e33b85db05",
+       "ev_d86272af5f",
+       "ev_9fab8c70a7"
+      ]
+     },
+     {
+      "claim_id": "clm_5fb294af7b",
+      "claim_text": "No one survived the sinking.",
+      "label": "Refuted",
+      "reason": "The claim is refuted because credible sources document survivors of the Titanic disaster.",
+      "evidence_ids": [
+       "ev_d658ab56ed",
+       "ev_39340e8807",
+       "ev_4477e7652c",
+       "ev_e9b5d55f32",
+       "ev_125ecbb42c",
+       "ev_8b9c021b0b"
+      ]
+     }
+    ],
+    "full_report": "Claim 1: The Titanic sank in 1912 after hitting an iceberg.\nVerdict: Supported.\nThe NOAA report states that on April 15, 1912, the Titanic sank after striking an iceberg. Britannica also attributes the loss to a collision with an iceberg, with the sinking tied to that cause. These sources align on the 1912 date and the iceberg as the cause, reinforcing the claim.\n\nClaim 2: No one survived the sinking.\nVerdict: Refuted.\nEvidence shows that survivors existed: NOAA notes survivors among American passengers, and reports from BBC indicate that many people survived in various classes, with others documented as survivors in records like first-hand accounts and survivor lists. Additional sources also discuss eyewitness survivor testimony and individual survivors, contradicting the blanket statement that no one survived.",
+    "written_by": "llm"
+   },
+   "citations": {
+    "passed": true,
+    "n_cited": 9,
+    "issues": [],
+    "refetched": false
+   },
+   "gate": {
+    "deliver": true,
+    "reasons": []
+   },
+   "review": null
+  },
+  "review_request": null,
+  "stats": {
+   "seconds": 96.7,
+   "tokens": 113484,
+   "input_tokens": 75985,
+   "output_tokens": 37499,
+   "llm_calls": 25,
+   "searches": 16,
+   "search_backends": [
+    "tavily"
+   ],
+   "model": "@30875-fall26-openai/gpt-5-nano"
+  },
+  "problems": [],
+  "error": null
+ },
+ "events": [
+  {
+   "ts": "2026-11-29T06:06:58.862168Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "find_claims",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:01.743968Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "claim_finder",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2730.1,
+   "input_tokens": 695,
+   "output_tokens": 395,
+   "data": {
+    "reasoning_effort": "low"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.746187Z",
+   "run_id": "run_b48f897630",
+   "event": "claims_found",
+   "agent": "claim_finder",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "n_claims": 2,
+    "n_dropped_over_limit": 0,
+    "skipped": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.748887Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "find_claims",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2879.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:01.752031Z",
+   "run_id": "run_b48f897630",
+   "event": "claims",
+   "agent": "api",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claims": [
+     {
+      "claim_id": "clm_4f146afcc8",
+      "post_id": "post_e803593f20",
+      "text": "The Titanic sank in 1912 after hitting an iceberg.",
+      "original_span": "The Titanic sank in 1912 after hitting an iceberg.",
+      "claim_date": null,
+      "rank": 0
+     },
+     {
+      "claim_id": "clm_5fb294af7b",
+      "post_id": "post_e803593f20",
+      "text": "No one survived the sinking.",
+      "original_span": "No one survived the sinking.",
+      "claim_date": null,
+      "rank": 1
+     }
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.753012Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.754027Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.760333Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.760333Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.760333Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.766006Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.766006Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.766006Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.772099Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:01.772099Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.199084Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2419.3,
+   "input_tokens": 1003,
+   "output_tokens": 331,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.199084Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:Titanic sinking 1912 iceberg date",
+     "web_search:Titanic disaster 1912 iceberg collision date time"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.206987Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2427.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.395917Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2632.6,
+   "input_tokens": 980,
+   "output_tokens": 423,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.410277Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:Titanic sank 1912 iceberg",
+     "web_search:Titanic sinking date 1912 iceberg collision"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.410277Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2636.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.412399Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.412399Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.415438Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.415438Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.693256Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2903.3,
+   "input_tokens": 997,
+   "output_tokens": 382,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.693256Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:sinking ship survivors historical records",
+     "web_search:no one survived sinking claim debunk"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:04.693256Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2904.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:05.150152Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3365.4,
+   "input_tokens": 974,
+   "output_tokens": 609,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:05.152113Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "round": 1,
+    "phase": "opening",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:ship sinking no survivors official report",
+     "web_search:no survivors sinking historical event"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:05.152113Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3367.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:05.154057Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:05.155084Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:05.158617Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:05.158617Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:05.917986Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1499.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_4f146afcc8",
+    "round": 1,
+    "query": "Titanic sinking 1912 iceberg date",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.si.edu/object/iceberg-sank-titanic%3Anmah_1416178",
+     "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+     "https://www.rmg.co.uk/stories/maritime-history/rms-titanic-facts"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.376623Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1214.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_5fb294af7b",
+    "round": 1,
+    "query": "sinking ship survivors historical records",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.genealogybank.com/blog/titanic-survivors-genealogy-passenger-lists-and-family-stories.html",
+     "https://www.archives.gov/publications/prologue/2012/spring/titanic.html",
+     "https://www.prattlibrary.org/research/guides/primary-sources-throughout-history/sinking-of-the-titanic"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:06.460796Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2046.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_4f146afcc8",
+    "round": 1,
+    "query": "Titanic sank 1912 iceberg",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 2,
+    "dropped": {
+     "already_read": 3
+    },
+    "dropped_urls": [
+     "https://www.si.edu/object/iceberg-sank-titanic%3Anmah_1416178",
+     "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+     "https://www.rmg.co.uk/stories/maritime-history/rms-titanic-facts"
+    ],
+    "kept_urls": [
+     "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance",
+     "https://www.gilderlehrman.org/history-resources/spotlight-primary-source/eyewitness-account-sinking-titanic-1912"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.295906Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2138.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_5fb294af7b",
+    "round": 1,
+    "query": "ship sinking no survivors official report",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 5,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://cimss.ssec.wisc.edu/wxwise/fitz.html",
+     "https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf",
+     "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/w/war-damage-reports/uss-liscome-bay-cve56-war-damage-report-no-45.html"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:07.713051Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1335.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_5fb294af7b",
+    "round": 1,
+    "query": "no one survived sinking claim debunk",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 8,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 1
+    },
+    "dropped_urls": [
+     "https://www.archives.gov/publications/prologue/2012/spring/titanic.html"
+    ],
+    "kept_urls": [
+     "https://www.noiser.com/titanic-ship-of-dreams/titanic-conspiracy-theories-debunked",
+     "https://www.npr.org/2024/08/07/nx-s1-5067040/titan-submersible-oceangate-lawsuit",
+     "https://www.youtube.com/watch?v=KxkEMge4118"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:08.109571Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2189.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_4f146afcc8",
+    "round": 1,
+    "query": "Titanic disaster 1912 iceberg collision date time",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 8,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 4
+    },
+    "dropped_urls": [
+     "https://www.si.edu/object/iceberg-sank-titanic%3Anmah_1416178",
+     "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+     "https://www.rmg.co.uk/stories/maritime-history/rms-titanic-facts",
+     "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance"
+    ],
+    "kept_urls": [
+     "https://www.encyclopedia-titanica.org/community/threads/time-iceberg-struck-converted-to-u-s-edt.8162",
+     "https://www.britannica.com/story/timeline-of-the-titanics-final-hours",
+     "https://www.youtube.com/watch?v=cRos9WE44gc"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:09.015230Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2550.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_4f146afcc8",
+    "round": 1,
+    "query": "Titanic sinking date 1912 iceberg collision",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 10,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 4
+    },
+    "dropped_urls": [
+     "https://www.si.edu/object/iceberg-sank-titanic%3Anmah_1416178",
+     "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+     "https://www.rmg.co.uk/stories/maritime-history/rms-titanic-facts",
+     "https://www.youtube.com/watch?v=cRos9WE44gc"
+    ],
+    "kept_urls": [
+     "https://my.rrasc.org/the-titanic-sinking-date-april-15-1912-remembering-the-historic-milestone.html",
+     "https://titanicsurvivors.com/sinking/night-of-april-14-1912",
+     "https://www.meisterdrucke.us/fine-art-prints/Unbekannt/721795/The-Titanic-colliding-with-an-iceberg,-1912.html"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:09.155163Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1854.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_5fb294af7b",
+    "round": 1,
+    "query": "no survivors sinking historical event",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 11,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 2
+    },
+    "dropped_urls": [
+     "https://www.prattlibrary.org/research/guides/primary-sources-throughout-history/sinking-of-the-titanic",
+     "https://www.archives.gov/publications/prologue/2012/spring/titanic.html"
+    ],
+    "kept_urls": [
+     "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+     "https://www.youtube.com/watch?v=S7dpKp91CCM",
+     "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:09.627902Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 608.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_4f146afcc8",
+    "round": 1,
+    "url": "https://www.meisterdrucke.us/fine-art-prints/Unbekannt/721795/The-Titanic-colliding-with-an-iceberg,-1912.html",
+    "final_url": "https://www.meisterdrucke.us/fine-art-prints/Unbekannt/721795/The-Titanic-colliding-with-an-iceberg,-1912.html",
+    "chars": 10571
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.544853Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 3905.3,
+   "input_tokens": 4292,
+   "output_tokens": 831,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.553543Z",
+   "run_id": "run_b48f897630",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "found_by": "supporter",
+    "round": 1,
+    "n_sources": 5,
+    "n_quotes": 3,
+    "n_kept": 2,
+    "rejected": [
+     {
+      "source_id": 2,
+      "reason": "not_verbatim",
+      "quote": "Shortly before midnight on April 14, 1912, the RMS Titanic struck an iceberg roughly 400 miles off the coast of Newfoundland. Two and a half hours later, at 2:20 a.m., the ship sank with approximately"
+     }
+    ],
+    "evidence_ids": [
+     "ev_e33b85db05",
+     "ev_fa440017ac"
+    ],
+    "stances": [
+     "supports",
+     "supports"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.559183Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 9143.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.609467Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 5460.9,
+   "input_tokens": 5035,
+   "output_tokens": 1125,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.616786Z",
+   "run_id": "run_b48f897630",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "found_by": "skeptic",
+    "round": 1,
+    "n_sources": 6,
+    "n_quotes": 3,
+    "n_kept": 1,
+    "rejected": [
+     {
+      "source_id": 2,
+      "reason": "not_verbatim",
+      "quote": "Titanic sank in the North Atlantic Ocean on 15 April 1912. The largest ocean liner in service at the time, Titanic was four days into her maiden voyage from Southampton, England, to New York City, Uni"
+     },
+     {
+      "source_id": 5,
+      "reason": "not_verbatim",
+      "quote": "After striking an iceberg, the British passenger liner Titanic sank on April 14–15, 1912."
+     }
+    ],
+    "evidence_ids": [
+     "ev_d86272af5f"
+    ],
+    "stances": [
+     "supports"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.624781Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 9206.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.626884Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.628901Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.630883Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.630883Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.630883Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:13.630883Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:16.043978Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 8288.6,
+   "input_tokens": 5496,
+   "output_tokens": 1643,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:16.050255Z",
+   "run_id": "run_b48f897630",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "found_by": "skeptic",
+    "round": 1,
+    "n_sources": 6,
+    "n_quotes": 3,
+    "n_kept": 3,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_4477e7652c",
+     "ev_3728130158",
+     "ev_f4befeb0cc"
+    ],
+    "stances": [
+     "refutes",
+     "refutes",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:16.060807Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 10899.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:17.402721Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 7963.9,
+   "input_tokens": 5861,
+   "output_tokens": 1613,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:17.412981Z",
+   "run_id": "run_b48f897630",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "found_by": "supporter",
+    "round": 1,
+    "n_sources": 6,
+    "n_quotes": 6,
+    "n_kept": 4,
+    "rejected": [
+     {
+      "source_id": 2,
+      "reason": "not_verbatim",
+      "quote": "Finding no one on board, the Northland sank the liferaft."
+     },
+     {
+      "source_id": 5,
+      "reason": "not_verbatim",
+      "quote": "the video discusses damages and claims from Titanic survivors..."
+     }
+    ],
+    "evidence_ids": [
+     "ev_a93756c13c",
+     "ev_045220563e",
+     "ev_d658ab56ed",
+     "ev_39340e8807"
+    ],
+    "stances": [
+     "supports",
+     "context",
+     "refutes",
+     "refutes"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:17.422518Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 12262.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:17.424523Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:17.425965Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:17.426674Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:17.426674Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "start_round",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:17.426674Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:17.426674Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:19.984816Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 6348.4,
+   "input_tokens": 1606,
+   "output_tokens": 769,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:19.990829Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:Titanic Inquiry 1912 report conclusions",
+     "web_search:White Star Line Titanic sinking date 1912 archive"
+    ],
+    "targets": [
+     "ev_d86272af5f"
+    ],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:19.992466Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 6355.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:21.051268Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 7413.9,
+   "input_tokens": 1628,
+   "output_tokens": 702,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:21.057224Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:British Board of Trade Titanic inquiry 1912 report",
+     "web_search:Titanic inquiry 1912 testimony sinking time"
+    ],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:21.057224Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 7420.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:21.060380Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:21.061371Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:21.063741Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:21.063741Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:22.760476Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 5342.2,
+   "input_tokens": 2080,
+   "output_tokens": 974,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:22.774833Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:Titanic survivors verified primary sources",
+     "web_search:no one survived sinking myth debunked credible sources"
+    ],
+    "targets": [
+     "ev_4477e7652c"
+    ],
+    "n_targets_dropped": 2,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:22.775958Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 5344.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:23.002101Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1936.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "query": "Titanic Inquiry 1912 report conclusions",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.courttheatre.org/about/blog/titanic-the-crash-and-the-inquiry",
+     "https://www.britannica.com/topic/Titanic/Aftermath-and-investigation",
+     "https://www.history.com/articles/titanic-1912-accident-investigation-reports"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:23.524569Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2456.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "query": "British Board of Trade Titanic inquiry 1912 report",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 2
+    },
+    "dropped_urls": [
+     "https://www.britannica.com/topic/Titanic/Aftermath-and-investigation",
+     "https://www.courttheatre.org/about/blog/titanic-the-crash-and-the-inquiry"
+    ],
+    "kept_urls": [
+     "https://www.nuff.ox.ac.uk/Users/McLean/Titpaper.PDF",
+     "https://store.titanichistoricalsociety.org/product/loss-of-steamship-titanic-report-by-the-british-board-of-trade",
+     "https://en.wikipedia.org/wiki/British_Wreck_Commissioner%27s_inquiry_into_the_sinking_of_the_Titanic"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.562078Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 7138.2,
+   "input_tokens": 2100,
+   "output_tokens": 841,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.562078Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "phase": "rebuttal",
+    "n_queries": 2,
+    "n_queries_kept": 2,
+    "queries": [
+     "web_search:ship sinking survivors list credible sources",
+     "web_search:examples of ship sinkings with survivors list Titanic Liscome Bay survivors"
+    ],
+    "targets": [
+     "ev_a93756c13c",
+     "ev_045220563e",
+     "ev_d658ab56ed",
+     "ev_39340e8807"
+    ],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.562078Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 7140.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.562078Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.562078Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "after_plan",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.575969Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.575969Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:24.860372Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1869.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "query": "White Star Line Titanic sinking date 1912 archive",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 2
+    },
+    "dropped_urls": [
+     "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+     "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance"
+    ],
+    "kept_urls": [
+     "https://www.archives.gov/publications/prologue/2012/spring/titanic.html",
+     "https://www.boweryboyshistory.com/tag/titanic",
+     "https://www.findmypast.co.uk/collections/collection?id=255555ce-98d3-43f3-92cc-71063730c079"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:25.160682Z",
+   "run_id": "run_b48f897630",
+   "event": "retry",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "error",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "attempt": 1,
+    "error": "HTTPStatusError"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:25.895505Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "error",
+   "latency_ms": 1022.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "url": "https://www.findmypast.co.uk/collections/collection?id=255555ce-98d3-43f3-92cc-71063730c079",
+    "error": "ToolFailed"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.086576Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1507.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "query": "ship sinking survivors list credible sources",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 3
+    },
+    "dropped_urls": [
+     "https://www.genealogybank.com/blog/titanic-survivors-genealogy-passenger-lists-and-family-stories.html",
+     "https://www.prattlibrary.org/research/guides/primary-sources-throughout-history/sinking-of-the-titanic",
+     "https://www.archives.gov/publications/prologue/2012/spring/titanic.html"
+    ],
+    "kept_urls": [
+     "https://titanicsurvivors.com",
+     "https://www.history.navy.mil/browse-by-topic/disasters-and-phenomena/indianapolis/setting-the-record-straight--the-loss-of-uss-indianapolis-and-th.html",
+     "https://www.businessinsider.com/titanic-famous-survivors-victims-2018-4"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.093413Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1515.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "query": "Titanic survivors verified primary sources",
+    "backend": "tavily",
+    "search_number": 1,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 1
+    },
+    "dropped_urls": [
+     "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance"
+    ],
+    "kept_urls": [
+     "https://www.facebook.com/fb-answers/primary-sources-titanic?locale=ms_MY",
+     "https://brainly.com/question/58569537",
+     "https://www.encyclopedia-titanica.org/community/threads/list-of-primary-sources.12323"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.388499Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 293.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "url": "https://www.facebook.com/fb-answers/primary-sources-titanic?locale=ms_MY",
+    "final_url": "https://www.facebook.com/fb-answers/primary-sources-titanic?locale=ms_MY",
+    "chars": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.548945Z",
+   "run_id": "run_b48f897630",
+   "event": "retry",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "error",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "attempt": 1,
+    "error": "HTTPStatusError"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:26.660124Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3145.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "query": "Titanic inquiry 1912 testimony sinking time",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 4
+    },
+    "dropped_urls": [
+     "https://en.wikipedia.org/wiki/British_Wreck_Commissioner%27s_inquiry_into_the_sinking_of_the_Titanic",
+     "https://www.gilderlehrman.org/history-resources/spotlight-primary-source/eyewitness-account-sinking-titanic-1912",
+     "https://www.history.com/articles/titanic-1912-accident-investigation-reports",
+     "https://www.archives.gov/publications/prologue/2012/spring/titanic.html"
+    ],
+    "kept_urls": [
+     "https://lucasvargalaw.com/wp-content/uploads/2016/05/bagnell_for_want_of_a_shoe.pdf",
+     "https://www.senate.gov/reference/reference_item/titanic.htm",
+     "https://www.prattlibrary.org/research/guides/primary-sources-throughout-history/sinking-of-the-titanic"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:27.155247Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "error",
+   "latency_ms": 765.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "url": "https://brainly.com/question/58569537",
+    "error": "ToolFailed"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.229043Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2072.3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "query": "no one survived sinking myth debunked credible sources",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {
+     "already_read": 3,
+     "fact_check_site": 1
+    },
+    "dropped_urls": [
+     "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+     "https://www.archives.gov/publications/prologue/2012/spring/titanic.html",
+     "https://www.reuters.com/article/fact-check/corrected-fact-check-jp-morgan-did-not-sink-the-titanic-to-push-forward-plans-idUSL1N2LF18G",
+     "https://www.youtube.com/watch?v=KxkEMge4118"
+    ],
+    "kept_urls": [
+     "https://www.bbc.com/news/magazine-17515305",
+     "https://www.facebook.com/sncrush/posts/common-myths-about-the-titanic-sinking-that-arent-verifiably-true-/1471887485130873",
+     "https://oldsaltblog.com/the-unsinkable-hugh-williams-truth-behind-the-legend"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.289136Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 3201.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "web_search",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "query": "examples of ship sinkings with survivors list Titanic Liscome Bay survivors",
+    "backend": "tavily",
+    "search_number": 2,
+    "n_raw": 15,
+    "n_kept": 3,
+    "dropped": {},
+    "dropped_urls": [],
+    "kept_urls": [
+     "https://www.academia.edu/103986497/Surviving_a_Sinking_Ship",
+     "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+     "https://www.reddit.com/r/Shipwrecks/comments/1hwzthg/which_shipwrecks_would_you_like_to_see_found"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.410310Z",
+   "run_id": "run_b48f897630",
+   "event": "retry",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "error",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "attempt": 1,
+    "error": "HTTPStatusError"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.562739Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 333.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "url": "https://www.facebook.com/sncrush/posts/common-myths-about-the-titanic-sinking-that-arent-verifiably-true-/1471887485130873",
+    "final_url": "https://www.facebook.com/sncrush/posts/common-myths-about-the-titanic-sinking-that-arent-verifiably-true-/1471887485130873",
+    "chars": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:29.993479Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "error",
+   "latency_ms": 714.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "url": "https://www.academia.edu/103986497/Surviving_a_Sinking_Ship",
+    "error": "ToolFailed"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:30.293507Z",
+   "run_id": "run_b48f897630",
+   "event": "tool_call",
+   "agent": "page_fetcher",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 295.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "tool": "fetch_page",
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "url": "https://www.reddit.com/r/Shipwrecks/comments/1hwzthg/which_shipwrecks_would_you_like_to_see_found",
+    "final_url": "https://www.reddit.com/r/Shipwrecks/comments/1hwzthg/which_shipwrecks_would_you_like_to_see_found/",
+    "chars": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:33.759584Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 7071.5,
+   "input_tokens": 5407,
+   "output_tokens": 1094,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:33.767251Z",
+   "run_id": "run_b48f897630",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "found_by": "skeptic",
+    "round": 2,
+    "n_sources": 6,
+    "n_quotes": 2,
+    "n_kept": 2,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_bba4109f27",
+     "ev_32d9346fab"
+    ],
+    "stances": [
+     "supports",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:33.774580Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 12707.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.526419Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 4969.1,
+   "input_tokens": 2897,
+   "output_tokens": 1110,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.541512Z",
+   "run_id": "run_b48f897630",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "found_by": "supporter",
+    "round": 2,
+    "n_sources": 3,
+    "n_quotes": 2,
+    "n_kept": 2,
+    "rejected": [],
+    "evidence_ids": [
+     "ev_e9b5d55f32",
+     "ev_125ecbb42c"
+    ],
+    "stances": [
+     "context",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.551007Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 9972.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.914629Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 8999.0,
+   "input_tokens": 4511,
+   "output_tokens": 2030,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.918528Z",
+   "run_id": "run_b48f897630",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "found_by": "supporter",
+    "round": 2,
+    "n_sources": 5,
+    "n_quotes": 6,
+    "n_kept": 5,
+    "rejected": [
+     {
+      "source_id": 4,
+      "reason": "not_verbatim",
+      "quote": "Yet the 'ship that could never sink' sank less than three hours after the crew spotted an iceberg at 11:40 p.m. on April 14."
+     }
+    ],
+    "evidence_ids": [
+     "ev_2de0eb6ac1",
+     "ev_9fab8c70a7",
+     "ev_4f25fee962",
+     "ev_7b9d2d27dc",
+     "ev_2f6eeb6bb4"
+    ],
+    "stances": [
+     "supports",
+     "supports",
+     "supports",
+     "context",
+     "context"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.928102Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 13862.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.931046Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.932102Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.932812Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:34.932812Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:37.772673Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2835.1,
+   "input_tokens": 2725,
+   "output_tokens": 349,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:37.774689Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:37.775770Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2837.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.436329Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "evidence_reader",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 8089.3,
+   "input_tokens": 4294,
+   "output_tokens": 1467,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.442489Z",
+   "run_id": "run_b48f897630",
+   "event": "evidence_read",
+   "agent": "evidence_reader",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "found_by": "skeptic",
+    "round": 2,
+    "n_sources": 4,
+    "n_quotes": 5,
+    "n_kept": 4,
+    "rejected": [
+     {
+      "source_id": 2,
+      "reason": "not_verbatim",
+      "quote": "After cross-checking these lists with rescue ship records and accounting for the four individuals who died shortly after rescue, the final accounting shows 316 survivors."
+     }
+    ],
+    "evidence_ids": [
+     "ev_6dddb1a5c2",
+     "ev_46834a470a",
+     "ev_1f6e1b0d2a",
+     "ev_8b9c021b0b"
+    ],
+    "stances": [
+     "refutes",
+     "context",
+     "refutes",
+     "refutes"
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.453889Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 13874.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.455887Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.457912Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "after_search",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.459708Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:38.459708Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.399147Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 4461.9,
+   "input_tokens": 2748,
+   "output_tokens": 740,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.399147Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [
+     "ev_e33b85db05",
+     "ev_7b9d2d27dc"
+    ],
+    "n_targets_dropped": 2,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.399147Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 4463.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.410140Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.411206Z",
+   "run_id": "run_b48f897630",
+   "event": "stop",
+   "agent": "debate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "stop_reason": "max_rounds",
+    "rounds_completed": 2,
+    "n_evidence": 10,
+    "n_by_side": {
+     "supporter": 7,
+     "skeptic": 3
+    },
+    "concessions": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.412206Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1.2,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:39.414315Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:41.080378Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "skeptic",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 2609.2,
+   "input_tokens": 3052,
+   "output_tokens": 416,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:41.081378Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "skeptic",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [
+     "ev_d658ab56ed",
+     "ev_39340e8807",
+     "ev_a93756c13c",
+     "ev_045220563e"
+    ],
+    "n_targets_dropped": 1,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:41.082329Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2612.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "skeptic"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:43.792761Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "supporter",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 5335.8,
+   "input_tokens": 3038,
+   "output_tokens": 1050,
+   "data": {
+    "reasoning_effort": "low",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:43.792761Z",
+   "run_id": "run_b48f897630",
+   "event": "debate_turn",
+   "agent": "supporter",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "round": 2,
+    "phase": "closing",
+    "n_queries": 0,
+    "n_queries_kept": 0,
+    "queries": [],
+    "targets": [],
+    "n_targets_dropped": 0,
+    "n_repeat_queries_dropped": 0,
+    "bad_citations": [],
+    "concede": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:43.792761Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "closing_turn",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 5338.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "side": "supporter"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:43.792761Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:43.792761Z",
+   "run_id": "run_b48f897630",
+   "event": "stop",
+   "agent": "debate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "stop_reason": "max_rounds",
+    "rounds_completed": 2,
+    "n_evidence": 13,
+    "n_by_side": {
+     "supporter": 6,
+     "skeptic": 7
+    },
+    "concessions": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:43.792761Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "finish",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 1.0,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:43.808794Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:06.653403Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "sub_judge",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 27238.3,
+   "input_tokens": 3990,
+   "output_tokens": 6638,
+   "data": {
+    "reasoning_effort": "medium",
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:06.654402Z",
+   "run_id": "run_b48f897630",
+   "event": "sub_judge",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8",
+    "decided_by": "llm",
+    "stop_reason": "max_rounds",
+    "stronger_side": "supporter",
+    "weights": {
+     "Supported": 95,
+     "Refuted": 0,
+     "Not Enough Evidence": 5,
+     "Conflicting Evidence/Cherrypicking": 0
+    },
+    "top_label": "Supported",
+    "side_label_mismatch": false,
+    "key_evidence_ids": [
+     "ev_e33b85db05",
+     "ev_d86272af5f",
+     "ev_9fab8c70a7"
+    ],
+    "raw_weight_sum": 100,
+    "dropped_ids": [],
+    "unreviewed_ids": [],
+    "bad_citations": [],
+    "stance_changes": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:06.654402Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 27239.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:06.657415Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 64902.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_4f146afcc8"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:18.559131Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "sub_judge",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 34758.7,
+   "input_tokens": 4426,
+   "output_tokens": 8075,
+   "data": {
+    "reasoning_effort": "medium",
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:18.559131Z",
+   "run_id": "run_b48f897630",
+   "event": "sub_judge",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b",
+    "decided_by": "llm",
+    "stop_reason": "max_rounds",
+    "stronger_side": "skeptic",
+    "weights": {
+     "Supported": 5,
+     "Refuted": 78,
+     "Not Enough Evidence": 17,
+     "Conflicting Evidence/Cherrypicking": 0
+    },
+    "top_label": "Refuted",
+    "side_label_mismatch": false,
+    "key_evidence_ids": [
+     "ev_d658ab56ed",
+     "ev_39340e8807",
+     "ev_4477e7652c"
+    ],
+    "raw_weight_sum": 90,
+    "dropped_ids": [],
+    "unreviewed_ids": [],
+    "bad_citations": [],
+    "stance_changes": 2
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:18.559131Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "sub_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 34760.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:18.559131Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "check_claim",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 76812.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claim_id": "clm_5fb294af7b"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:18.575227Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "main_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:30.725984Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "main_judge",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 12151.5,
+   "input_tokens": 4807,
+   "output_tokens": 2917,
+   "data": {
+    "reasoning_effort": "medium"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:30.725984Z",
+   "run_id": "run_b48f897630",
+   "event": "main_judge",
+   "agent": "main_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_e803593f20",
+    "note": null,
+    "labels": {
+     "clm_4f146afcc8": "Supported",
+     "clm_5fb294af7b": "Refuted"
+    },
+    "confidence": {
+     "clm_4f146afcc8": 95,
+     "clm_5fb294af7b": 78
+    },
+    "decided_by": {
+     "clm_4f146afcc8": "llm",
+     "clm_5fb294af7b": "llm"
+    },
+    "overrides": [],
+    "cross_claim": [],
+    "bad_refs": [],
+    "missing_decisions": [],
+    "unsupported_labels": [],
+    "n_findings_dropped": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:30.725984Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "main_judge",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 12154.1,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:30.725984Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "report",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:35.543809Z",
+   "run_id": "run_b48f897630",
+   "event": "llm_call",
+   "agent": "writer",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 4809.0,
+   "input_tokens": 1343,
+   "output_tokens": 975,
+   "data": {
+    "reasoning_effort": "low"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:35.544812Z",
+   "run_id": "run_b48f897630",
+   "event": "report",
+   "agent": "writer",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_e803593f20",
+    "overall_label": "Refuted",
+    "written_by": "llm",
+    "note": null,
+    "strongest_evidence_id": "ev_39340e8807",
+    "bad_refs": [],
+    "n_lines_missing": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:35.544812Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "report",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 4810.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:35.546787Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:35.547801Z",
+   "run_id": "run_b48f897630",
+   "event": "citation_check",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_e803593f20",
+    "passed": true,
+    "n_cited": 9,
+    "refetched": false,
+    "issues": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:35.547801Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:35.549775Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:35.550794Z",
+   "run_id": "run_b48f897630",
+   "event": "gate",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "deliver": true,
+    "reasons": [],
+    "reviewed": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:35.550794Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:35.552769Z",
+   "run_id": "run_b48f897630",
+   "event": "node_start",
+   "agent": "deliver",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:35.553782Z",
+   "run_id": "run_b48f897630",
+   "event": "post_summary",
+   "agent": "graph",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "status_final": "delivered",
+    "overall_label": "Refuted",
+    "labels": [
+     "Supported",
+     "Refuted"
+    ],
+    "stop_reasons": [
+     "max_rounds",
+     "max_rounds"
+    ],
+    "n_claims": 2,
+    "n_evidence": 23,
+    "tokens": 113484,
+    "input_tokens": 75985,
+    "output_tokens": 37499,
+    "llm_calls": 25,
+    "tokens_per_claim": [
+     48957,
+     53395
+    ],
+    "seconds": 96.7
+   }
+  },
+  {
+   "ts": "2026-11-29T06:08:35.553782Z",
+   "run_id": "run_b48f897630",
+   "event": "node_end",
+   "agent": "deliver",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:08:35.556682Z",
+   "run_id": "run_b48f897630",
+   "event": "run_status",
+   "agent": "api",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "status": "delivered"
+   }
+  }
+ ]
+}

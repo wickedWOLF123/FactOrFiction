@@ -1,10 +1,11 @@
 import { httpApi } from './http'
 import { mockApi } from './mock'
-import type { CheckRun, HumanReview, NewCheck, ProgressEvent } from './types'
+import type { CheckRun, CheckSummary, Health, HumanReview, NewCheck, ProgressEvent } from './types'
 
-/** Everything the UI needs from the backend. The mock and the HTTP client both implement it. */
+/** Everything the UI needs from the backend: the real one (http.ts) or the demo (mock.ts). */
 export interface Api {
-  listChecks(): Promise<CheckRun[]>
+  health(): Promise<Health>
+  listChecks(): Promise<CheckSummary[]>
   getCheck(id: string): Promise<CheckRun>
   createCheck(input: NewCheck): Promise<CheckRun>
   submitReview(id: string, review: HumanReview): Promise<CheckRun>
@@ -17,6 +18,7 @@ export interface Api {
   watchCheck(id: string, onEvent: (event: ProgressEvent) => void): () => void
 }
 
+/** Demo mode: replay recorded checks instead of calling the Python API. */
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false'
 
 /** Fired on window after a check is created or reviewed, so lists (e.g. the nav badge) refresh. */

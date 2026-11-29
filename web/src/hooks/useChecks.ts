@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, CHECKS_CHANGED } from '../api/client'
-import type { CheckRun } from '../api/types'
+import type { CheckSummary } from '../api/types'
 
 /** All checks, newest first. Refetches when `key` changes, and every few seconds while any run is still going. */
 export function useChecks(key?: string) {
-  const [runs, setRuns] = useState<CheckRun[] | null>(null)
+  const [runs, setRuns] = useState<CheckSummary[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [tick, setTick] = useState(0)
   const refresh = useCallback(() => setTick((t) => t + 1), [])

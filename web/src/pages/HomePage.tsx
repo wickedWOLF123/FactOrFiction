@@ -1,10 +1,12 @@
 import { CalendarDays, MessageCircle, Scale, SearchCheck, ShieldCheck, Swords } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { api } from '../api/client'
-import { EXAMPLES } from '../api/fixtures'
+import { api, USE_MOCK } from '../api/client'
+import { EXAMPLES, findExample } from '../api/examples'
+import { DEMO_ONLY } from '../api/mock'
+import type { Health } from '../api/types'
 import { RunListItem } from '../components/RunListItem'
-import { Button, Card, ErrorNote } from '../components/ui'
+import { Button, Card, ErrorNote, Pill } from '../components/ui'
 import { useChecks } from '../hooks/useChecks'
 
 const MAX_CHARS = 4000
@@ -14,18 +16,32 @@ const HOW = [
   { icon: SearchCheck, title: 'Find the claims', text: 'We pull out each fact the message states and skip opinions.' },
   { icon: Swords, title: 'Argue both sides', text: 'Two AI agents search the web: one for the claim, one against it.' },
   { icon: Scale, title: 'Weigh the evidence', text: 'Judges read every quote and decide how sure we can be.' },
-  { icon: ShieldCheck, title: 'Check the answer', text: 'Every quote is checked; doubtful answers go to a person first.' },
+  { icon: ShieldCheck, title: 'Check the answer', text: 'We check the quotes it relies on; doubtful answers go to a person first.' },
 ]
 
 export function HomePage() {
   const navigate = useNavigate()
   const { runs } = useChecks()
+  const [health, setHealth] = useState<Health | null>(null)
+  const [offline, setOffline] = useState<string | null>(null)
   const [text, setText] = useState('')
   const [date, setDate] = useState('')
   const [showDate, setShowDate] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const trimmed = text.trim()
+  const notRecorded = USE_MOCK && trimmed !== '' && !findExample(trimmed)
+
+  useEffect(() => {
+    let cancelled = false
+    api
+      .health()
+      .then((h) => !cancelled && setHealth(h))
+      .catch((e: unknown) => !cancelled && setOffline(e instanceof Error ? e.message : String(e)))
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -51,6 +67,18 @@ export function HomePage() {
           Paste the message below. You get a plain answer in one sentence, with links to the sources so you can see for yourself.
         </p>
 
+        {USE_MOCK && (
+          <p className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-amber-950">
+            <strong className="font-semibold">Demo mode.</strong> This cannot check new messages. It replays real checks of the four
+            examples below.
+          </p>
+        )}
+        {(offline ?? health?.problem) && (
+          <div className="mt-6">
+            <ErrorNote>{offline ?? `Checks cannot run yet: ${health?.problem}`}</ErrorNote>
+          </div>
+        )}
+
         <Card className="mt-7 p-5 sm:p-6">
           <form onSubmit={submit}>
             <label htmlFor="post" className="mb-2 block font-semibold text-stone-800">
@@ -68,7 +96,7 @@ export function HomePage() {
               {text.length.toLocaleString()} / {MAX_CHARS.toLocaleString()}
             </div>
 
-            {showDate ? (
+            {USE_MOCK ? null : showDate ? (
               <label className="mt-2 flex flex-wrap items-center gap-3">
                 <span className="font-medium text-stone-700">When was it posted?</span>
                 <input
@@ -86,6 +114,7 @@ export function HomePage() {
               </button>
             )}
 
+            {notRecorded && <p className="mt-2 text-sm text-amber-900">{DEMO_ONLY}</p>}
             {error && (
               <div className="mt-4">
                 <ErrorNote>Could not start the check: {error}</ErrorNote>
@@ -93,10 +122,14 @@ export function HomePage() {
             )}
 
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Button type="submit" variant="primary" size="lg" icon={SearchCheck} loading={submitting} disabled={!trimmed}>
-                Check it
+              <Button type="submit" variant="primary" size="lg" icon={SearchCheck} loading={submitting} disabled={!trimmed || notRecorded}>
+                {USE_MOCK ? 'Replay this check' : 'Check it'}
               </Button>
-              <p className="text-sm text-stone-500">Takes one to three minutes.</p>
+              <p className="text-sm text-stone-500">
+                {USE_MOCK
+                  ? 'Takes about 15 seconds.'
+                  : `Takes one to three minutes. Your message is sent to the AI and search services that check it${health?.langsmith ? ', and to the team’s LangSmith log' : ''}, so leave out private details.`}
+              </p>
             </div>
           </form>
 
@@ -109,13 +142,14 @@ export function HomePage() {
                   type="button"
                   onClick={() => {
                     setText(ex.text)
-                    setDate(ex.date ?? '')
-                    setShowDate(Boolean(ex.date))
+                    setDate('')
+                    setShowDate(false)
                   }}
                   className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:border-indigo-400 hover:text-indigo-800"
                 >
                   <MessageCircle className="size-3.5" aria-hidden />
                   {ex.label}
+                  {USE_MOCK && <Pill className="bg-amber-50 text-amber-900 ring-amber-600/30">recorded</Pill>}
                 </button>
               ))}
             </div>
