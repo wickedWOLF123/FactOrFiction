@@ -1,7 +1,6 @@
-import { ArrowLeft, Ban, CircleMinus, UserCheck } from 'lucide-react'
+import { ArrowLeft, Ban, CircleMinus, History, TriangleAlert, UserCheck } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
-import { USE_MOCK } from '../api/client'
 import type { CheckRun, Label } from '../api/types'
 import { ClaimCard } from '../components/ClaimCard'
 import { StatusBadge } from '../components/LabelBadge'
@@ -9,12 +8,12 @@ import { PostText } from '../components/PostText'
 import { ProgressPanel } from '../components/ProgressPanel'
 import { ReviewPanel } from '../components/ReviewPanel'
 import { CrossClaimLinks, RunDetails } from '../components/RunDetails'
-import { ErrorNote, SectionTitle, Spinner } from '../components/ui'
+import { ButtonLink, ErrorNote, SectionTitle, Spinner } from '../components/ui'
 import { VerdictHero } from '../components/VerdictHero'
 import { useCheck } from '../hooks/useCheck'
 import { indexEvidence } from '../lib/evidence'
 import { EvidenceContext } from '../lib/evidenceContext'
-import { formatDateTime } from '../lib/format'
+import { formatDate, formatDateTime } from '../lib/format'
 
 export function CheckPage() {
   const { id = '' } = useParams()
@@ -47,7 +46,12 @@ export function CheckPage() {
         <StatusBadge status={run.status} />
       </div>
 
-      {run.status === 'running' || !run.result ? (
+      {run.status === 'failed' ? (
+        <>
+          <Failed run={run} />
+          <PostText post={run.post} claims={run.claims} />
+        </>
+      ) : run.status === 'running' || !run.result ? (
         <>
           <ProgressPanel run={run} events={events} />
           <PostText post={run.post} claims={run.claims} />
@@ -56,6 +60,22 @@ export function CheckPage() {
         <Result run={run} onReviewed={update} />
       )}
     </div>
+  )
+}
+
+/** No answer, and why: never shown as "Couldn't verify", because nothing was really checked. */
+function Failed({ run }: { run: CheckRun }) {
+  return (
+    <section className="rounded-3xl border border-rose-200 bg-rose-50 p-6 sm:p-8" role="alert">
+      <h1 className="font-display flex items-center gap-3 text-2xl font-bold text-stone-900">
+        <TriangleAlert className="size-7 text-rose-600" aria-hidden /> This message was not checked
+      </h1>
+      <p className="mt-3 text-lg text-stone-800">{run.error ?? 'The check stopped because of an unexpected error.'}</p>
+      <p className="mt-1 text-stone-600">This says nothing about whether the message is true or false.</p>
+      <ButtonLink to="/" variant="primary" className="mt-5">
+        Try again
+      </ButtonLink>
+    </section>
   )
 }
 
@@ -71,6 +91,28 @@ function Result({ run, onReviewed }: { run: CheckRun; onReviewed: (run: CheckRun
   return (
     <EvidenceContext.Provider value={index}>
       <div className="space-y-6">
+        {run.recorded_at && (
+          <p className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-amber-950">
+            <History className="mt-0.5 size-5 shrink-0 text-amber-600" aria-hidden />
+            <span>
+              <strong className="font-semibold">Recorded example.</strong> This is a real check from {formatDate(run.recorded_at)},{' '}
+              {result.review ? 'changed only by your demo review' : 'shown as the pipeline produced it, mistakes included'}. Nothing was
+              searched just now.
+            </span>
+          </p>
+        )}
+        {run.problems.length > 0 && (
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-amber-950">
+            <p className="flex items-center gap-2 font-semibold">
+              <TriangleAlert className="size-5 shrink-0 text-amber-600" aria-hidden /> Some steps failed, so this answer may be weaker than usual
+            </p>
+            <ul className="mt-1 list-disc pl-12">
+              {run.problems.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        )}
         {run.status === 'needs_review' && <ReviewPanel run={run} onReviewed={onReviewed} />}
 
         {run.status === 'rejected' && (
@@ -130,11 +172,6 @@ function Result({ run, onReviewed }: { run: CheckRun; onReviewed: (run: CheckRun
           <RunDetails run={run} />
         </section>
 
-        {USE_MOCK && run.demo && (
-          <p className="text-center text-sm text-stone-500">
-            Demo data: the verdicts follow the team’s recorded runs, but the quotes and debate text are examples written for the demo.
-          </p>
-        )}
       </div>
     </EvidenceContext.Provider>
   )

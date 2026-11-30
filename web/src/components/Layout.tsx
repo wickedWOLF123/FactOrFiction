@@ -30,10 +30,10 @@ export function Layout() {
           </NavLink>
           {USE_MOCK && (
             <span
-              title="No backend: results come from recorded example runs (web/src/api/fixtures)."
-              className="hidden items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 ring-1 ring-amber-600/30 ring-inset md:inline-flex"
+              title="No backend: this replays real checks recorded earlier (web/src/api/recorded)."
+              className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 ring-1 ring-amber-600/30 ring-inset"
             >
-              <FlaskConical className="size-3.5" aria-hidden /> Demo data
+              <FlaskConical className="size-3.5" aria-hidden /> Demo
             </span>
           )}
           <nav aria-label="Main" className="ml-auto flex items-center gap-1">

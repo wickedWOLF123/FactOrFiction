@@ -57,6 +57,7 @@ export function ReviewPanel({ run, onReviewed }: { run: CheckRun; onReviewed: (r
         reviewer: name,
       })
       onReviewed(updated)
+      setBusy(null)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
       setBusy(null)

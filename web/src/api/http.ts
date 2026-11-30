@@ -1,46 +1,45 @@
-/**
- * Client for the Python web API (phase 6, not built yet). Endpoints:
- *
- *   GET  /api/checks                 -> CheckRun[]          newest first
- *   POST /api/checks   {text, claim_date}  -> CheckRun      starts run_post() in the background
- *   GET  /api/checks/{id}            -> CheckRun
- *   GET  /api/checks/{id}/trace      -> ProgressEvent[]
- *   GET  /api/checks/{id}/events     -> text/event-stream   one ProgressEvent per message
- *   POST /api/checks/{id}/review     {action, labels, note, reviewer}  -> CheckRun
- */
+/** Client for the Python web API (src/app/api.py lists the endpoints). */
 import type { Api } from './client'
-import type { CheckRun, ProgressEvent } from './types'
+import type { CheckRun, CheckSummary, Health, ProgressEvent } from './types'
+
+const OFFLINE =
+  'The fact-checking server is not answering. Start it with "uv run python -m src.app.api" and try again.'
+
+/** FastAPI sends {detail: "..."}, or {detail: [{msg}, ...]} when the input is not valid. */
+async function errorMessage(res: Response): Promise<string> {
+  const body = (await res.json().catch(() => null)) as { detail?: string | { msg: string }[] } | null
+  if (typeof body?.detail === 'string') return body.detail
+  if (Array.isArray(body?.detail)) return body.detail.map((d) => d.msg).join('; ')
+  return res.status >= 500 ? OFFLINE : `The server answered with error ${res.status}.` // 5xx without a body: the proxy
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, {
-    ...init,
-    headers: { 'Content-Type': 'application/json', ...init?.headers },
-  })
-  if (!res.ok) {
-    const detail = await res.text().catch(() => '')
-    throw new Error(`The server answered ${res.status}${detail ? `: ${detail}` : ''}`)
+  let res: Response
+  try {
+    res = await fetch(`/api${path}`, { ...init, headers: { 'Content-Type': 'application/json' } })
+  } catch {
+    throw new Error(OFFLINE)
   }
+  if (!res.ok) throw new Error(await errorMessage(res))
   return res.json() as Promise<T>
 }
 
+const at = (id: string) => `/checks/${encodeURIComponent(id)}`
+
 export const httpApi: Api = {
-  listChecks: () => request<CheckRun[]>('/checks'),
-  getCheck: (id) => request<CheckRun>(`/checks/${encodeURIComponent(id)}`),
-  createCheck: (input) =>
-    request<CheckRun>('/checks', { method: 'POST', body: JSON.stringify(input) }),
-  submitReview: (id, review) =>
-    request<CheckRun>(`/checks/${encodeURIComponent(id)}/review`, {
-      method: 'POST',
-      body: JSON.stringify(review),
-    }),
-  listEvents: (id) => request<ProgressEvent[]>(`/checks/${encodeURIComponent(id)}/trace`),
+  health: () => request<Health>('/health'),
+  listChecks: () => request<CheckSummary[]>('/checks'),
+  getCheck: (id) => request<CheckRun>(at(id)),
+  createCheck: (input) => request<CheckRun>('/checks', { method: 'POST', body: JSON.stringify(input) }),
+  submitReview: (id, review) => request<CheckRun>(`${at(id)}/review`, { method: 'POST', body: JSON.stringify(review) }),
+  listEvents: (id) => request<ProgressEvent[]>(`${at(id)}/trace`),
 
   watchCheck(id, onEvent) {
-    const source = new EventSource(`/api/checks/${encodeURIComponent(id)}/events`)
+    const source = new EventSource(`/api${at(id)}/events`)
     source.onmessage = (message) => {
       const event = JSON.parse(message.data) as ProgressEvent
-      onEvent(event)
       if (event.event === 'run_status') source.close() // or EventSource reconnects
+      onEvent(event)
     }
     return () => source.close()
   },

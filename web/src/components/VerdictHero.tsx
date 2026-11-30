@@ -3,7 +3,7 @@ import { useState } from 'react'
 import type { CheckRun } from '../api/types'
 import { cx } from '../lib/cx'
 import { useEvidence } from '../lib/evidenceContext'
-import { domain, formatDuration, plural } from '../lib/format'
+import { domain, formatDate, formatDuration, plural } from '../lib/format'
 import { LABEL_INFO, TONE } from '../lib/labels'
 import { Button } from './ui'
 
@@ -25,7 +25,7 @@ export function VerdictHero({ run }: { run: CheckRun }) {
       report.headline,
       report.why,
       report.strongest_source && `Source: ${report.strongest_source}`,
-      '(Checked with IsThisReal)',
+      run.recorded_at ? `(Checked with IsThisReal on ${formatDate(run.recorded_at)})` : '(Checked with IsThisReal)',
     ]
       .filter(Boolean)
       .join('\n')

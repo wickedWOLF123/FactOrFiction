@@ -2,18 +2,18 @@ import { History, RotateCcw, Search } from 'lucide-react'
 import { useState } from 'react'
 import { CHECKS_CHANGED, USE_MOCK } from '../api/client'
 import { resetDemo } from '../api/mock'
-import type { CheckRun } from '../api/types'
+import type { CheckSummary } from '../api/types'
 import { RunListItem } from '../components/RunListItem'
 import { Button, ButtonLink, EmptyState, ErrorNote, Spinner, Tabs } from '../components/ui'
 import { useChecks } from '../hooks/useChecks'
 
-type Filter = 'all' | 'review' | 'sent' | 'rejected'
+type Filter = 'all' | 'review' | 'sent' | 'stopped'
 
-const FILTERS: Record<Filter, (r: CheckRun) => boolean> = {
+const FILTERS: Record<Filter, (r: CheckSummary) => boolean> = {
   all: () => true,
   review: (r) => r.status === 'needs_review',
   sent: (r) => r.status === 'delivered' || r.status === 'delivered_after_review',
-  rejected: (r) => r.status === 'rejected' || r.status === 'failed',
+  stopped: (r) => r.status === 'rejected' || r.status === 'failed',
 }
 
 export function HistoryPage() {
@@ -37,8 +37,7 @@ export function HistoryPage() {
             variant="ghost"
             icon={RotateCcw}
             onClick={() => {
-              resetDemo()
-              window.dispatchEvent(new Event(CHECKS_CHANGED))
+              void resetDemo().then(() => window.dispatchEvent(new Event(CHECKS_CHANGED)))
             }}
           >
             Reset demo data
@@ -56,7 +55,7 @@ export function HistoryPage() {
               { key: 'all', label: 'All', count: count('all') },
               { key: 'review', label: 'Needs review', count: count('review') },
               { key: 'sent', label: 'Sent', count: count('sent') },
-              { key: 'rejected', label: 'Rejected', count: count('rejected') },
+              { key: 'stopped', label: 'Not sent', count: count('stopped') },
             ]}
           />
         </div>

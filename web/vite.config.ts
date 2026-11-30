@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
-    // Real mode (VITE_USE_MOCK=false) talks to the Python API on port 8000.
-    proxy: { '/api': 'http://localhost:8000' },
+    // Real mode (npm run dev:api) talks to the Python API on port 8000.
+    proxy: { '/api': 'http://127.0.0.1:8000' },
   },
 })

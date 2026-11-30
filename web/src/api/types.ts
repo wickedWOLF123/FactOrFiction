@@ -3,7 +3,7 @@
  * dates are ISO strings, `None` is `null`). Keep the field names identical to the Python side.
  *
  * The last section (CheckRun and friends) is the web API's own contract. It is not in
- * schemas.py: the FastAPI wrapper (src/app/api.py, phase 6) builds it from run_post().
+ * schemas.py: src/app/runs.py builds it.
  */
 
 // ------------------------------------------------------------------------------ labels
@@ -261,7 +261,7 @@ export interface PostResult {
   verdict: MainJudgeVerdict
   report: Report
   citations: CitationCheckResult
-  gate: GateDecision
+  gate: GateDecision // before any human review
   review: HumanReview | null
 }
 
@@ -287,9 +287,32 @@ export interface CheckRun {
   result: PostResult | null
   review_request: ReviewRequest | null
   stats: RunStats | null
+  /** Steps that failed while the pipeline carried on, in plain words. */
+  problems: string[]
+  error: string | null // why the run failed
+  /** Demo mode: when the real check this replays was recorded. */
+  recorded_at?: string
+}
+
+/** One line in a list of checks. */
+export interface CheckSummary {
+  id: string
+  post: Post
+  status: RunStatus
+  created_at: string
+  finished_at: string | null
+  n_claims: number
+  overall_label: OverallLabel | null
+  reasons: string[] // why it waits for review
   error: string | null
-  /** Mock mode: the result is made-up demo data. */
-  demo?: boolean
+}
+
+export interface Health {
+  ok: boolean
+  problem: string | null // why no check can work
+  model: string
+  web_search_key: boolean
+  langsmith: boolean // messages are also sent to LangSmith
 }
 
 export interface NewCheck {

@@ -38,6 +38,19 @@ export function useCheck(id: string) {
     }
   }, [id, generation])
 
+  // A safety net for a lost event stream: ask now and then whether the run is over.
+  const running = run?.status === 'running'
+  useEffect(() => {
+    if (!running) return
+    const timer = setInterval(() => {
+      api
+        .getCheck(id)
+        .then((now) => now.status !== 'running' && setRun(now))
+        .catch(() => {}) // offline for a moment: try again next time
+    }, 10_000)
+    return () => clearInterval(timer)
+  }, [id, running])
+
   /** Use a run the API just returned (e.g. after a review); watch it again if it runs. */
   const update = useCallback((next: CheckRun) => {
     setRun(next)

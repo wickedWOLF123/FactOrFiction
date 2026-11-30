@@ -29,7 +29,7 @@ src/
   graph/       LangGraph main graph + debate subgraph
   baselines/   single-agent loop, majority vote
   eval/        dataset loaders, scorers, eval runner
-  app/         Telegram bot, human review queue
+  app/         web API for web/ (api.py, runs.py), human review queue; Telegram bot
 configs/       budgets.yaml (frozen after pilot)
 traces/        JSONL run traces (gitignored)
 web/           React + Tailwind front end (see web/README.md)
@@ -38,7 +38,14 @@ web/           React + Tailwind front end (see web/README.md)
 ## Web app
 
 ```bash
-cd web && npm install && npm run dev    # http://localhost:5173, demo data, no keys needed
+cd web && npm install && npm run dev    # demo: replays recorded checks, no keys needed
 ```
 
-Details, settings and the API contract for the backend: [web/README.md](web/README.md).
+With the real pipeline (needs `.env`), in two terminals:
+
+```bash
+uv run python -m src.app.api            # API on http://127.0.0.1:8000
+cd web && npm run dev:api               # UI on http://localhost:5173
+```
+
+Details, settings and limits: [web/README.md](web/README.md).

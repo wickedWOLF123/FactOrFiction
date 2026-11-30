@@ -1,9 +1,8 @@
 import { Circle, CircleCheck, CircleMinus, Hourglass } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { USE_MOCK } from '../api/client'
 import type { CheckRun, ProgressEvent } from '../api/types'
 import { cx } from '../lib/cx'
-import { formatClock, plural } from '../lib/format'
+import { formatClock, formatDate, plural } from '../lib/format'
 import { LABEL_INFO } from '../lib/labels'
 import { deriveProgress, type ClaimProgress, type StepState } from '../lib/progress'
 import { BUDGETS } from '../lib/rules'
@@ -31,6 +30,7 @@ function StepIcon({ state }: { state: StepState }) {
 export function ProgressPanel({ run, events }: { run: CheckRun; events: ProgressEvent[] }) {
   const progress = useMemo(() => deriveProgress(events, run.claims), [events, run.claims])
   const running = run.status === 'running'
+  const resumed = run.result !== null // a reviewer decided; the pipeline is wrapping up
   const elapsed = useElapsed(run.created_at, running)
   const feed = progress.feed.slice(-6).reverse()
 
@@ -38,14 +38,20 @@ export function ProgressPanel({ run, events }: { run: CheckRun; events: Progress
     <Card className="p-5 sm:p-7">
       <div className="flex items-center gap-3">
         <Spinner className="size-7 text-indigo-600" />
-        <h1 className="font-display text-2xl font-bold text-stone-900">Checking your message…</h1>
-        <span className="ml-auto rounded-lg bg-stone-100 px-2.5 py-1 font-mono text-sm text-stone-700 tabular-nums" aria-label="Time so far">
-          {formatClock(elapsed)}
-        </span>
+        <h1 className="font-display text-2xl font-bold text-stone-900">
+          {run.recorded_at ? 'Replaying a recorded check…' : resumed ? 'Finishing after the review…' : 'Checking your message…'}
+        </h1>
+        {!resumed && (
+          <span className="ml-auto rounded-lg bg-stone-100 px-2.5 py-1 font-mono text-sm text-stone-700 tabular-nums" aria-label="Time so far">
+            {formatClock(elapsed)}
+          </span>
+        )}
       </div>
       <p className="mt-2 text-stone-600">
-        {USE_MOCK
-          ? 'Demo mode: this replays a recorded check and takes about 15 seconds.'
+        {run.recorded_at
+          ? `Demo mode: nothing is being searched now. This replays a real check from ${formatDate(run.recorded_at)}, sped up to about 15 seconds.`
+          : resumed
+          ? 'The reviewer has decided. The answer is being updated; this takes a few seconds.'
           : 'This usually takes one to three minutes. You can leave this page: the check keeps going and will be in your history.'}
       </p>
 

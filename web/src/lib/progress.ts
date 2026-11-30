@@ -48,7 +48,7 @@ const STEPS: [key: string, title: string][] = [
   ['check_claim', 'Checking each claim: two agents debate with real sources'],
   ['main_judge', 'Weighing all the claims together'],
   ['report', 'Writing the answer'],
-  ['citation_check', 'Making sure every source is quoted correctly'],
+  ['citation_check', 'Checking the quotes behind the answer'],
   ['gate', 'Final safety check'],
 ]
 
@@ -137,7 +137,7 @@ export function deriveProgress(events: ProgressEvent[], knownClaims: Claim[]): P
         break
       }
       case 'tool_call': {
-        if (!c || !str(d.query)) break
+        if (!c || !str(d.query) || e.status !== 'ok') break
         c.searches += 1
         c.pages += Number(d.n_kept ?? 0)
         add(`${sideInfo(agent).label} searched ${toolInfo(str(d.tool)).label}: “${str(d.query)}”`)
@@ -157,7 +157,7 @@ export function deriveProgress(events: ProgressEvent[], knownClaims: Claim[]): P
         add('Wrote the answer')
         break
       case 'citation_check':
-        if (d.passed) add(`All ${plural(Number(d.n_cited ?? 0), 'cited quote')} match their sources`, 'good')
+        if (d.passed) add(d.n_cited ? `All ${plural(Number(d.n_cited), 'cited quote')} found word for word in the pages that were read` : 'No quotes to check', 'good')
         else add('A citation problem was found', 'warn')
         break
       case 'gate': {
@@ -172,6 +172,7 @@ export function deriveProgress(events: ProgressEvent[], knownClaims: Claim[]): P
         add(`A reviewer chose to ${str(d.action)} the answer`, 'good')
         break
       case 'search_failed':
+      case 'search_skipped':
       case 'turn_failed':
       case 'claim_failed':
         add(`Something went wrong${claimN(d.claim_id) ? ` on claim ${claimN(d.claim_id)}` : ''}; the check carries on`, 'warn')

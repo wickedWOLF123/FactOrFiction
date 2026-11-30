@@ -1,15 +1,12 @@
 import { ChevronRight, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router'
-import type { CheckRun } from '../api/types'
+import type { CheckSummary } from '../api/types'
 import { plural, timeAgo } from '../lib/format'
 import { LabelBadge, StatusBadge } from './LabelBadge'
 import { Spinner } from './ui'
 
 /** One check in a list (History, Review queue, recent checks). */
-export function RunListItem({ run, showReasons = false }: { run: CheckRun; showReasons?: boolean }) {
-  const label = run.result?.report.overall_label
-  const nClaims = run.result?.claims.length ?? run.claims.length
-  const reasons = run.review_request?.reasons ?? run.result?.gate.reasons ?? []
+export function RunListItem({ run, showReasons = false }: { run: CheckSummary; showReasons?: boolean }) {
   return (
     <li>
       <Link
@@ -23,19 +20,19 @@ export function RunListItem({ run, showReasons = false }: { run: CheckRun; showR
                 <Spinner className="size-4 text-indigo-600" /> Checking…
               </span>
             ) : (
-              label && <LabelBadge label={label} size="sm" />
+              run.overall_label && <LabelBadge label={run.overall_label} size="sm" />
             )}
             {run.status !== 'delivered' && run.status !== 'running' && <StatusBadge status={run.status} />}
             <span className="ml-auto text-sm text-stone-500">{timeAgo(run.created_at)}</span>
           </div>
           <p className="mt-2 line-clamp-2 text-stone-800">{run.post.text}</p>
           <p className="mt-1 text-sm text-stone-500">
-            {run.status === 'running' ? 'In progress' : nClaims ? plural(nClaims, 'claim') : 'No checkable claims'}
+            {run.status === 'running' ? 'In progress' : run.status === 'failed' ? run.error : run.n_claims ? plural(run.n_claims, 'claim') : 'No checkable claims'}
             {run.post.claim_date && ` · posted ${run.post.claim_date}`}
           </p>
-          {showReasons && reasons.length > 0 && (
+          {showReasons && run.reasons.length > 0 && (
             <ul className="mt-2 space-y-1">
-              {reasons.map((r) => (
+              {run.reasons.map((r) => (
                 <li key={r} className="flex items-start gap-1.5 text-sm text-amber-900">
                   <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-amber-600" aria-hidden /> {r}
                 </li>

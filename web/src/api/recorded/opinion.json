@@ -1,0 +1,324 @@
+{
+ "check": {
+  "id": "run_988016ced9",
+  "post": {
+   "post_id": "post_6c7f180650",
+   "text": "Pineapple on pizza is disgusting and anyone who likes it has no taste.",
+   "claim_date": null,
+   "source": "live",
+   "ks_claim_id": null
+  },
+  "status": "delivered",
+  "created_at": "2026-11-29T06:06:58.793505+00:00",
+  "finished_at": "2026-11-29T06:07:00.982889+00:00",
+  "claims": [],
+  "result": {
+   "claims": [],
+   "skipped": [
+    "Pineapple on pizza is disgusting and anyone who likes it has no taste."
+   ],
+   "claim_results": [],
+   "verdict": {
+    "post_id": "post_6c7f180650",
+    "cross_claim": [],
+    "claims": []
+   },
+   "report": {
+    "post_id": "post_6c7f180650",
+    "overall_label": "Opinion",
+    "headline": "This is an opinion, nothing to fact-check.",
+    "why": "The post states opinions, not facts that can be checked.",
+    "strongest_source": "",
+    "strongest_evidence_id": null,
+    "claim_rows": [],
+    "full_report": "The post states opinions, not facts that can be checked.",
+    "written_by": "template"
+   },
+   "citations": {
+    "passed": true,
+    "n_cited": 0,
+    "issues": [],
+    "refetched": false
+   },
+   "gate": {
+    "deliver": true,
+    "reasons": []
+   },
+   "review": null
+  },
+  "review_request": null,
+  "stats": {
+   "seconds": 2.2,
+   "tokens": 850,
+   "input_tokens": 693,
+   "output_tokens": 157,
+   "llm_calls": 1,
+   "searches": 0,
+   "search_backends": [],
+   "model": "@30875-fall26-openai/gpt-5-nano"
+  },
+  "problems": [],
+  "error": null
+ },
+ "events": [
+  {
+   "ts": "2026-11-29T06:06:58.826840Z",
+   "run_id": "run_988016ced9",
+   "event": "node_start",
+   "agent": "find_claims",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.959909Z",
+   "run_id": "run_988016ced9",
+   "event": "llm_call",
+   "agent": "claim_finder",
+   "model": "@30875-fall26-openai/gpt-5-nano",
+   "status": "ok",
+   "latency_ms": 1954.1,
+   "input_tokens": 693,
+   "output_tokens": 157,
+   "data": {
+    "reasoning_effort": "low"
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:00.959909Z",
+   "run_id": "run_988016ced9",
+   "event": "claims_found",
+   "agent": "claim_finder",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "n_claims": 0,
+    "n_dropped_over_limit": 0,
+    "skipped": [
+     "Pineapple on pizza is disgusting and anyone who likes it has no taste."
+    ]
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:00.959909Z",
+   "run_id": "run_988016ced9",
+   "event": "node_end",
+   "agent": "find_claims",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 2137.9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.959909Z",
+   "run_id": "run_988016ced9",
+   "event": "claims",
+   "agent": "api",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "claims": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:00.959909Z",
+   "run_id": "run_988016ced9",
+   "event": "node_start",
+   "agent": "report",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.959909Z",
+   "run_id": "run_988016ced9",
+   "event": "report",
+   "agent": "writer",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_6c7f180650",
+    "overall_label": "Opinion",
+    "written_by": "template",
+    "note": "nothing_to_write",
+    "strongest_evidence_id": null,
+    "bad_refs": [],
+    "n_lines_missing": 0
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:00.975194Z",
+   "run_id": "run_988016ced9",
+   "event": "node_end",
+   "agent": "report",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.976051Z",
+   "run_id": "run_988016ced9",
+   "event": "node_start",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.977410Z",
+   "run_id": "run_988016ced9",
+   "event": "citation_check",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "post_id": "post_6c7f180650",
+    "passed": true,
+    "n_cited": 0,
+    "refetched": false,
+    "issues": []
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:00.977410Z",
+   "run_id": "run_988016ced9",
+   "event": "node_end",
+   "agent": "citation_check",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.5,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.978356Z",
+   "run_id": "run_988016ced9",
+   "event": "node_start",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.978356Z",
+   "run_id": "run_988016ced9",
+   "event": "gate",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "deliver": true,
+    "reasons": [],
+    "reviewed": false
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:00.978356Z",
+   "run_id": "run_988016ced9",
+   "event": "node_end",
+   "agent": "gate",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.4,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.979872Z",
+   "run_id": "run_988016ced9",
+   "event": "node_start",
+   "agent": "deliver",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.980982Z",
+   "run_id": "run_988016ced9",
+   "event": "post_summary",
+   "agent": "graph",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "status_final": "delivered",
+    "overall_label": "Opinion",
+    "labels": [],
+    "stop_reasons": [],
+    "n_claims": 0,
+    "n_evidence": 0,
+    "tokens": 850,
+    "input_tokens": 693,
+    "output_tokens": 157,
+    "llm_calls": 1,
+    "tokens_per_claim": [],
+    "seconds": 2.2
+   }
+  },
+  {
+   "ts": "2026-11-29T06:07:00.981901Z",
+   "run_id": "run_988016ced9",
+   "event": "node_end",
+   "agent": "deliver",
+   "model": null,
+   "status": "ok",
+   "latency_ms": 0.6,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {}
+  },
+  {
+   "ts": "2026-11-29T06:07:00.982889Z",
+   "run_id": "run_988016ced9",
+   "event": "run_status",
+   "agent": "api",
+   "model": null,
+   "status": "ok",
+   "latency_ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "data": {
+    "status": "delivered"
+   }
+  }
+ ]
+}
