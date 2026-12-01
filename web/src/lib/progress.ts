@@ -2,7 +2,7 @@
  * Turns the stream of progress events into what the progress screen shows: one state per
  * pipeline step, one line per claim, and a plain-language activity feed.
  */
-import type { Claim, Label, Phase, ProgressEvent, RunStatus, Side } from '../api/types'
+import type { Claim, Label, MediaItem, Phase, ProgressEvent, RunStatus, Side } from '../api/types'
 import { LABEL_INFO, sideInfo, toolInfo } from './labels'
 import { plural } from './format'
 
@@ -54,7 +54,16 @@ const STEPS: [key: string, title: string][] = [
 
 const str = (value: unknown) => (typeof value === 'string' ? value : '')
 
-export function deriveProgress(events: ProgressEvent[], knownClaims: Claim[]): Progress {
+/** The Media Agent step's title, for the kinds of files sent ('' when none). */
+export function mediaStepTitle(media: MediaItem[] = []): string {
+  const images = media.some((m) => m.kind === 'image')
+  const sound = media.some((m) => m.kind !== 'image')
+  if (images && sound) return 'Reading the image and listening to the audio'
+  if (images) return media.length > 1 ? 'Reading the images' : 'Reading the image'
+  return sound ? 'Listening to the audio' : ''
+}
+
+export function deriveProgress(events: ProgressEvent[], knownClaims: Claim[], media: MediaItem[] = []): Progress {
   let claims: Claim[] = knownClaims
   let nClaims: number | null = knownClaims.length || null
   let skipped: string[] = []
@@ -66,6 +75,8 @@ export function deriveProgress(events: ProgressEvent[], knownClaims: Claim[]): P
   const t0 = events.length ? new Date(events[0].ts).getTime() : 0
   let gateDeliver: boolean | null = null
   let gateReason = ''
+  let mediaRead = 0
+  let mediaFailed = 0
 
   const claimProgress = (id: string): ClaimProgress | undefined => byClaim.get(id)
   const claimN = (id: unknown) => byClaim.get(str(id))?.n
@@ -104,6 +115,21 @@ export function deriveProgress(events: ProgressEvent[], knownClaims: Claim[]): P
       case 'node_end':
         ended.set(agent, (ended.get(agent) ?? 0) + 1)
         if (agent === 'check_claim' && c) c.state = 'done'
+        break
+      case 'media_read': {
+        mediaRead += 1
+        if (str(d.kind) === 'image') {
+          const chars = Number(d.chars_visible_text ?? 0)
+          add(chars ? `Read the image: ${plural(chars, 'character')} of text` : 'Looked at the image: no text in it')
+        } else {
+          const secs = Math.round(Number(d.seconds ?? 0))
+          add(`Listened to the ${str(d.kind) === 'video' ? 'video' : 'audio'} (${secs} s)${d.truncated ? ': only the first part' : ''}`)
+        }
+        break
+      }
+      case 'media_failed':
+        mediaFailed += 1
+        add(`Could not read ${str(d.kind) === 'image' ? 'an image' : 'the recording'}; the check carries on`, 'warn')
         break
       case 'claims_found': {
         nClaims = Number(d.n_claims ?? 0)
@@ -188,7 +214,9 @@ export function deriveProgress(events: ProgressEvent[], knownClaims: Claim[]): P
   const noClaims = nClaims === 0
   const finished = status !== null && status !== 'running'
 
-  const steps: Step[] = STEPS.map(([key, title]) => {
+  const mediaTitle = mediaStepTitle(media)
+  const allSteps: [string, string][] = mediaTitle ? [['media', mediaTitle], ...STEPS] : STEPS
+  const steps: Step[] = allSteps.map(([key, title]) => {
     let state: StepState = 'pending'
     let detail: string | undefined
     if (key === 'check_claim' || key === 'main_judge') {
@@ -199,6 +227,10 @@ export function deriveProgress(events: ProgressEvent[], knownClaims: Claim[]): P
     } else if (endedN(key) > 0) state = 'done'
     else if (startedN(key) > 0) state = 'active'
 
+    if (key === 'media' && (mediaRead || mediaFailed))
+      detail = mediaFailed
+        ? `${plural(mediaRead, 'file')} read, ${mediaFailed} could not be read.`
+        : `${plural(mediaRead, 'file')} read.`
     if (key === 'find_claims' && nClaims !== null)
       detail = nClaims ? `Found ${plural(nClaims, 'claim')} to check.` : 'No checkable facts found.'
     if (key === 'gate' && gateDeliver === false) {

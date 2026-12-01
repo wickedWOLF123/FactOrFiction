@@ -29,7 +29,7 @@ from pydantic import BaseModel, ConfigDict
 from src import llm
 from src.baselines.common import fresh_context
 from src.baselines.single_agent import ROLE, SingleAgentResult, run_single_agent
-from src.schemas import Claim, Label, TraceEvent
+from src.schemas import Claim, Label, MediaItem, TraceEvent
 from src.tools import guard
 
 VOTER_SEARCHES = (3, 3, 2)  # searches per voter, 8 in total
@@ -88,6 +88,7 @@ def run_majority_vote(
     meter: llm.TokenMeter | None = None,
     started: float | None = None,
     model: str | None = None,
+    media: list[MediaItem] | None = None,
 ) -> MajorityVoteResult:
     """Run the voters in parallel and combine their votes.
 
@@ -95,6 +96,7 @@ def run_majority_vote(
              SearchBudget and seen_urls, run id `<run_id>-v<n>`)
     meter    the claim's TokenMeter: each voter counts into its own TokenMeter(parent=meter)
     started  time.perf_counter() when the claim's clock began (default: now), shared by voters
+    media    the post's images / audio, given to every voter (see single_agent.py)
     """
     t0 = time.perf_counter()
     started = t0 if started is None else started
@@ -108,7 +110,7 @@ def run_majority_vote(
         return run_single_agent(
             claim, fresh_context(ctx, role=ROLE, run_id=f"{ctx.run_id}-v{i}", budgets=budgets),
             max_searches=n_searches, meter=llm.TokenMeter(parent=claim_meter),
-            started=started, model=model)
+            started=started, model=model, media=media)
 
     with ThreadPoolExecutor(max_workers=len(searches)) as pool:
         futures = [pool.submit(voter, i, n) for i, n in enumerate(searches, start=1)]

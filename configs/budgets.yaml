@@ -38,3 +38,16 @@ guard:
   # Results with no date are kept or dropped per this policy (counted in the trace either way).
   unknown_date_policy: keep        # keep | drop
   extra_blocked_sites: []          # added on top of DEFAME's fact-check list in guard.py
+
+media:
+  # Media Agent (src/agents/media.py): images are read by the model, audio/video is
+  # transcribed locally with faster-whisper (optional extra: uv sync --extra audio).
+  max_images: 2                    # per post
+  max_image_mb: 10
+  max_audio_files: 1               # audio OR video (reel); only its sound track is used
+  max_audio_mb: 25
+  max_audio_seconds: 180           # longer files are cut here (the note says so)
+  whisper_model: base              # smallest model with usable English on CPU
+  whisper_device: cpu
+  whisper_compute_type: int8
+  image_effort: low                # reasoning effort of the one image call

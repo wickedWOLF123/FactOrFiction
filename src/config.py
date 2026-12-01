@@ -57,6 +57,26 @@ class GuardSettings(_Strict):
     extra_blocked_sites: list[str] = Field(default_factory=list)
 
 
+class MediaLimits(_Strict):
+    max_images: int = Field(ge=0)
+    max_image_mb: float = Field(gt=0)
+    max_audio_files: int = Field(ge=0)
+    max_audio_mb: float = Field(gt=0)
+    max_audio_seconds: float = Field(gt=0)
+    whisper_model: str
+    whisper_device: str
+    whisper_compute_type: str
+    image_effort: Literal["minimal", "low", "medium", "high"]
+
+    @property
+    def max_image_bytes(self) -> int:
+        return int(self.max_image_mb * 1024 * 1024)
+
+    @property
+    def max_audio_bytes(self) -> int:
+        return int(self.max_audio_mb * 1024 * 1024)
+
+
 class Budgets(_Strict):
     version: int
     post: PostBudget
@@ -66,6 +86,7 @@ class Budgets(_Strict):
     tools: ToolBudget
     reader: ReaderBudget
     guard: GuardSettings
+    media: MediaLimits
 
 
 @lru_cache

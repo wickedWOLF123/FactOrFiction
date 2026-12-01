@@ -28,7 +28,7 @@ function StepIcon({ state }: { state: StepState }) {
 
 /** Live view of a running check: pipeline steps, one line per claim, and an activity feed. */
 export function ProgressPanel({ run, events }: { run: CheckRun; events: ProgressEvent[] }) {
-  const progress = useMemo(() => deriveProgress(events, run.claims), [events, run.claims])
+  const progress = useMemo(() => deriveProgress(events, run.claims, run.post.media), [events, run.claims, run.post.media])
   const running = run.status === 'running'
   const resumed = run.result !== null // a reviewer decided; the pipeline is wrapping up
   const elapsed = useElapsed(run.created_at, running)

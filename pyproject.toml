@@ -14,11 +14,15 @@ dependencies = [
     "langsmith>=0.14.17",
     "fastapi>=0.115",
     "uvicorn>=0.30",
+    "python-multipart>=0.0.34",
 ]
 
 [project.optional-dependencies]
 # Local embeddings for the knowledge-store search (free, offline). Install: uv sync --extra dense
 dense = ["sentence-transformers>=3.0"]
+audio = [
+    "faster-whisper>=1.2.1",
+]
 
 [dependency-groups]
 dev = [

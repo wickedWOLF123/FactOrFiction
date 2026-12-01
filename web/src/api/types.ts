@@ -32,12 +32,34 @@ export type ToolName = 'web_search' | 'wikipedia_search' | 'scholar_search'
 
 // ------------------------------------------------------------------------------ input
 
+export type MediaKind = 'image' | 'audio' | 'video'
+
+/** A file sent with a post (only its local path on the server; never the bytes). */
+export interface MediaItem {
+  kind: MediaKind
+  path: string
+  mime: string // from the file's content
+}
+
 export interface Post {
   post_id: string
-  text: string
+  text: string // may be empty when only media was sent
   claim_date: string | null
   source: string // "live" | "averitec" | ...
   ks_claim_id: number | null
+  media?: MediaItem[] // missing in checks recorded before the Media Agent
+}
+
+/** What the Media Agent read from one MediaItem (same order as post.media). */
+export interface MediaNote {
+  kind: MediaKind
+  visible_text: string // image: text read from it, verbatim
+  description: string // image: what it shows
+  transcript: string // audio / video: the speech
+  language: string | null
+  seconds: number | null // audio: full length
+  truncated: boolean // audio: only the first part was transcribed
+  error: string | null // this item could not be read
 }
 
 export interface Claim {
@@ -255,6 +277,7 @@ export interface ReviewRequest {
 
 /** The graph state once the run has a report (needs_review or finished). */
 export interface PostResult {
+  media_notes?: MediaNote[] // missing in checks recorded before the Media Agent
   claims: Claim[]
   skipped: string[] // Claim Finder notes on parts of the post it did not check
   claim_results: ClaimResult[]
@@ -313,11 +336,23 @@ export interface Health {
   model: string
   web_search_key: boolean
   langsmith: boolean // messages are also sent to LangSmith
+  audio?: boolean // faster-whisper is installed (audio and video can be checked)
+  media_limits?: MediaLimits
+}
+
+/** configs/budgets.yaml `media:` (the part the upload form shows). */
+export interface MediaLimits {
+  max_images: number
+  max_image_mb: number
+  max_audio_files: number
+  max_audio_mb: number
+  max_audio_seconds: number
 }
 
 export interface NewCheck {
   text: string
   claim_date: string | null
+  files?: File[] // images / audio / video: sent as multipart
 }
 
 /**

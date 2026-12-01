@@ -17,6 +17,9 @@ const REPLAY_MS = 15_000
 export const DEMO_ONLY =
   'Demo mode cannot check new messages: it only replays recorded checks. Pick one of the examples below, or start the real backend (see web/README.md).'
 
+export const DEMO_NO_UPLOADS =
+  'Demo mode cannot read images or recordings: it only replays recorded checks. Start the real backend to check a screenshot or an audio clip (see web/README.md).'
+
 const clone = <T>(value: T): T => structuredClone(value)
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -183,6 +186,7 @@ export const mockApi: Api = {
 
   async createCheck(input) {
     await load()
+    if (input.files?.length) throw new Error(DEMO_NO_UPLOADS)
     const example = findExample(input.text)
     if (!example || input.claim_date) throw new Error(DEMO_ONLY)
     const run: CheckRun = {

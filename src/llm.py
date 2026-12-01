@@ -137,7 +137,7 @@ def parse(
     *,
     agent: str,
     instructions: str,
-    input: str,
+    input: str | list[dict],
     text_format: type[T],
     model: str | None = None,
     reasoning_effort: str | None = None,
@@ -147,6 +147,10 @@ def parse(
     """One structured-output call. Returns the validated Pydantic object plus usage.
 
     reasoning_effort: "minimal" | "low" | "medium" | "high" for reasoning models (gpt-5 family).
+    input: a string, or a Responses API message list (e.g. text + `input_image` parts for the
+    Media Agent). Images are never logged here; with LangSmith on, the wrapped client sends
+    them to LangSmith too.
+
     None = the model's default (medium for gpt-5-nano, which is slow: ~2.5K hidden tokens on a
     simple Claim Finder call). Use low/minimal for simple extraction, higher for judges.
     """

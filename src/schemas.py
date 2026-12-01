@@ -31,8 +31,23 @@ def utcnow() -> datetime:
 # --------------------------------------------------------------------------------------------
 
 
+MediaKind = Literal["image", "audio", "video"]
+
+
+class MediaItem(BaseModel):
+    """One file forwarded with a post. Only a local path, never the bytes: the post is
+    serialized into checkpoints, data/web_runs/*.json and the browser."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: MediaKind
+    path: str  # local file; relative paths are relative to the repo root
+    mime: str  # from the file's content (magic bytes), not from what a client claimed
+
+
 class Post(BaseModel):
-    """What a user forwarded, or one eval item. Text-only for now (Media Agent comes later)."""
+    """What a user forwarded, or one eval item: text plus optional images / audio / video
+    (read by the Media Agent before the Claim Finder)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -44,6 +59,45 @@ class Post(BaseModel):
     # AVeriTeC only: the claim's position in the FULL dev.json (0-based). Picks the knowledge-
     # store file <idx>.json when LOCAL_SEARCH=true. None for live posts.
     ks_claim_id: int | None = None
+    media: list[MediaItem] = Field(default_factory=list)
+
+
+# --------------------------------------------------------------------------------------------
+# Media Agent
+# --------------------------------------------------------------------------------------------
+
+
+class ImageReading(BaseModel):
+    """What the Media Agent LLM writes for one image (structured output)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    visible_text: str = Field(
+        description="All text visible in the image, copied exactly as written (same words, "
+        "spelling and line order). Empty string if there is no text.")
+    description: str = Field(
+        description="1-3 plain sentences on what the image shows (objects, setting, actions, "
+        "charts). No names of people recognised from their faces, no judgement on whether "
+        "the image is real, edited or AI-made.")
+
+
+class MediaNote(BaseModel):
+    """What the Media Agent produced for one MediaItem (built by code)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: MediaKind
+    visible_text: str = ""  # image: text read from it, verbatim
+    description: str = ""  # image: what it shows (context, not a source of claims)
+    transcript: str = ""  # audio / video: the speech
+    language: str | None = None  # audio: detected language code
+    seconds: float | None = None  # audio: full length of the file
+    truncated: bool = False  # audio: only the first max_audio_seconds were transcribed
+    error: str | None = None  # this item could not be read (the run goes on without it)
+
+    @property
+    def ok(self) -> bool:
+        return self.error is None
 
 
 # --------------------------------------------------------------------------------------------

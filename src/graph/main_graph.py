@@ -1,5 +1,7 @@
 """Main graph: one run per post.
 
+    media         Media Agent: image text + description, audio transcript (no media: no
+        |         call; no text and nothing readable -> END, status "not_checked")
     find_claims --no claims--------------------------------------------+
         | Send, one branch per claim (parallel)                        |
     check_claim   (claim subgraph: debate -> sub-judge; a failed       |
@@ -40,6 +42,7 @@ from src import llm, schemas
 from src.agents.citation_check import check_citations
 from src.agents.claim_finder import find_claims
 from src.agents.main_judge import main_judge
+from src.agents.media import media_context, nothing_readable, read_media
 from src.agents.report import write_report
 from src.agents.sub_judge import sub_judge
 from src.graph.claim_graph import build_claim_graph
@@ -52,6 +55,7 @@ from src.schemas import (
     GateDecision,
     HumanReview,
     MainJudgeVerdict,
+    MediaNote,
     Post,
     Report,
 )
@@ -63,6 +67,7 @@ class PostState(TypedDict, total=False):
     # Eval only: a post stitched together from several AVeriTeC claims lists (text, dev index)
     # so each extracted claim searches the right knowledge store.
     ks_sources: list[tuple[str, int]]
+    media_notes: list[MediaNote]  # one per post.media item, same order
     claims: list[Claim]
     ks_by_claim: dict[str, int]
     claim_results: Annotated[list[ClaimResult], add]  # one per claim branch
@@ -71,7 +76,7 @@ class PostState(TypedDict, total=False):
     citations: CitationCheckResult
     gate: GateDecision
     review: HumanReview
-    status: str  # "delivered" | "delivered_after_review" | "rejected"
+    status: str  # "delivered" | "delivered_after_review" | "rejected" | "not_checked"
     # only inside a Send payload:
     claim: Claim
     ks_claim_id: int | None
@@ -105,17 +110,46 @@ def sorted_results(state: PostState) -> list[ClaimResult]:
 # ---------------------------------------------------------------------------- nodes
 
 
+@traced("media")
+def media_node(state: PostState, runtime: Runtime[RunContext]) -> dict:
+    rc, post = runtime.context, state["post"]
+    if not post.media:
+        return {"media_notes": []}  # text-only post: no call, no cost
+    with llm.scope(meter=rc.meter):
+        notes = read_media(post, tracer=rc.tracer, run_id=rc.run_id, model=rc.model,
+                           limits=rc.budgets.media)
+    if nothing_readable(post, notes):
+        rc.emit("media_unreadable", agent="media", status="error", n_items=len(notes))
+        return {"media_notes": notes, "status": "not_checked"}
+    return {"media_notes": notes}
+
+
+def route_media(state: PostState):
+    return END if state.get("status") == "not_checked" else "find_claims"
+
+
+def _whole_post_text(post: Post, notes: list[MediaNote]) -> str:
+    """The fallback claim's text: the post, or what was read from its media."""
+    if post.text.strip():
+        return post.text
+    parts = [t for n in notes if n.ok for t in (n.visible_text, n.transcript) if t.strip()]
+    return "\n".join(parts) or post.text
+
+
 @traced("find_claims")
 def find_claims_node(state: PostState, runtime: Runtime[RunContext]) -> dict:
     rc, post = runtime.context, state["post"]
+    notes = state.get("media_notes") or []
     try:
         with llm.scope(meter=rc.meter):
             claims = find_claims(post, max_claims=rc.budgets.post.max_claims,
-                                 tracer=rc.tracer, run_id=rc.run_id, model=rc.model)
+                                 tracer=rc.tracer, run_id=rc.run_id, model=rc.model,
+                                 media_block=media_context(notes))
     except Exception as exc:  # recovery: check the whole post as one claim
         rc.emit("claim_finder_failed", agent="claim_finder", status="error",
                 error=repr(exc)[:300])
-        claims = [Claim(post_id=post.post_id, text=post.text, original_span=post.text,
+        text = _whole_post_text(post, notes)
+        claims = [Claim(post_id=post.post_id, text=text, original_span=text,
                         claim_date=post.claim_date, rank=0)]
     return {"claims": claims, "ks_by_claim": assign_ks(claims, post, state.get("ks_sources"))}
 
@@ -264,6 +298,7 @@ def build_graph(checkpointer=None):
     """Compile the main graph. interrupt() needs a checkpointer; the default keeps
     checkpoints in memory (a durable one comes later)."""
     g = StateGraph(PostState, context_schema=RunContext)
+    g.add_node("media", media_node)
     g.add_node("find_claims", find_claims_node)
     g.add_node("check_claim", make_check_claim(build_claim_graph()))
     g.add_node("main_judge", main_judge_node)
@@ -273,7 +308,8 @@ def build_graph(checkpointer=None):
     g.add_node("human_review", human_review_node, destinations=("report", "deliver", END))
     g.add_node("deliver", deliver_node)
 
-    g.add_edge(START, "find_claims")
+    g.add_edge(START, "media")
+    g.add_conditional_edges("media", route_media, ["find_claims", END])
     g.add_conditional_edges("find_claims", route_claims, ["check_claim", "report"])
     g.add_edge("check_claim", "main_judge")
     g.add_edge("main_judge", "report")

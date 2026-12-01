@@ -31,7 +31,7 @@ from src import llm
 from src.config import REPO_ROOT
 from src.graph.main_graph import build_graph, sorted_results
 from src.graph.run import flush_langsmith, run_post
-from src.schemas import Claim, HumanReview, Post, TraceEvent, new_id, utcnow
+from src.schemas import Claim, HumanReview, MediaItem, Post, TraceEvent, new_id, utcnow
 from src.tracing import TRACES_DIR, Tracer
 
 RunStatus = Literal[
@@ -45,9 +45,12 @@ RESTARTED = "The server was restarted before this check finished. Please check i
 NO_LLM = ("The AI service could not be reached, so nothing was checked. "
           "Check OPENAI_API_KEY, OPENAI_BASE_URL and REAL_MODEL in .env.")
 NO_SEARCH = "Every search failed, so there was no evidence to check this with."
+NO_MEDIA = ("The message has no text and none of its images or recordings could be read, so "
+            "nothing was checked.")
 
 # Trace events that mean a step failed and the pipeline carried on without it.
 PROBLEMS = {
+    "media_failed": "{n} image or recording(s) could not be read.",
     "claim_finder_failed": "The message could not be split into claims, so it was checked "
                            "as one.",
     "turn_failed": "{n} debate turn(s) failed.",
@@ -234,8 +237,12 @@ class Run:
 
 class RunManager:
     def __init__(self, folder: Path | str | None = None,
-                 graph_factory: Callable[[], Any] = build_graph):
+                 graph_factory: Callable[[], Any] = build_graph,
+                 uploads: Path | str | None = None):
         self.folder = Path(folder or os.getenv("WEB_RUNS_DIR") or REPO_ROOT / "data" / "web_runs")
+        # Uploaded files: <uploads>/<run_id>/<generated name> (data/web_uploads by default)
+        self.uploads = Path(uploads or os.getenv("WEB_UPLOADS_DIR")
+                            or self.folder.parent / "web_uploads")
         self._graph_factory = graph_factory
         self._slots = threading.BoundedSemaphore(MAX_ACTIVE)
         self._lock = threading.Lock()
@@ -244,8 +251,10 @@ class RunManager:
 
     # ------------------------------------------------------------------ API
 
-    def create(self, text: str, claim_date: date | None = None) -> Run:
-        run = Run(Post(text=text, claim_date=claim_date))
+    def create(self, text: str, claim_date: date | None = None,
+               media: list[MediaItem] | None = None, run_id: str | None = None) -> Run:
+        """`media` files must already be stored under `upload_dir(run_id)`."""
+        run = Run(Post(text=text, claim_date=claim_date, media=media or []), run_id=run_id)
         with self._lock:
             if sum(r.status == "running" for r in self._runs.values()) >= MAX_UNFINISHED:
                 raise TooManyRuns
@@ -253,6 +262,9 @@ class RunManager:
         self._save(run)
         threading.Thread(target=self._work, args=(run,), name=run.run_id, daemon=True).start()
         return run
+
+    def upload_dir(self, run_id: str) -> Path:
+        return self.uploads / run_id
 
     def get(self, run_id: str) -> Run:
         with self._lock:
@@ -321,9 +333,12 @@ class RunManager:
         """The pipeline turns outages into "Couldn't verify". That is right for one failed
         step, but with no AI call or no search at all nothing was checked: say so instead."""
         with run.lock:
+            unreadable = any(e["event"] == "media_unreadable" for e in run.events)
             calls = [e["status"] for e in run.events if e["event"] == "llm_call"]
             searches = [e["status"] for e in run.events
                         if e["event"] == "tool_call" and "query" in e["data"]]
+        if unreadable:  # no text and no media item could be read: not an "Opinion"
+            raise RunFailed(NO_MEDIA)
         if "ok" not in calls:
             raise RunFailed(NO_LLM)
         if searches and "ok" not in searches:
@@ -342,6 +357,8 @@ class RunManager:
             # value says "deliver", because a reviewer signed off).
             gate = run.result["gate"] if run.result else state["gate"].model_dump(mode="json")
             run.result = {
+                "media_notes": [n.model_dump(mode="json")
+                                for n in state.get("media_notes") or []],
                 "claims": [c.model_dump(mode="json") for c in state["claims"]],
                 "skipped": run.skipped,
                 "claim_results": [r.model_dump(mode="json") for r in sorted_results(state)],

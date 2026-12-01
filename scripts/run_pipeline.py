@@ -1,16 +1,18 @@
 """Run one post through the whole LangGraph pipeline and print each stage:
 
-    Post -> Claim Finder -> [per claim, in parallel: debate -> Sub-judge] -> Main Judge
-         -> Report -> Citation Check -> Gate (-> human review) -> deliver
+    Post -> Media Agent -> Claim Finder -> [per claim, in parallel: debate -> Sub-judge]
+         -> Main Judge -> Report -> Citation Check -> Gate (-> human review) -> deliver
 
     uv run python scripts/run_pipeline.py 100             # 100th item of the AVeriTeC subset
     uv run python scripts/run_pipeline.py --idx 0         # by original dev.json index
     uv run python scripts/run_pipeline.py --text "The Eiffel Tower is in Berlin."   # live post
+    ... --text "Is this real?" --media screenshot.png --media clip.mp3   # with media
+    ... --media clip.mp4  # media only (empty text); audio needs: uv sync --extra audio
     ... --review ask      # answer the human-review question yourself (default: auto-approve)
     ... --quiet           # skip the debate transcripts
 
-AVeriTeC items search their knowledge store (LOCAL_SEARCH=true); --text posts search the live
-web (LOCAL_SEARCH=false: Tavily + Wikipedia + Semantic Scholar).
+AVeriTeC items search their knowledge store (LOCAL_SEARCH=true); --text / --media posts search
+the live web (LOCAL_SEARCH=false: Tavily + Wikipedia + Semantic Scholar).
 """
 
 from __future__ import annotations
@@ -26,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import llm  # noqa: E402
 from src.agents.debate import print_debate  # noqa: E402
+from src.agents.media import MediaRejected, check_limits, inspect_file  # noqa: E402
 from src.eval.averitec import load_averitec  # noqa: E402
 from src.graph.run import RunResult, auto_approve, flush_langsmith, run_post  # noqa: E402
 from src.schemas import LABELS, Post  # noqa: E402
@@ -56,6 +59,25 @@ def ask_on_stdin(request: dict) -> dict:
 def print_result(result: RunResult, *, quiet: bool = False, gold: str | None = None) -> None:
     state = result.state
     results = sorted(state.get("claim_results", []), key=lambda r: r.claim.rank)
+
+    notes = state.get("media_notes") or []
+    if notes:
+        header("0. MEDIA AGENT")
+        for n, note in enumerate(notes, start=1):
+            print(f"  [{n}] {note.kind}" + (f"  FAILED: {note.error}" if note.error else ""))
+            if note.visible_text:
+                print(f"      image text: {note.visible_text}")
+            if note.description:
+                print(f"      description: {note.description}")
+            if note.transcript:
+                cut = "  (cut to the limit)" if note.truncated else ""
+                print(f"      transcript ({note.language}, {note.seconds:g}s{cut}): "
+                      f"{note.transcript}")
+    if state.get("status") == "not_checked":
+        header("NOT CHECKED")
+        print("  The post has no text and none of its media could be read.")
+        print(f"  trace: {result.trace_path}")
+        return
 
     header("1. CLAIM FINDER")
     for c in state["claims"]:
@@ -149,15 +171,22 @@ def main() -> None:
     ap.add_argument("--idx", type=int, help="original dev.json index instead")
     ap.add_argument("--text", help="a live post (searches the web instead of AVeriTeC)")
     ap.add_argument("--date", help="post date YYYY-MM-DD for --text (default: none)")
+    ap.add_argument("--media", action="append", default=[],
+                    help="image / audio / video file sent with the post (repeatable)")
     ap.add_argument("--review", choices=["auto", "ask"], default="auto")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
     gold = None
-    if args.text:
+    if args.text is not None or args.media:
+        try:
+            media = [inspect_file(p) for p in args.media]
+            check_limits(media)
+        except MediaRejected as exc:
+            raise SystemExit(str(exc)) from None
         os.environ["LOCAL_SEARCH"] = "false"
-        post = Post(text=args.text, claim_date=date.fromisoformat(args.date) if args.date
-                    else None)
+        post = Post(text=args.text or "", media=media,
+                    claim_date=date.fromisoformat(args.date) if args.date else None)
         name = "live"
     else:
         os.environ["LOCAL_SEARCH"] = "true"  # AVeriTeC claims search their knowledge store
@@ -175,6 +204,8 @@ def main() -> None:
     header(f"POST  ({name}, model {llm.default_model()}, "
            f"LOCAL_SEARCH={os.environ['LOCAL_SEARCH']})")
     print(f"{post.text}\nclaim date: {post.claim_date}")
+    for m in post.media:
+        print(f"media: {m.kind} ({m.mime}) {m.path}")
     result = run_post(post, name=name,
                       review=ask_on_stdin if args.review == "ask" else auto_approve)
     print_result(result, quiet=args.quiet, gold=gold)

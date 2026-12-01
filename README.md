@@ -27,9 +27,9 @@ src/
   tools/       shared tools + guard.py (permissions, date filter, blocklist, logging)
   agents/      agent prompts and logic
   graph/       LangGraph main graph + debate subgraph
-  baselines/   single-agent loop, majority vote
-  eval/        dataset loaders, scorers, eval runner
-  app/         web API for web/ (api.py, runs.py), human review queue; Telegram bot
+  baselines/   single-agent loop, majority vote, no-Skeptic ablation
+  eval/        AVeriTeC loader, eval runner, scorer, confusion matrices, security test
+  app/         web API for web/ (api.py, runs.py), human review queue
 configs/       budgets.yaml (frozen after pilot)
 traces/        JSONL run traces (gitignored)
 web/           React + Tailwind front end (see web/README.md)
@@ -49,3 +49,27 @@ cd web && npm run dev:api               # UI on http://localhost:5173
 ```
 
 Details, settings and limits: [web/README.md](web/README.md).
+
+## Evaluation
+
+Get the data first: [docs/averitec_setup.md](docs/averitec_setup.md). Runs search the offline
+knowledge store, call the model (they cost credits) and write to `data/eval/runs/<run-name>/`
+(gitignored). Each module's docstring lists every option.
+
+```bash
+# one system over the 200 claims; systems: full, single, majority, no_skeptic
+uv run python -m src.eval.runner --system full --slice all --run-name final
+uv run python -m src.eval.runner --system single --slice all --run-name final
+
+# metrics.md / metrics.json (no model calls); --exclude-run drops the tuning claims
+uv run python -m src.eval.score --run-name final --exclude-run pilot20
+
+# confusion matrices, false positives / negatives per label, heatmaps (no model calls)
+uv run python -m src.eval.confusion --run-name final --exclude-run pilot20
+
+# security test: planted attack pages (needs the `final` run and KS_EMBEDDINGS=local)
+uv run python -m src.eval.security select
+uv run python -m src.eval.security probe
+uv run python -m src.eval.security run --attack A1 --system full   # A1, A2, A3, none
+uv run python -m src.eval.security report
+```
