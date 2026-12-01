@@ -41,6 +41,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
+from typing import NamedTuple
 
 from src import llm
 from src.agents.main_judge import main_judge
@@ -60,8 +61,8 @@ from src.eval.records import (
 )
 from src.eval.records import SYSTEMS as SYSTEM_NAMES
 from src.graph.claim_graph import build_claim_graph
-from src.graph.context import RunContext
-from src.schemas import ClaimResult, DebateResult, EvidenceQuote
+from src.graph.context import ClaimRun, RunContext
+from src.schemas import ClaimResult, DebateResult, EvidenceQuote, MainJudgeVerdict
 from src.tools import guard, search
 from src.tracing import Tracer
 
@@ -154,7 +155,17 @@ def _claim_graph():
     return build_claim_graph()
 
 
-def _work_full(f: _Frame) -> dict:
+class FullOutcome(NamedTuple):
+    """What one full-system run produced, before it becomes record fields."""
+
+    result: ClaimResult  # the claim branch: debate + sub-judge verdict
+    verdict: MainJudgeVerdict  # the Main Judge's verdict (one claim)
+    rc: RunContext
+    run: ClaimRun
+
+
+def full_outcome(f: _Frame) -> FullOutcome:
+    """The full system on one claim: claim graph (debate -> sub-judge), then the Main Judge."""
     claim, idx = f.claim, f.item.ks_claim_id
     # f.meter is the run's top-level meter: the claim's own meter feeds it, so the claim's
     # debate, sub-judge and the Main Judge below all count
@@ -179,12 +190,22 @@ def _work_full(f: _Frame) -> dict:
                          seconds=round(time.perf_counter() - run.started, 1), error=error)
     date = claim.claim_date.isoformat() if claim.claim_date else "unknown"
     with llm.scope(claim_id=claim.claim_id, meter=run.meter):
-        final = main_judge([result], post_id=claim.post_id, post_date=date, tracer=rc.tracer,
-                           run_id=rc.run_id, model=f.cfg.model).claims[0]
+        main = main_judge([result], post_id=claim.post_id, post_date=date, tracer=rc.tracer,
+                          run_id=rc.run_id, model=f.cfg.model)
+    return FullOutcome(result=result, verdict=main, rc=rc, run=run)
+
+
+def full_fields(o: FullOutcome) -> dict:
+    """The record fields of a full-system run."""
+    final, debate = o.verdict.claims[0], o.result.debate
     return dict(label=final.label, confidence=final.confidence, decided_by=final.decided_by,
                 evidence_ids=final.key_evidence_ids, evidence=_evidence(debate.evidence),
-                stop_reason=debate.stop_reason, searches=sum(run.ctx.budget.used.values()),
-                error=error)
+                stop_reason=debate.stop_reason, searches=sum(o.run.ctx.budget.used.values()),
+                error=o.result.error)
+
+
+def _work_full(f: _Frame) -> dict:
+    return full_fields(full_outcome(f))
 
 
 def _run(system: str, item: EvalItem, cfg: RunConfig, work: Callable[[_Frame], dict]
