@@ -3,6 +3,8 @@ import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import type { CheckRun, Label } from '../api/types'
 import { ClaimCard } from '../components/ClaimCard'
+import { MediaNotes } from '../components/MediaNotes'
+import { claimSource } from '../lib/media'
 import { StatusBadge } from '../components/LabelBadge'
 import { PostText } from '../components/PostText'
 import { ProgressPanel } from '../components/ProgressPanel'
@@ -50,11 +52,13 @@ export function CheckPage() {
         <>
           <Failed run={run} />
           <PostText post={run.post} claims={run.claims} />
+          <MediaNotes runId={run.id} items={run.post.media ?? []} notes={[]} />
         </>
       ) : run.status === 'running' || !run.result ? (
         <>
           <ProgressPanel run={run} events={events} />
           <PostText post={run.post} claims={run.claims} />
+          <MediaNotes runId={run.id} items={run.post.media ?? []} notes={[]} />
         </>
       ) : (
         <Result run={run} onReviewed={update} />
@@ -136,6 +140,7 @@ function Result({ run, onReviewed }: { run: CheckRun; onReviewed: (run: CheckRun
 
         <VerdictHero run={run} />
         <PostText post={run.post} claims={result.claims} labels={labels} />
+        <MediaNotes runId={run.id} items={run.post.media ?? []} notes={result.media_notes ?? []} />
 
         {result.report.claim_rows.length > 0 && (
           <section aria-labelledby="claims">
@@ -144,7 +149,14 @@ function Result({ run, onReviewed }: { run: CheckRun; onReviewed: (run: CheckRun
             </SectionTitle>
             <div className="space-y-4">
               {result.report.claim_rows.map((row, i) => (
-                <ClaimCard key={row.claim_id} n={i + 1} row={row} final={finals.get(row.claim_id)} result={results.get(row.claim_id)} />
+                <ClaimCard
+                  key={row.claim_id}
+                  n={i + 1}
+                  row={row}
+                  final={finals.get(row.claim_id)}
+                  result={results.get(row.claim_id)}
+                  source={results.get(row.claim_id) && claimSource(results.get(row.claim_id)!.claim, run.post, result.media_notes)}
+                />
               ))}
             </div>
           </section>

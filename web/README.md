@@ -45,6 +45,15 @@ The API reads the root `.env`:
 One check takes one to three minutes and, for a two-claim post, about 110-135k tokens and 16
 searches with `gpt-5-nano` (Nov 2026).
 
+**Images and recordings** (real mode only; demo mode refuses them): the home page takes up to 2
+images (PNG, JPEG, WebP, 10 MB each) and 1 audio or video clip (MP3, WAV, M4A, MP4, 25 MB; the
+first 3 minutes are listened to). They are sent as one multipart `POST /api/checks` with the
+header `X-IsThisReal: 1`. Without that header a cross-site form could start checks, because
+multipart forms need no CORS preflight. The server types each file by its content, saves it
+under `data/web_uploads/<run id>/` with a generated name, and serves it back only to that check's
+page (`GET /api/checks/{id}/media/{n}`). Audio needs `uv sync --extra audio` on the server; the
+check page shows the text read from each image, its description and the transcript.
+
 Other scripts: `npm run build` (type-check + production build), `npm run lint` (oxlint).
 
 ## Limits of the prototype
@@ -60,8 +69,8 @@ Other scripts: `npm run build` (type-check + production build), `npm run lint` (
 
 | Route | What |
 |---|---|
-| `/` | Paste a message (optional post date), try an example, recent checks |
-| `/checks/:id` | Live progress; then the verdict, the message with each claim highlighted, claim cards (debate, judges, all quotes), links between claims, full report, quality checks, run stats, activity log. The review form if the gate held it back. If nothing could be checked (AI or search down): a "was not checked" page instead of an answer |
+| `/` | Paste a message and/or add a screenshot or voice message (optional post date), try an example, recent checks |
+| `/checks/:id` | Live progress; then the verdict, the message with each claim highlighted, what was read from images / heard in recordings, claim cards (debate, judges, all quotes; a "from the image" / "from the audio" tag when the claim came from media), links between claims, full report, quality checks, run stats, activity log. The review form if the gate held it back. If nothing could be checked (AI or search down): a "was not checked" page instead of an answer |
 | `/review` | Checks waiting for a human reviewer, with the gate's reasons |
 | `/history` | Every check, filter by status, search |
 

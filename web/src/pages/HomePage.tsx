@@ -1,16 +1,32 @@
-import { CalendarDays, MessageCircle, Scale, SearchCheck, ShieldCheck, Swords } from 'lucide-react'
-import { useEffect, useState, type FormEvent } from 'react'
+import { CalendarDays, MessageCircle, Paperclip, Scale, SearchCheck, ShieldCheck, Swords, X } from 'lucide-react'
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { api, USE_MOCK } from '../api/client'
 import { EXAMPLES, findExample } from '../api/examples'
-import { DEMO_ONLY } from '../api/mock'
-import type { Health } from '../api/types'
+import { DEMO_NO_UPLOADS, DEMO_ONLY } from '../api/mock'
+import type { Health, MediaLimits } from '../api/types'
 import { RunListItem } from '../components/RunListItem'
 import { Button, Card, ErrorNote, Pill } from '../components/ui'
 import { useChecks } from '../hooks/useChecks'
 
 const MAX_CHARS = 4000
 const TODAY = new Date().toISOString().slice(0, 10)
+// configs/budgets.yaml media: (the server sends its own values in /api/health)
+const DEFAULT_LIMITS: MediaLimits = { max_images: 2, max_image_mb: 10, max_audio_files: 1, max_audio_mb: 25, max_audio_seconds: 180 }
+const ACCEPT = 'image/png,image/jpeg,image/webp,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,video/mp4,.mp3,.wav,.m4a,.mp4'
+const isImage = (f: File) => f.type.startsWith('image/')
+
+/** Why these files cannot be sent, or null. The server checks again, by content. */
+function filesProblem(files: File[], limits: MediaLimits, audio: boolean): string | null {
+  const images = files.filter(isImage)
+  const sounds = files.filter((f) => !isImage(f))
+  if (images.length > limits.max_images) return `At most ${limits.max_images} images.`
+  if (sounds.length > limits.max_audio_files) return `At most ${limits.max_audio_files} audio or video file.`
+  if (sounds.length && !audio) return 'This server cannot listen to audio yet (faster-whisper is not installed).'
+  if (images.some((f) => f.size > limits.max_image_mb * 1024 * 1024)) return `An image can be at most ${limits.max_image_mb} MB.`
+  if (sounds.some((f) => f.size > limits.max_audio_mb * 1024 * 1024)) return `An audio or video file can be at most ${limits.max_audio_mb} MB.`
+  return null
+}
 
 const HOW = [
   { icon: SearchCheck, title: 'Find the claims', text: 'We pull out each fact the message states and skip opinions.' },
@@ -29,8 +45,17 @@ export function HomePage() {
   const [showDate, setShowDate] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [files, setFiles] = useState<File[]>([])
+  const picker = useRef<HTMLInputElement>(null)
   const trimmed = text.trim()
   const notRecorded = USE_MOCK && trimmed !== '' && !findExample(trimmed)
+  const limits = health?.media_limits ?? DEFAULT_LIMITS
+  const fileProblem = files.length ? filesProblem(files, limits, health?.audio !== false) : null
+
+  const addFiles = (e: ChangeEvent<HTMLInputElement>) => {
+    setFiles((old) => [...old, ...Array.from(e.target.files ?? [])])
+    e.target.value = '' // the same file can be picked again after removing it
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -45,11 +70,11 @@ export function HomePage() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if (!trimmed) return
+    if ((!trimmed && !files.length) || fileProblem) return
     setSubmitting(true)
     setError(null)
     try {
-      const run = await api.createCheck({ text: trimmed, claim_date: date || null })
+      const run = await api.createCheck({ text: trimmed, claim_date: date || null, files })
       navigate(`/checks/${run.id}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
@@ -89,7 +114,7 @@ export function HomePage() {
               value={text}
               onChange={(e) => setText(e.target.value.slice(0, MAX_CHARS))}
               rows={6}
-              placeholder="Paste the message here…"
+              placeholder="Paste the message here… (or just add a screenshot or voice message below)"
               className="block w-full resize-y rounded-xl border border-stone-300 bg-stone-50/50 px-4 py-3 text-lg leading-relaxed placeholder:text-stone-400 focus:border-indigo-500 focus:bg-white"
             />
             <div className="mt-1 text-right text-xs text-stone-400">
@@ -114,6 +139,36 @@ export function HomePage() {
               </button>
             )}
 
+            <div className="mt-3">
+              <input ref={picker} type="file" accept={ACCEPT} multiple onChange={addFiles} className="hidden" disabled={USE_MOCK} />
+              <button
+                type="button"
+                onClick={() => picker.current?.click()}
+                disabled={USE_MOCK}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 hover:underline disabled:cursor-not-allowed disabled:text-stone-400 disabled:no-underline"
+              >
+                <Paperclip className="size-4" aria-hidden /> Add a screenshot or a voice message (optional)
+              </button>
+              <p className="mt-0.5 text-xs text-stone-500">
+                {USE_MOCK
+                  ? DEMO_NO_UPLOADS
+                  : `Up to ${limits.max_images} images (PNG, JPEG, WebP, ${limits.max_image_mb} MB each) and ${limits.max_audio_files} audio or video clip (MP3, WAV, M4A, MP4, ${limits.max_audio_mb} MB; only the first ${Math.round(limits.max_audio_seconds / 60)} minutes are listened to). We read the text and describe the picture; we do not judge whether it is real or edited.`}
+              </p>
+              {files.length > 0 && (
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {files.map((f, i) => (
+                    <li key={`${f.name}-${i}`} className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-stone-50 py-1 pr-1.5 pl-3 text-sm text-stone-700">
+                      {f.name} <span className="text-stone-400">({(f.size / 1024 / 1024).toFixed(1)} MB)</span>
+                      <button type="button" onClick={() => setFiles(files.filter((_, j) => j !== i))} className="rounded-full p-0.5 hover:bg-stone-200" aria-label={`Remove ${f.name}`}>
+                        <X className="size-3.5" aria-hidden />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {fileProblem && <p className="mt-2 text-sm text-rose-800">{fileProblem}</p>}
+            </div>
+
             {notRecorded && <p className="mt-2 text-sm text-amber-900">{DEMO_ONLY}</p>}
             {error && (
               <div className="mt-4">
@@ -122,7 +177,7 @@ export function HomePage() {
             )}
 
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Button type="submit" variant="primary" size="lg" icon={SearchCheck} loading={submitting} disabled={!trimmed || notRecorded}>
+              <Button type="submit" variant="primary" size="lg" icon={SearchCheck} loading={submitting} disabled={(!trimmed && !files.length) || notRecorded || !!fileProblem}>
                 {USE_MOCK ? 'Replay this check' : 'Check it'}
               </Button>
               <p className="text-sm text-stone-500">

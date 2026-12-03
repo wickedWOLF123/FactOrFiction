@@ -50,6 +50,29 @@ cd web && npm run dev:api               # UI on http://localhost:5173
 
 Details, settings and limits: [web/README.md](web/README.md).
 
+## Images, audio and short videos (Media Agent)
+
+A post can come with up to 2 images and 1 audio or video clip (limits in `configs/budgets.yaml`
+under `media:`). Images are read by the model (text in the image, verbatim, plus a short
+description); audio and the sound of a video are transcribed **locally** with faster-whisper,
+an optional extra:
+
+```bash
+uv sync --extra audio      # faster-whisper (+ PyAV, which also decodes .mp4; no ffmpeg needed)
+uv run python -m src.agents.media screenshot.png clip.mp3        # just the Media Agent
+uv run python scripts/run_pipeline.py --media screenshot.png     # the whole pipeline
+uv run python -m src.baselines.single_agent --text "..." --media screenshot.png
+```
+
+The Whisper `small.en` model (~480 MB, English only) downloads on first use. Speech in
+another language comes out as made-up English, so such clips are not reliable. The upload
+form in the web app needs the real backend; demo mode refuses files.
+
+Privacy: images are sent to the model through the course gateway. With `LANGSMITH_TRACING=true`
+the wrapped OpenAI client also sends each image (as base64) to LangSmith. Audio never leaves the
+computer; only its transcript is sent on. Uploaded files are kept under `data/web_uploads/`
+(gitignored).
+
 ## Evaluation
 
 Get the data first: [docs/averitec_setup.md](docs/averitec_setup.md). Runs search the offline

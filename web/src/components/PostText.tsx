@@ -68,7 +68,9 @@ export function PostText({ post, claims, labels }: { post: Post; claims: Claim[]
           </span>
         )}
       </figcaption>
-      <blockquote className="text-lg leading-relaxed whitespace-pre-wrap text-stone-800">{parts}</blockquote>
+      <blockquote className="text-lg leading-relaxed whitespace-pre-wrap text-stone-800">
+        {post.text ? parts : <span className="text-stone-400 italic">No text: only an image or recording was sent.</span>}
+      </blockquote>
     </figure>
   )
 }

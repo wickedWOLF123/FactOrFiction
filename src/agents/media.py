@@ -229,7 +229,12 @@ def _whisper_model(name: str, device: str, compute_type: str):
 
 
 def whisper_transcribe(path: Path, limits: MediaLimits) -> Transcript:
-    """Decode (PyAV, inside faster-whisper; handles .mp4 too), cut to the limit, transcribe."""
+    """Decode (PyAV, inside faster-whisper; handles .mp4 too), cut to the limit, transcribe.
+
+    vad_filter: faster-whisper's voice detection skips parts with no speech. Without it,
+    clips with only music invent text ("Thanks for watching!") that would reach the Claim
+    Finder as a transcript. With an English-only model (small.en) non-English speech comes
+    out as invented English and `language` is always "en" (a known limitation)."""
     model = _whisper_model(limits.whisper_model, limits.whisper_device,
                            limits.whisper_compute_type)
     from faster_whisper import decode_audio
@@ -239,7 +244,7 @@ def whisper_transcribe(path: Path, limits: MediaLimits) -> Transcript:
     cap = int(limits.max_audio_seconds * SAMPLE_RATE)
     truncated = len(audio) > cap
     with _whisper_lock:
-        segments, info = model.transcribe(audio[:cap])
+        segments, info = model.transcribe(audio[:cap], vad_filter=True)
         text = " ".join(s.text.strip() for s in segments).strip()
     return Transcript(text=text, language=info.language, seconds=round(seconds, 1),
                       truncated=truncated)

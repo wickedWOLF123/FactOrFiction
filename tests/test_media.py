@@ -189,6 +189,32 @@ def test_missing_faster_whisper_names_the_install_command(tmp_path, monkeypatch)
     media._whisper_model.cache_clear()
 
 
+def test_whisper_skips_silence_and_cuts_to_the_limit(tmp_path, monkeypatch):
+    """vad_filter stops Whisper inventing text on clips with only music (speech check)."""
+    import sys
+
+    import numpy as np
+
+    seen = {}
+
+    class Model:
+        def transcribe(self, audio, **kw):
+            seen.update(kw, n=len(audio))
+            return iter([SimpleNamespace(text=" Hello. ")]), SimpleNamespace(language="en")
+
+    monkeypatch.setitem(sys.modules, "faster_whisper", SimpleNamespace(
+        decode_audio=lambda path, sampling_rate: np.zeros(sampling_rate * 5, dtype=np.float32)))
+    monkeypatch.setattr(media, "_whisper_model", lambda *a: Model())
+    limits = load_budgets().media.model_copy(update={"max_audio_seconds": 2})
+    got = media.whisper_transcribe(tmp_path / "x.wav", limits)
+    assert seen["vad_filter"] is True and seen["n"] == 2 * media.SAMPLE_RATE
+    assert (got.text, got.seconds, got.truncated) == ("Hello.", 5.0, True)
+
+
+def test_default_whisper_model_is_small_en():
+    assert load_budgets().media.whisper_model == "small.en"
+
+
 def test_post_without_media_makes_no_call(fake_llm):
     calls = fake_llm()
     assert media.read_media(Post(text="hello")) == []

@@ -7,7 +7,8 @@ import { DebateView } from './DebateView'
 import { EvidenceCard, RichText } from './Evidence'
 import { JudgeView } from './JudgeView'
 import { LabelBadge } from './LabelBadge'
-import { Card, Disclosure, Meter, Tabs } from './ui'
+import { SOURCE_WORDS, type ClaimSource } from '../lib/media'
+import { Card, Disclosure, Meter, Pill, Tabs } from './ui'
 
 type Tab = 'debate' | 'judges' | 'evidence'
 
@@ -17,11 +18,14 @@ export function ClaimCard({
   row,
   final,
   result,
+  source,
 }: {
   n: number
   row: ReportClaimRow
   final?: FinalClaimVerdict
   result?: ClaimResult
+  /** Where the claim's words were found (null: not found word for word anywhere). */
+  source?: ClaimSource | null
 }) {
   const [tab, setTab] = useState<Tab>('debate')
   const tone = TONE[LABEL_INFO[row.label].tone]
@@ -52,7 +56,14 @@ export function ClaimCard({
           </div>
 
           <h3 className="mt-3 text-lg leading-snug font-semibold text-stone-900">{row.claim_text}</h3>
-          {spanDiffers && <p className="mt-1 text-sm text-stone-500">From the post: “{result.claim.original_span}”</p>}
+          {result && source && source !== 'post' ? (
+            <p className="mt-1 text-sm text-stone-500">
+              <Pill className="mr-1.5 bg-indigo-50 text-indigo-800 ring-indigo-600/20">from {source === 'image' ? 'the image' : 'the audio'}</Pill>
+              From {SOURCE_WORDS[source]}: “{result.claim.original_span}”
+            </p>
+          ) : (
+            spanDiffers && <p className="mt-1 text-sm text-stone-500">From the post: “{result.claim.original_span}”</p>
+          )}
           <p className="mt-2 text-[1.05rem] leading-relaxed text-stone-700">
             <RichText text={row.reason} />
           </p>
