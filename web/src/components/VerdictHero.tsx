@@ -25,7 +25,7 @@ export function VerdictHero({ run }: { run: CheckRun }) {
       report.headline,
       report.why,
       report.strongest_source && `Source: ${report.strongest_source}`,
-      run.recorded_at ? `(Checked with IsThisReal on ${formatDate(run.recorded_at)})` : '(Checked with IsThisReal)',
+      run.recorded_at ? `(Checked with Fact or Fiction on ${formatDate(run.recorded_at)})` : '(Checked with Fact or Fiction)',
     ]
       .filter(Boolean)
       .join('\n')

@@ -26,7 +26,7 @@ export function Layout() {
             <span className="grid size-9 place-items-center rounded-xl bg-indigo-700 text-white">
               <ShieldCheck className="size-5.5" aria-hidden />
             </span>
-            <span className="hidden sm:inline">IsThisReal</span>
+            <span className="hidden sm:inline">Fact or Fiction</span>
           </NavLink>
           {USE_MOCK && (
             <span
@@ -71,7 +71,7 @@ export function Layout() {
       </main>
 
       <footer className="border-t border-stone-200 py-6 text-center text-sm text-stone-500">
-        IsThisReal · a multi-agent fact-checker · INF 385T, Fall 2026
+        Fact or Fiction · a multi-agent fact-checker · INF 385T, Fall 2026
         <span className="mt-1 block">Always open the sources: AI can make mistakes.</span>
       </footer>
     </div>
