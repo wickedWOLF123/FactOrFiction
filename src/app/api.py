@@ -39,7 +39,15 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src import llm
 from src.agents import media as media_agent
-from src.app.runs import NotWaitingForReview, Run, RunManager, RunNotFound, TooManyRuns
+from src.app.runs import (
+    BaselineBusy,
+    NothingToCompare,
+    NotWaitingForReview,
+    Run,
+    RunManager,
+    RunNotFound,
+    TooManyRuns,
+)
 from src.config import REPO_ROOT, MediaLimits, load_budgets
 from src.schemas import HumanReview, Label, MediaItem, new_id
 
@@ -319,6 +327,23 @@ def create_app(manager: RunManager | None = None) -> FastAPI:
         except NotWaitingForReview:
             raise HTTPException(409, "This check is not waiting for review (any more).") \
                 from None
+
+    @app.post("/api/checks/{run_id}/baseline", status_code=202)
+    def start_baseline(run_id: str, request: Request) -> dict:
+        """Run the single-agent baseline on this check's claims, for the side-by-side view.
+        The check's JSON then has `baseline` (status "running", later "done" or "failed")."""
+        find(request, run_id)
+        if request.headers.get("content-type", "").split(";")[0] != "application/json":
+            raise HTTPException(415, "Send this request as JSON.")  # not a cross-site form
+        if problem := config_problem():
+            raise HTTPException(503, f"{problem} Fix it and restart the server.")
+        try:
+            return request.app.state.manager.start_baseline(run_id).check()
+        except NothingToCompare:
+            raise HTTPException(409, "This check has no checked claims to compare.") from None
+        except BaselineBusy:
+            raise HTTPException(409, "The single agent already ran (or is running) on this "
+                                     "check.") from None
 
     return app
 

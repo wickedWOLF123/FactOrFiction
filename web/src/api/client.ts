@@ -9,6 +9,8 @@ export interface Api {
   getCheck(id: string): Promise<CheckRun>
   createCheck(input: NewCheck): Promise<CheckRun>
   submitReview(id: string, review: HumanReview): Promise<CheckRun>
+  /** Run the single-agent baseline on a check's claims; the check then has `baseline`. */
+  startBaseline(id: string): Promise<CheckRun>
   /** All progress events of a run so far (for finished runs: the whole trace). */
   listEvents(id: string): Promise<ProgressEvent[]>
   /**

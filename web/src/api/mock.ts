@@ -214,6 +214,10 @@ export const mockApi: Api = {
     return clone(updated)
   },
 
+  async startBaseline() {
+    throw new Error('Demo mode replays recorded checks, so it cannot run the single agent.')
+  },
+
   async listEvents(id) {
     await load()
     return clone(eventLog.get(id) ?? recordingOf(find(id)).recording.events)

@@ -43,6 +43,7 @@ export const httpApi: Api = {
     return request<CheckRun>('/checks', { method: 'POST', body: form }, { 'X-IsThisReal': '1' })
   },
   submitReview: (id, review) => request<CheckRun>(`${at(id)}/review`, { method: 'POST', body: JSON.stringify(review) }),
+  startBaseline: (id) => request<CheckRun>(`${at(id)}/baseline`, { method: 'POST' }),
   listEvents: (id) => request<ProgressEvent[]>(`${at(id)}/trace`),
 
   watchCheck(id, onEvent) {

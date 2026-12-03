@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from src import llm
+from src.app.compare import single_agent_post
 from src.config import REPO_ROOT
 from src.graph.main_graph import build_graph, sorted_results
 from src.graph.run import flush_langsmith, run_post
@@ -45,6 +46,8 @@ RESTARTED = "The server was restarted before this check finished. Please check i
 NO_LLM = ("The AI service could not be reached, so nothing was checked. "
           "Check OPENAI_API_KEY, OPENAI_BASE_URL and REAL_MODEL in .env.")
 NO_SEARCH = "Every search failed, so there was no evidence to check this with."
+NO_BASELINE = ("The single agent could not check any claim (the AI service or every search "
+               "failed).")
 NO_MEDIA = ("The message has no text and none of its images or recordings could be read, so "
             "nothing was checked.")
 
@@ -76,6 +79,14 @@ class NotWaitingForReview(RuntimeError):
 
 class TooManyRuns(RuntimeError):
     pass
+
+
+class NothingToCompare(RuntimeError):
+    """The check has no answer or no claims yet, so there is nothing to compare with."""
+
+
+class BaselineBusy(RuntimeError):
+    """The baseline is already running, or already done, for this check."""
 
 
 class RunFailed(RuntimeError):
@@ -154,6 +165,8 @@ class Run:
         self.stats: dict | None = None
         self.problems: list[str] = []
         self.error: str | None = None
+        # The single-agent baseline on the same claims (started from the result page), or None
+        self.baseline: dict | None = None
         self.events: list[dict] = []
         self.answer: queue.Queue[HumanReview] = queue.Queue(maxsize=1)
         self.lock = threading.RLock()
@@ -168,6 +181,7 @@ class Run:
                 "claims": self.claims, "result": self.result,
                 "review_request": self.review_request, "stats": self.stats,
                 "problems": self.problems, "error": self.error,
+                "baseline": self.baseline,
             }
 
     def summary(self) -> dict:
@@ -229,6 +243,9 @@ class Run:
         for name in ("status", "created_at", "finished_at", "claims", "skipped", "result",
                      "review_request", "stats", "problems", "error", "events"):
             setattr(run, name, record[name])
+        run.baseline = record.get("baseline")  # missing in checks saved before the compare view
+        if run.baseline and run.baseline["status"] == "running":
+            run.baseline = {**run.baseline, "status": "failed", "error": RESTARTED}
         if run.status not in FINISHED:  # its thread and checkpoint are gone
             run.error, run.review_request = RESTARTED, None
             run.set_status("failed")
@@ -286,7 +303,47 @@ class RunManager:
             run.answer.put_nowait(review)
         return run
 
+    def start_baseline(self, run_id: str) -> Run:
+        """Run the single-agent baseline on the claims of a check that has its answer."""
+        run = self.get(run_id)
+        with run.lock:
+            if not run.result or not run.claims:
+                raise NothingToCompare(run_id)
+            if run.baseline and run.baseline["status"] != "failed":
+                raise BaselineBusy(run_id)
+            run.baseline = {"status": "running", "started_at": utcnow().isoformat(),
+                            "finished_at": None, "overall_label": None, "claims": [],
+                            "stats": None, "error": None}
+        self._save(run)
+        threading.Thread(target=self._work_baseline, args=(run,),
+                         name=f"{run.run_id}-single", daemon=True).start()
+        return run
+
     # ------------------------------------------------------------------ the worker thread
+
+    def _work_baseline(self, run: Run) -> None:
+        self._slots.acquire()
+        try:
+            with run.lock:
+                post = Post.model_validate(run.post)
+                claims = [Claim.model_validate(c) for c in run.claims]
+            stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+            tracer = Tracer(TRACES_DIR / f"{stamp}_web_{run.run_id}_single.jsonl")
+            out = single_agent_post(claims, post.media, run_id=f"{run.run_id}-single",
+                                    tracer=tracer)
+            nothing = all(c["error"] and not c["evidence"] for c in out["claims"])
+            done = {"status": "failed", "error": NO_BASELINE} if nothing else \
+                {**out, "status": "done", "error": None}
+        except Exception as exc:  # the baseline must never stay "running" forever
+            print(f"[web] {run.run_id} baseline failed: {exc!r}")  # details: server log only
+            done = {"status": "failed", "error": "The single agent stopped because of an "
+                                                 f"unexpected error ({type(exc).__name__})."}
+        finally:
+            self._slots.release()
+        with run.lock:
+            run.baseline = {**(run.baseline or {}), **done, "finished_at": utcnow().isoformat()}
+        self._save(run)
+        flush_langsmith()
 
     def _work(self, run: Run) -> None:
         graph = None

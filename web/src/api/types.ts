@@ -313,8 +313,40 @@ export interface CheckRun {
   /** Steps that failed while the pipeline carried on, in plain words. */
   problems: string[]
   error: string | null // why the run failed
+  /** The single-agent baseline on the same claims; null until someone asks for it. */
+  baseline?: BaselineResult | null // missing in demo mode and in older saved checks
   /** Demo mode: when the real check this replays was recorded. */
   recorded_at?: string
+}
+
+/** One claim as the single-agent baseline judged it (src/baselines/single_agent.py). */
+export interface BaselineClaim {
+  claim_id: string
+  claim_text: string
+  label: Label
+  confidence: number
+  reasoning: string
+  key_evidence_ids: string[]
+  evidence: EvidenceQuote[]
+  stop_reason: string // "enough" | "no_queries" | "out_of_searches" | "max_rounds" | ...
+  rounds_completed: number
+  searches: number
+  decided_by: 'llm' | 'rule'
+  rule: string | null
+  tokens: number
+  seconds: number
+  error: string | null
+}
+
+/** The side-by-side comparison (src/app/compare.py). Claims are in the check's claim order. */
+export interface BaselineResult {
+  status: 'running' | 'done' | 'failed'
+  started_at: string
+  finished_at: string | null
+  overall_label: OverallLabel | null
+  claims: BaselineClaim[]
+  stats: Omit<RunStats, 'search_backends'> | null
+  error: string | null
 }
 
 /** One line in a list of checks. */

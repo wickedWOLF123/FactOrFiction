@@ -2,7 +2,9 @@ import { ArrowLeft, Ban, CircleMinus, History, TriangleAlert, UserCheck } from '
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import type { CheckRun, Label } from '../api/types'
+import { USE_MOCK } from '../api/client'
 import { ClaimCard } from '../components/ClaimCard'
+import { ComparePanel } from '../components/ComparePanel'
 import { MediaNotes } from '../components/MediaNotes'
 import { claimSource } from '../lib/media'
 import { StatusBadge } from '../components/LabelBadge'
@@ -176,6 +178,8 @@ function Result({ run, onReviewed }: { run: CheckRun; onReviewed: (run: CheckRun
         )}
 
         <CrossClaimLinks links={result.verdict.cross_claim} claimNumber={claimNumber} />
+
+        {result.claims.length > 0 && (run.baseline || !USE_MOCK) && <ComparePanel run={run} onStarted={onReviewed} />}
 
         <section aria-labelledby="details">
           <SectionTitle>

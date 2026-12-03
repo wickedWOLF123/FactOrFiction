@@ -51,6 +51,19 @@ export function useCheck(id: string) {
     return () => clearInterval(timer)
   }, [id, running])
 
+  // The single-agent comparison has no event stream: ask until it is done.
+  const comparing = run?.baseline?.status === 'running'
+  useEffect(() => {
+    if (!comparing) return
+    const timer = setInterval(() => {
+      api
+        .getCheck(id)
+        .then((now) => now.baseline?.status !== 'running' && setRun(now))
+        .catch(() => {})
+    }, 2_000)
+    return () => clearInterval(timer)
+  }, [id, comparing])
+
   /** Use a run the API just returned (e.g. after a review); watch it again if it runs. */
   const update = useCallback((next: CheckRun) => {
     setRun(next)
