@@ -4,7 +4,8 @@
     uv run python -m src.eval.runner --system full --slice repeat50 --repeat 3 --run-name main
 
 Systems: full (our whole pipeline), single (one agent), majority (3 single agents vote),
-no_skeptic (our system without the Skeptic). Every run:
+no_skeptic (our system without the Skeptic), single_forced (the single agent made to use its
+whole search budget: run_single_agent(..., force_budget=True)). Every run:
   * uses the claim exactly as given (the Claim Finder is skipped) and never the gold fields
   * searches the offline knowledge store (LOCAL_SEARCH=true) with web_search only
   * saves no evidence to a shared store (store=None)
@@ -16,6 +17,10 @@ Claims run in batches of 5, in knowledge-store order, clearing the knowledge-sto
 between batches. Files under data/eval/runs/<run_name>/ (data/ is gitignored):
     <system>.jsonl     one record per run, appended and flushed as each run finishes
     manifest.json      model, budgets, git commit, claim indices, repeat-slice indices
+                       (single_forced joins a finished run: it only appends its invocation
+                       here and keeps the run's repeat slice)
+    manifest_single_forced.json   model, API host (never a key) and git commit of the
+                       single_forced runs
     traces/<system>_<ks_claim_id>_r<repeat>.jsonl
     traces/<system>_<ks_claim_id>_r<repeat>.err<N>.jsonl   trace of a failed run that
                                                            --retry-errors replaced
@@ -42,6 +47,7 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 from typing import NamedTuple
+from urllib.parse import urlparse
 
 from src import llm
 from src.agents.main_judge import main_judge
@@ -127,6 +133,14 @@ def _evidence(items: list[EvidenceQuote]) -> list[RecordEvidence]:
 def _work_single(f: _Frame) -> dict:
     r = run_single_agent(f.claim, f.ctx(ROLE), max_searches=MAX_SEARCHES, meter=f.meter,
                          started=f.started, model=f.cfg.model)
+    return dict(label=r.label, confidence=r.confidence, decided_by=r.decided_by,
+                evidence_ids=r.key_evidence_ids, evidence=_evidence(r.evidence),
+                stop_reason=r.stop_reason, searches=r.searches, error=r.error)
+
+
+def _work_single_forced(f: _Frame) -> dict:
+    r = run_single_agent(f.claim, f.ctx(ROLE), max_searches=MAX_SEARCHES, meter=f.meter,
+                         started=f.started, model=f.cfg.model, force_budget=True)
     return dict(label=r.label, confidence=r.confidence, decided_by=r.decided_by,
                 evidence_ids=r.key_evidence_ids, evidence=_evidence(r.evidence),
                 stop_reason=r.stop_reason, searches=r.searches, error=r.error)
@@ -243,6 +257,10 @@ def run_single(item: EvalItem, cfg: RunConfig) -> ResultRecord:
     return _run("single", item, cfg, _work_single)
 
 
+def run_single_forced(item: EvalItem, cfg: RunConfig) -> ResultRecord:
+    return _run("single_forced", item, cfg, _work_single_forced)
+
+
 def run_majority(item: EvalItem, cfg: RunConfig) -> ResultRecord:
     return _run("majority", item, cfg, _work_majority)
 
@@ -253,8 +271,11 @@ def run_no_skeptic(item: EvalItem, cfg: RunConfig) -> ResultRecord:
 
 SYSTEMS: dict[str, Callable[[EvalItem, RunConfig], ResultRecord]] = {
     "full": run_full, "single": run_single, "majority": run_majority,
-    "no_skeptic": run_no_skeptic,
+    "no_skeptic": run_no_skeptic, "single_forced": run_single_forced,
 }
+# Systems added to a run after its main systems: manifest.json keeps the run's setup and only
+# gets their invocation; their own setup goes to manifest_<system>.json.
+LATE_SYSTEMS = ("single_forced",)
 
 
 # --------------------------------------------------------------------------------------------
@@ -346,9 +367,15 @@ def _git(*args: str) -> str | None:
 
 def write_manifest(cfg: RunConfig, items: list[EvalItem], slice_ids: list[int],
                    invocation: dict) -> dict:
-    """Write (or update) manifest.json. The first invocation's repeat slice stays."""
+    """Write (or update) manifest.json. The first invocation's repeat slice stays. A system in
+    LATE_SYSTEMS joining an existing run only appends its invocation (the run's model, budgets
+    and git commit stay as they were)."""
     path = cfg.out_dir / "manifest.json"
     old = json.loads(path.read_text()) if path.exists() else {}
+    if old and invocation.get("system") in LATE_SYSTEMS:
+        manifest = old | {"invocations": [*old.get("invocations", []), invocation]}
+        path.write_text(json.dumps(manifest, indent=1))
+        return manifest
     manifest = {
         "run_name": cfg.run_name,
         "created_at": old.get("created_at") or datetime.now().isoformat(timespec="seconds"),
@@ -365,6 +392,37 @@ def write_manifest(cfg: RunConfig, items: list[EvalItem], slice_ids: list[int],
         "repeat_slice": old.get("repeat_slice") or slice_ids,
         "notes": ["no_skeptic: the Supporter prompt still mentions a Skeptic (unchanged)",
                   "scored runs: LOCAL_SEARCH=true, web_search only, store=None"],
+        "invocations": [*old.get("invocations", []), invocation],
+    }
+    cfg.out_dir.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(manifest, indent=1))
+    return manifest
+
+
+def api_host() -> str:
+    """Host name of the model API (OPENAI_BASE_URL), never the key or the path."""
+    url = os.getenv("OPENAI_BASE_URL")
+    if not url:
+        return "api.openai.com (default)"
+    return urlparse(url).hostname or "unparsed OPENAI_BASE_URL"
+
+
+def write_system_manifest(cfg: RunConfig, system: str, invocation: dict) -> dict:
+    """manifest_<system>.json: the model, API host and git commit this system ran with."""
+    path = cfg.out_dir / f"manifest_{system}.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    manifest = {
+        "run_name": cfg.run_name,
+        "system": system,
+        "created_at": old.get("created_at") or datetime.now().isoformat(timespec="seconds"),
+        "model": cfg.model or llm.default_model(),
+        "agent_models": {a: llm.model_for(a) for a in ("supporter", "sub_judge")},
+        "api_host": api_host(),
+        "git_commit": _git("rev-parse", "HEAD"),
+        "git_dirty": bool(_git("status", "--porcelain")),
+        "claim_budget": {"searches": MAX_SEARCHES,
+                         "tokens": cfg.budgets.debate.max_tokens_per_claim,
+                         "seconds": cfg.budgets.debate.max_seconds_per_claim},
         "invocations": [*old.get("invocations", []), invocation],
     }
     cfg.out_dir.mkdir(parents=True, exist_ok=True)
@@ -393,6 +451,10 @@ def main(argv: list[str] | None = None) -> None:
                   "retry_errors": args.retry_errors,
                   "retry_tool_failures": args.retry_tool_failures, "workers": args.workers}
     manifest = write_manifest(cfg, items, repeat_slice(items, REPEAT_SLICE), invocation)
+    if args.system in LATE_SYSTEMS:
+        own = write_system_manifest(cfg, args.system, invocation)
+        if manifest.get("model") and own["model"] != manifest["model"]:
+            print(f"WARNING: model {own['model']} differs from the run's {manifest['model']}")
 
     chosen = set(manifest["repeat_slice"]) if args.slice_ == "repeat50" else None
     selected = sorted((it for it in items if chosen is None or it.ks_claim_id in chosen),

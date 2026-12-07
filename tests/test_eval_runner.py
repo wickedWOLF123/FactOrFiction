@@ -531,3 +531,59 @@ def test_cli_runs_the_slice_and_the_repeat_passes(world, monkeypatch, tmp_path):
     for k in manifest["repeat_slice"]:
         assert {("single", k, 1), ("single", k, 2)} <= set(recs)
     assert not [k for k in recs if k[2] > 0 and k[1] not in manifest["repeat_slice"]]
+
+
+# ------------------------------------------------------------------ single_forced
+
+
+def test_single_forced_writes_its_own_records_with_the_forced_agent(world):
+    items = make_items(3)
+    made = run_system("single_forced", items, world.cfg)
+    recs = load_records(world.cfg.out_dir / "single_forced.jsonl")
+    assert len(made) == len(recs) == 3 and {k[0] for k in recs} == {"single_forced"}
+    rec = made[0]
+    assert rec.error is None and rec.label == "Refuted" and rec.evidence
+    assert rec.trace_path.startswith("traces/single_forced_")
+    (stop,) = trace_events(world.cfg, rec, "stop")
+    assert stop["data"]["force_budget"] is True
+    assert trace_events(world.cfg, rec, "replan")  # the fake reader never asks for more
+    formats = {c["text_format"] for c in world.calls}
+    assert formats == {PlanOutput, ReadOutput, VerdictOutput}  # no Reader, no judges
+    assert not (world.cfg.out_dir / "single.jsonl").exists()
+
+
+def test_single_forced_joins_a_finished_run_without_changing_its_manifest(
+        world, monkeypatch, tmp_path):
+    items = make_items(12)
+    monkeypatch.setattr(runner, "load_averitec", lambda: items)
+    monkeypatch.setattr(runner, "RUNS_DIR", tmp_path / "runs")
+    monkeypatch.setattr(runner, "REPEAT_SLICE", 4)
+    monkeypatch.setitem(runner.SYSTEMS, "single", lambda item, cfg: _record(item, cfg))
+    monkeypatch.setitem(runner.SYSTEMS, "single_forced",
+                        lambda item, cfg: _record(item, cfg, system="single_forced"))
+    runner.main(["--system", "single", "--run-name", "r1"])
+    out = tmp_path / "runs" / "r1"
+    before = json.loads((out / "manifest.json").read_text())
+    before["git_commit"] = "the-original-commit"
+    (out / "manifest.json").write_text(json.dumps(before))
+
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://user:s3cret@proxy.example.com/v1")
+    runner.main(["--system", "single_forced", "--run-name", "r1", "--limit", "2"])
+    runner.main(["--system", "single_forced", "--slice", "repeat50", "--repeat", "2",
+                 "--run-name", "r1"])
+    after = json.loads((out / "manifest.json").read_text())
+    assert {k: v for k, v in after.items() if k != "invocations"} == \
+        {k: v for k, v in before.items() if k != "invocations"}
+    assert [i["system"] for i in after["invocations"]] == ["single"] + ["single_forced"] * 2
+    own_text = (out / "manifest_single_forced.json").read_text()
+    own = json.loads(own_text)
+    assert own["api_host"] == "proxy.example.com" and "s3cret" not in own_text
+    assert own["model"] and "git_commit" in own and len(own["invocations"]) == 2
+    recs = load_records(out / "single_forced.jsonl")
+    assert {k[1] for k in recs if k[2] > 0} == set(before["repeat_slice"])  # the run's slice
+    assert len([k for k in recs if k[2] == 0]) == 2
+
+
+def test_api_host_without_a_base_url(monkeypatch):
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    assert runner.api_host() == "api.openai.com (default)"

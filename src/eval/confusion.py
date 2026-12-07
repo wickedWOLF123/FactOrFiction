@@ -6,7 +6,8 @@ Joins the main pass (repeat 0) of data/eval/runs/<run_name>/<system>.jsonl to th
 by ks_claim_id; the gold is used here for scoring only. Writes into <run>/confusion/:
   confusion.md                  four-label and binary tables, all claims and the claims left
                                 after dropping the tuning run (--exclude-run)
-  heatmap_full.png / heatmap_single.png   4x4 count heatmaps on the same color scale
+  heatmap_full.png / heatmap_single.png / heatmap_single_forced.png (when that system has
+                                records)   4x4 count heatmaps, one style, one color scale
   errors_full_vs_single.csv     claims where the full system and the single agent disagree
 
 Binary view: positive = predicted Refuted; gold Refuted is positive, every other gold label
@@ -28,7 +29,9 @@ ORDER = ("Supported", "Refuted", "Conflicting Evidence/Cherrypicking", "Not Enou
 SHORT = {"Supported": "Supported", "Refuted": "Refuted",
          "Conflicting Evidence/Cherrypicking": "Conflicting", "Not Enough Evidence": "NEI"}
 REFUTED, SUPPORTED = "Refuted", "Supported"
-TITLES = {"full": "Full system", "single": "Single agent"}
+TITLES = {"full": "Full system", "single": "Single agent",
+          "single_forced": "Single agent (forced budget)"}
+CMAP = "Greys"  # every heatmap uses the same colormap (matches the slides)
 
 
 def _div(a: int, b: int) -> float:
@@ -149,7 +152,7 @@ def write_heatmaps(results: dict[str, dict], out_dir: Path) -> list[Path]:
             continue
         m = results[system]["matrix"]
         fig, ax = plt.subplots(figsize=(5.5, 4.6))
-        im = ax.imshow([[m[g][p] for p in ORDER] for g in ORDER], cmap="Blues", vmin=0, vmax=vmax)
+        im = ax.imshow([[m[g][p] for p in ORDER] for g in ORDER], cmap=CMAP, vmin=0, vmax=vmax)
         ax.set_xticks(range(len(ORDER)), [SHORT[p] for p in ORDER])
         ax.set_yticks(range(len(ORDER)), [SHORT[g] for g in ORDER])
         ax.set_xlabel("Predicted")

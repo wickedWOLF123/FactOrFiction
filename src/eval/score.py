@@ -18,6 +18,12 @@ Per system (accuracy, F1 and the cost numbers use the main pass, repeat 0):
   * stop reasons, error rate
   * repeat agreement on the claims run more than once (all passes, the repeat slice): the share
     of claims whose passes all gave the same label, and the mean pairwise agreement
+
+Paired bootstrap (main pass, the claims both systems have): single_forced - single,
+full - single_forced and full - single, for accuracy and macro-F1. Each resample draws the
+claims once and scores both systems on them (5,000 resamples, seed 0, as in the numbers already
+reported; the per-system CI above keeps its own 1,000).
+Written to paired_bootstrap.json and appended to metrics.md (only pairs whose files exist).
 """
 
 from __future__ import annotations
@@ -35,8 +41,10 @@ from src.eval.records import RUNS_DIR, SYSTEMS, ResultRecord, load_records
 from src.schemas import LABELS
 
 NEI = "Not Enough Evidence"
-BOOTSTRAP_SAMPLES = 1000
+BOOTSTRAP_SAMPLES = 1000  # per-system macro-F1 CI
+PAIRED_SAMPLES = 5000  # paired comparisons (matches the numbers already reported)
 SEED = 0
+PAIRS = (("single_forced", "single"), ("full", "single_forced"), ("full", "single"))
 
 
 def percentile(values: list[float], q: float) -> float:
@@ -156,6 +164,70 @@ def score_run(by_system: dict[str, list[ResultRecord]], gold: dict[int, str], **
     return {system: score_system(recs, gold, **kw) for system, recs in by_system.items()}
 
 
+def _accuracy(gold: list[str], pred: list[str]) -> float:
+    return sum(g == p for g, p in zip(gold, pred, strict=True)) / len(gold)
+
+
+def paired_bootstrap(gold: list[str], pred_a: list[str], pred_b: list[str], *,
+                     samples: int = PAIRED_SAMPLES, seed: int = SEED) -> dict:
+    """a - b on the same claims (lists aligned by claim): point difference, 95% percentile
+    interval and the share of resamples where a is not better (difference <= 0)."""
+    present = [lab for lab in LABELS if lab in gold]
+    out = {"n": len(gold),
+           "accuracy": {"a": _accuracy(gold, pred_a), "b": _accuracy(gold, pred_b)},
+           "macro_f1": {"a": macro_f1(gold, pred_a, present),
+                        "b": macro_f1(gold, pred_b, present)}}
+    rng = random.Random(seed)
+    n = len(gold)
+    diffs: dict[str, list[float]] = {"accuracy": [], "macro_f1": []}
+    for _ in range(samples):
+        pick = [rng.randrange(n) for _ in range(n)]
+        g = [gold[i] for i in pick]
+        a, b = [pred_a[i] for i in pick], [pred_b[i] for i in pick]
+        labs = [lab for lab in LABELS if lab in g]
+        diffs["accuracy"].append(_accuracy(g, a) - _accuracy(g, b))
+        diffs["macro_f1"].append(macro_f1(g, a, labs) - macro_f1(g, b, labs))
+    for metric, ds in diffs.items():
+        m = out[metric]
+        m["diff"] = m["a"] - m["b"]
+        m["ci95"] = [percentile(ds, 2.5), percentile(ds, 97.5)]
+        m["share_diff_le_0"] = sum(d <= 0 for d in ds) / len(ds)
+    return out
+
+
+def paired_comparisons(by_system: dict[str, list[ResultRecord]], gold: dict[int, str], *,
+                       samples: int = PAIRED_SAMPLES, seed: int = SEED) -> dict:
+    """PAIRS whose two systems both have main-pass records, on their shared claims."""
+    main = {s: {r.ks_claim_id: r.label for r in recs if r.repeat == 0 and r.ks_claim_id in gold}
+            for s, recs in by_system.items()}
+    out = {}
+    for a, b in PAIRS:
+        shared = sorted(main.get(a, {}).keys() & main.get(b, {}).keys())
+        if shared:
+            out[f"{a} - {b}"] = paired_bootstrap(
+                [gold[k] for k in shared], [main[a][k] for k in shared],
+                [main[b][k] for k in shared], samples=samples, seed=seed)
+    return out
+
+
+def paired_markdown(pairs: dict) -> str:
+    lines = ["\n## Paired bootstrap (main pass, shared claims)\n",
+             "| comparison | n | accuracy a / b | accuracy diff (95% CI) | P(diff <= 0) | "
+             "macro-F1 a / b | macro-F1 diff (95% CI) | P(diff <= 0) |",
+             "|" + "---|" * 8]
+    for name, p in pairs.items():
+        acc, f1 = p["accuracy"], p["macro_f1"]
+        lines.append(
+            f"| {name} | {p['n']} | {_f(acc['a'])} / {_f(acc['b'])} | {acc['diff']:+.3f} "
+            f"({acc['ci95'][0]:+.3f} to {acc['ci95'][1]:+.3f}) | {_f(acc['share_diff_le_0'])} | "
+            f"{_f(f1['a'])} / {_f(f1['b'])} | {f1['diff']:+.3f} "
+            f"({f1['ci95'][0]:+.3f} to {f1['ci95'][1]:+.3f}) | {_f(f1['share_diff_le_0'])} |")
+    lines.append(f"\n{PAIRED_SAMPLES:,} resamples of the shared claims, seed {SEED}; both "
+                 "systems are scored on the same resampled claims. P(diff <= 0) is the share "
+                 "of resamples where a is not better than b.")
+    return "\n".join(lines) + "\n"
+
+
 # --------------------------------------------------------------------------------------------
 # Markdown
 # --------------------------------------------------------------------------------------------
@@ -227,8 +299,13 @@ def score_dir(run_dir: Path | str, gold: dict[int, str], *,
                      for s, recs in by_system.items()}
         suffix = f"_excl_{Path(exclude_dir).name}"
     metrics = score_run(by_system, gold)
+    pairs = paired_comparisons(by_system, gold)
+    md = to_markdown(metrics)
+    if pairs:
+        md += paired_markdown(pairs)
+        (run_dir / f"paired_bootstrap{suffix}.json").write_text(json.dumps(pairs, indent=1))
     (run_dir / f"metrics{suffix}.json").write_text(json.dumps(metrics, indent=1))
-    (run_dir / f"metrics{suffix}.md").write_text(to_markdown(metrics))
+    (run_dir / f"metrics{suffix}.md").write_text(md)
     return metrics
 
 

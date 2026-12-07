@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from src.eval import confusion
-from src.eval.records import ResultRecord
+from src.eval.records import ResultRecord, append_record
 
 S, R = "Supported", "Refuted"
 C, N = "Conflicting Evidence/Cherrypicking", "Not Enough Evidence"
@@ -97,3 +97,33 @@ def test_heatmaps(tmp_path):
     paths = confusion.write_heatmaps(confusion.analyse(by_system(), GOLD), tmp_path)
     assert [p.name for p in paths] == ["heatmap_full.png", "heatmap_single.png"]
     assert all(p.stat().st_size > 0 for p in paths)
+
+
+def with_forced():
+    return by_system() | {"single_forced": [rec("single_forced", k, GOLD[k]) for k in GOLD]}
+
+
+def test_single_forced_gets_its_own_table():
+    results = confusion.analyse(with_forced(), GOLD)
+    assert results["single_forced"]["matrix"][R][R] == 3
+    assert results["single_forced"]["binary"]["fp"] == 0
+    assert "### single_forced (n=8)" in confusion.to_markdown(results, "All claims")
+
+
+def test_single_forced_gets_its_own_heatmap(tmp_path):
+    pytest.importorskip("matplotlib")
+    systems = with_forced()
+    paths = confusion.write_heatmaps(confusion.analyse(systems, GOLD), tmp_path)
+    assert [p.name for p in paths] == ["heatmap_full.png", "heatmap_single.png",
+                                       "heatmap_single_forced.png"]
+
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    for recs in systems.values():
+        for r in recs:
+            append_record(run_dir / f"{r.system}.jsonl", r)
+    items = [SimpleNamespace(ks_claim_id=k, gold=SimpleNamespace(label=g),
+                             post=SimpleNamespace(text=f"claim {k}")) for k, g in GOLD.items()]
+    out = confusion.run(run_dir, items)
+    assert "single_forced" in out["all"]
+    assert (run_dir / "confusion" / "heatmap_single_forced.png").exists()

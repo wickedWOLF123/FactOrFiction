@@ -224,3 +224,60 @@ def test_cli_exclude_run(tmp_path, monkeypatch, capsys):
     assert "metrics_excl_tune.json" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         score.main(["--run-name", "main", "--exclude-run", "missing"])
+
+
+# ------------------------------------------------------------------ single_forced, paired
+
+
+def as_system(records, system):
+    return [r.model_copy(update={"system": system}) for r in records]
+
+
+def test_paired_bootstrap_of_identical_systems_is_zero():
+    gold, pred = [GOLD[k] for k in GOLD], PRED
+    p = score.paired_bootstrap(gold, pred, pred, samples=200)
+    assert p["accuracy"]["diff"] == 0 and p["accuracy"]["ci95"] == [0, 0]
+    assert p["macro_f1"]["ci95"] == [0, 0] and p["accuracy"]["share_diff_le_0"] == 1
+
+
+def test_paired_bootstrap_difference_and_seed():
+    gold = [GOLD[k] for k in GOLD]
+    p = score.paired_bootstrap(gold, gold, PRED, samples=300)
+    assert p["accuracy"]["a"] == 1 and p["accuracy"]["diff"] == pytest.approx(1 - 4 / 8)
+    lo, hi = p["accuracy"]["ci95"]
+    assert 0 < lo <= p["accuracy"]["diff"] <= hi <= 1 and p["accuracy"]["share_diff_le_0"] < 0.05
+    assert score.paired_bootstrap(gold, gold, PRED, samples=300) == p  # fixed seed
+
+
+def test_score_dir_includes_single_forced_and_writes_the_paired_comparisons(tmp_path):
+    _write_run(tmp_path, main_records())
+    better = [rec(k, GOLD[k]) for k in GOLD]  # always right
+    _write_run(tmp_path, as_system(better, "single_forced"))
+    _write_run(tmp_path, as_system(main_records()[:6], "full"))
+    metrics = score.score_dir(tmp_path, GOLD)
+    assert metrics["single_forced"]["accuracy"] == 1
+    pairs = json.loads((tmp_path / "paired_bootstrap.json").read_text())
+    assert list(pairs) == ["single_forced - single", "full - single_forced", "full - single"]
+    assert pairs["single_forced - single"]["n"] == 8 and pairs["full - single"]["n"] == 6
+    assert pairs["single_forced - single"]["accuracy"]["diff"] == pytest.approx(0.5)
+    assert pairs["full - single_forced"]["accuracy"]["diff"] < 0
+    md = (tmp_path / "metrics.md").read_text()
+    assert "| single_forced | 8 | 1.000 |" in md and "Paired bootstrap" in md
+
+
+def test_paired_bootstrap_uses_5000_resamples_and_the_ci_keeps_1000():
+    import inspect
+    assert (score.PAIRED_SAMPLES, score.SEED, score.BOOTSTRAP_SAMPLES) == (5000, 0, 1000)
+    for fn in (score.paired_bootstrap, score.paired_comparisons):
+        assert inspect.signature(fn).parameters["samples"].default == 5000
+    assert inspect.signature(score.bootstrap_ci).parameters["samples"].default == 1000
+    gold = [GOLD[k] for k in GOLD]
+    assert score.paired_bootstrap(gold, gold, PRED) == \
+        score.paired_bootstrap(gold, gold, PRED, samples=5000, seed=0)
+
+
+def test_no_pairs_no_paired_file(tmp_path):
+    _write_run(tmp_path, main_records())
+    score.score_dir(tmp_path, GOLD)
+    assert not (tmp_path / "paired_bootstrap.json").exists()
+    assert "Paired bootstrap" not in (tmp_path / "metrics.md").read_text()

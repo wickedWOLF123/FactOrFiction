@@ -16,8 +16,8 @@ from src.config import REPO_ROOT
 from src.schemas import Label
 
 RUNS_DIR = REPO_ROOT / "data" / "eval" / "runs"
-System = Literal["full", "single", "majority", "no_skeptic"]
-SYSTEMS: tuple[System, ...] = ("full", "single", "majority", "no_skeptic")
+System = Literal["full", "single", "majority", "no_skeptic", "single_forced"]
+SYSTEMS: tuple[System, ...] = ("full", "single", "majority", "no_skeptic", "single_forced")
 
 
 class RecordEvidence(BaseModel):
@@ -91,3 +91,26 @@ def load_records(path: Path | str) -> dict[tuple[str, int, int], ResultRecord]:
             rec = ResultRecord.model_validate(json.loads(line))
             out[rec.key] = rec
     return out
+
+
+def load_kept_records(path: Path | str) -> dict[tuple[str, int, int], ResultRecord]:
+    """Like `load_records`, but an error line never replaces a successful one: per key the last
+    line without an error is kept, and the last error line only when every line has an error.
+    (A retry appends its line after the failed one, so this keeps what the scorer keeps.)"""
+    path = Path(path)
+    out: dict[tuple[str, int, int], ResultRecord] = {}
+    if not path.exists():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            rec = ResultRecord.model_validate(json.loads(line))
+            if rec.error is None or rec.key not in out or out[rec.key].error is not None:
+                out[rec.key] = rec
+    return out
+
+
+def load_kept_run(run_dir: Path | str, systems=SYSTEMS) -> dict[str, list[ResultRecord]]:
+    """`load_kept_records` for each system file present in a run folder."""
+    run_dir = Path(run_dir)
+    return {s: list(load_kept_records(run_dir / f"{s}.jsonl").values()) for s in systems
+            if (run_dir / f"{s}.jsonl").exists()}
