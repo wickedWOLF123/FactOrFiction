@@ -19,6 +19,13 @@ Per system (accuracy, F1 and the cost numbers use the main pass, repeat 0):
   * repeat agreement on the claims run more than once (all passes, the repeat slice): the share
     of claims whose passes all gave the same label, and the mean pairwise agreement
 
+Runs on the other datasets (the run's manifest names the dataset; --dataset overrides it) are
+joined to that dataset's gold, with its label mapping already applied by the loader. They add:
+  * media: the Media Agent's tokens and seconds per claim, files it could not read
+  * search: searches per backend, and what the guard dropped (fact-check sites, pages dated
+    after the claim): the leakage evidence for live search
+  * media effect: `full` against `full_no_media` on the claims both ran
+
 Paired bootstrap (main pass, the claims both systems have): single_forced - single,
 full - single_forced and full - single, for accuracy and macro-F1. Each resample draws the
 claims once and scores both systems on them (5,000 resamples, seed 0, as in the numbers already
@@ -36,6 +43,7 @@ from itertools import combinations
 from pathlib import Path
 from statistics import mean, median
 
+from src.eval import datasets
 from src.eval.averitec import load_averitec
 from src.eval.records import RUNS_DIR, SYSTEMS, ResultRecord, load_records
 from src.schemas import LABELS
@@ -157,7 +165,63 @@ def score_system(records: list[ResultRecord], gold: dict[int, str], *,
         "error_rate": sum(r.error is not None for r in main) / n,
         "repeat_agreement": repeat_agreement(records),
     }
+    if any(r.dataset for r in main):  # runs on the other datasets only
+        out |= dataset_extras(main)
     return out
+
+
+def dataset_extras(main: list[ResultRecord]) -> dict:
+    """Media cost and search/leakage counts of the main pass (other datasets only)."""
+    with_media = [r for r in main if r.n_media]
+    read = [r for r in with_media if r.media_tokens is not None]
+    backends: Counter = Counter()
+    dropped: Counter = Counter()
+    for r in main:
+        backends.update(r.search_backends or {})
+        dropped.update(r.guard_dropped or {})
+    return {
+        "media": {
+            "n_claims_with_media": len(with_media),
+            "n_read_by_media_agent": len(read),
+            "tokens": _spread([r.media_tokens for r in read]),
+            "seconds": _spread([r.media_seconds or 0.0 for r in read]),
+            "files_failed": sum(r.media_failed or 0 for r in read),
+        },
+        "search": {
+            "backends": dict(backends),
+            "dropped": dict(dropped),
+            "claims_with_fact_check_site_dropped": sum(
+                bool((r.guard_dropped or {}).get("fact_check_site")) for r in main),
+            "claims_with_after_claim_date_dropped": sum(
+                bool((r.guard_dropped or {}).get("after_claim_date")) for r in main),
+        },
+    }
+
+
+def media_effect(by_system: dict[str, list[ResultRecord]], gold: dict[int, str]) -> dict | None:
+    """`full` (with the Media Agent's text) against `full_no_media` on the media claims both
+    ran (main pass). None when one of the two is missing."""
+    def main_pass(system: str) -> dict[int, ResultRecord]:
+        return {r.ks_claim_id: r for r in by_system.get(system, [])
+                if r.repeat == 0 and r.ks_claim_id in gold and r.n_media}
+    with_, without = main_pass("full"), main_pass("full_no_media")
+    both = sorted(with_.keys() & without.keys())
+    if not both:
+        return None
+    right_with = [with_[k].label == gold[k] for k in both]
+    right_without = [without[k].label == gold[k] for k in both]
+    pairs = list(zip(right_with, right_without, strict=True))
+    return {
+        "n_claims": len(both),
+        "accuracy_with_media": mean(right_with),
+        "accuracy_without_media": mean(right_without),
+        "label_changed": sum(with_[k].label != without[k].label for k in both),
+        "fixed_by_media": sum(a and not b for a, b in pairs),
+        "broken_by_media": sum(b and not a for a, b in pairs),
+        "claims": [{"ks_claim_id": k, "gold": gold[k], "with_media": with_[k].label,
+                    "without_media": without[k].label} for k in both
+                   if with_[k].label != without[k].label],
+    }
 
 
 def score_run(by_system: dict[str, list[ResultRecord]], gold: dict[int, str], **kw) -> dict:
@@ -271,7 +335,49 @@ def to_markdown(metrics: dict) -> str:
             lines.append(f"| {g} | " + " | ".join(str(row[p]) for p in LABELS) + " |")
         stops = ", ".join(f"{k}: {v}" for k, v in sorted(m["stop_reasons"].items()))
         lines.append(f"\nStop reasons: {stops}")
+    lines += _dataset_markdown(metrics, done)
     return "\n".join(lines) + "\n"
+
+
+def _dataset_markdown(metrics: dict, done: dict) -> list[str]:
+    """Media, search and media-effect sections (nothing for an AVeriTeC run)."""
+    extra = {s: m for s, m in done.items() if "search" in m}
+    if not extra:
+        return []
+    lines = ["\n### Media and live search\n",
+             "| system | claims with media | read by Media Agent | media tokens mean | "
+             "media seconds mean | files not read | searches by backend | "
+             "dropped: fact-check site | dropped: after claim date | dropped: other |",
+             "|" + "---|" * 10]
+    for s, m in extra.items():
+        md, se = m["media"], m["search"]
+        d = se["dropped"]
+        other = sum(v for k, v in d.items() if k not in ("fact_check_site", "after_claim_date"))
+        backends = ", ".join(f"{k}: {v}" for k, v in sorted(se["backends"].items())) or "-"
+        lines.append(
+            f"| {s} | {md['n_claims_with_media']} | {md['n_read_by_media_agent']} | "
+            f"{_f(md['tokens']['mean'], 0)} | {_f(md['seconds']['mean'], 1)} | "
+            f"{md['files_failed']} | {backends} | {d.get('fact_check_site', 0)} "
+            f"({se['claims_with_fact_check_site_dropped']} claims) | "
+            f"{d.get('after_claim_date', 0)} "
+            f"({se['claims_with_after_claim_date_dropped']} claims) | {other} |")
+    lines.append("\nMedia tokens and seconds are part of the token and second totals above. "
+                 "The single agent and majority vote read the image inside their own calls, so "
+                 "their media cost is not separate. Dropped = search results the guard removed.")
+    effect = metrics.get("media_effect")
+    if effect:
+        lines += [
+            "\n### What the media text adds (full vs full_no_media, same claims)\n",
+            "| claims | accuracy with media text | accuracy without | label changed | "
+            "fixed by media | broken by media |", "|---|---|---|---|---|---|",
+            f"| {effect['n_claims']} | {_f(effect['accuracy_with_media'])} | "
+            f"{_f(effect['accuracy_without_media'])} | {effect['label_changed']} | "
+            f"{effect['fixed_by_media']} | {effect['broken_by_media']} |"]
+        if effect["claims"]:
+            lines += ["\n| claim | gold | with media text | without |", "|---|---|---|---|"]
+            lines += [f"| {c['ks_claim_id']} | {c['gold']} | {c['with_media']} | "
+                      f"{c['without_media']} |" for c in effect["claims"]]
+    return lines
 
 
 def load_run(run_dir: Path | str) -> dict[str, list[ResultRecord]]:
@@ -299,6 +405,9 @@ def score_dir(run_dir: Path | str, gold: dict[int, str], *,
                      for s, recs in by_system.items()}
         suffix = f"_excl_{Path(exclude_dir).name}"
     metrics = score_run(by_system, gold)
+    effect = media_effect(by_system, gold)
+    if effect is not None:
+        metrics["media_effect"] = effect  # not a system: to_markdown skips it (no "n")
     pairs = paired_comparisons(by_system, gold)
     md = to_markdown(metrics)
     if pairs:
@@ -309,12 +418,23 @@ def score_dir(run_dir: Path | str, gold: dict[int, str], *,
     return metrics
 
 
+def load_gold(dataset: str = datasets.DEFAULT) -> dict[int, str]:
+    """ks_claim_id -> gold label (one of our four) for a dataset's frozen subset."""
+    return {it.ks_claim_id: it.gold.label for it in load_items(dataset)}
+
+
+def load_items(dataset: str = datasets.DEFAULT) -> list:
+    return load_averitec() if dataset == datasets.DEFAULT else datasets.DATASETS[dataset].load()
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--run-name", required=True)
     p.add_argument("--exclude-run", metavar="NAME",
                    help="drop the claims found in data/eval/runs/NAME/*.jsonl; writes "
                         "metrics_excl_NAME.json and .md instead of the normal files")
+    p.add_argument("--dataset", choices=sorted(datasets.DATASETS),
+                   help="default: the dataset named in the run's manifest (else averitec)")
     args = p.parse_args(argv)
     run_dir = RUNS_DIR / args.run_name
     if not run_dir.exists():
@@ -322,7 +442,7 @@ def main(argv: list[str] | None = None) -> None:
     exclude_dir = RUNS_DIR / args.exclude_run if args.exclude_run else None
     if exclude_dir is not None and not exclude_dir.exists():
         raise SystemExit(f"{exclude_dir} not found")
-    gold = {it.ks_claim_id: it.gold.label for it in load_averitec()}
+    gold = load_gold(args.dataset or datasets.dataset_of_run(run_dir))
     score_dir(run_dir, gold, exclude_dir=exclude_dir)
     suffix = f"_excl_{args.exclude_run}" if args.exclude_run else ""
     print((run_dir / f"metrics{suffix}.md").read_text())

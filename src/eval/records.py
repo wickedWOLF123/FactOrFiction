@@ -2,6 +2,9 @@
 
 A record holds what the system produced and what it cost. It never holds gold labels or any
 other AVeriTeC gold field: the scorer joins records to the gold by `ks_claim_id`.
+
+Runs on the other datasets (src/eval/datasets.py) add the DATASET_FIELDS below. An AVeriTeC
+record leaves them unset and they are not written, so its lines look exactly as before.
 """
 
 from __future__ import annotations
@@ -16,8 +19,15 @@ from src.config import REPO_ROOT
 from src.schemas import Label
 
 RUNS_DIR = REPO_ROOT / "data" / "eval" / "runs"
-System = Literal["full", "single", "majority", "no_skeptic", "single_forced"]
-SYSTEMS: tuple[System, ...] = ("full", "single", "majority", "no_skeptic", "single_forced")
+# full_no_media: the full system on the same claims without the Media Agent's text (what does
+# the media text add?). On a claim with no media it is the same as `full`.
+# single_forced: the single agent made to spend its whole search budget.
+System = Literal["full", "single", "majority", "no_skeptic", "single_forced", "full_no_media"]
+SYSTEMS: tuple[System, ...] = ("full", "single", "majority", "no_skeptic", "single_forced",
+                              "full_no_media")
+# Set only by runs on a dataset other than AVeriTeC; left out of the file when None.
+DATASET_FIELDS = ("dataset", "search_backends", "guard_dropped", "n_media", "media_tokens",
+                  "media_seconds", "media_failed")
 
 
 class RecordEvidence(BaseModel):
@@ -61,6 +71,16 @@ class ResultRecord(BaseModel):
     trace_path: str | None = None  # relative to the run folder
     model: str = ""
 
+    dataset: str | None = None  # averimatec | claimreview
+    search_backends: dict[str, int] | None = None  # searches per backend that answered
+    guard_dropped: dict[str, int] | None = None  # results the guard dropped, by reason
+    n_media: int | None = None  # media files the claim came with
+    # The Media Agent's own cost (already inside the totals above). None for the systems that
+    # read the image inside their own calls (single, majority): it cannot be separated there.
+    media_tokens: int | None = None
+    media_seconds: float | None = None
+    media_failed: int | None = None  # media files that could not be read
+
     @property
     def over_budget(self) -> bool:
         return self.over_budget_tokens or self.over_budget_seconds or self.over_budget_searches
@@ -75,7 +95,8 @@ def append_record(path: Path | str, record: ResultRecord) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
-        f.write(record.model_dump_json() + "\n")
+        unset = {name for name in DATASET_FIELDS if getattr(record, name) is None}
+        f.write(record.model_dump_json(exclude=unset) + "\n")
         f.flush()
 
 

@@ -1,4 +1,4 @@
-# IsThisReal web app
+# Fact or Fiction web app
 
 React + TypeScript + Tailwind CSS front end for the fact-checking pipeline. A parent pastes a
 forwarded message and gets a plain answer with sources; fact-checkers can open every step
@@ -35,8 +35,10 @@ npm run dev:api                  # from web/: the UI on http://localhost:5173
 
 The API reads the root `.env`:
 
-- `OPENAI_API_KEY`, `OPENAI_BASE_URL` (the gateway's https:// address) and `REAL_MODEL` (in the
-  form the gateway expects). Do not write `None`; leave a setting out instead.
+- `OPENAI_API_KEY`, `OPENAI_BASE_URL` and `REAL_MODEL`. With a gateway: its full `https://`
+  address and the model name in the form the gateway expects. With OpenAI directly: leave
+  `OPENAI_BASE_URL` out and set `REAL_MODEL=gpt-5-nano`. Do not write `None`; leave a setting
+  out instead.
 - `TAVILY_API_KEY` for web search (without it: Wikipedia only).
 - `LOCAL_SEARCH` is ignored: the app always searches the live web.
 - With `LANGSMITH_TRACING=true` every message people paste is also sent to LangSmith. Set it to
@@ -70,7 +72,7 @@ Other scripts: `npm run build` (type-check + production build), `npm run lint` (
 | Route | What |
 |---|---|
 | `/` | Paste a message and/or add a screenshot or voice message (optional post date), try an example, recent checks |
-| `/checks/:id` | Live progress; then the verdict, the message with each claim highlighted, what was read from images / heard in recordings, claim cards (debate, judges, all quotes; a "from the image" / "from the audio" tag when the claim came from media), links between claims, full report, quality checks, run stats, activity log. The review form if the gate held it back. If nothing could be checked (AI or search down): a "was not checked" page instead of an answer |
+| `/checks/:id` | Live progress; then the verdict, the message with each claim highlighted, what was read from images / heard in recordings, claim cards (debate, judges, all quotes; a "from the image" / "from the audio" tag when the claim came from media), links between claims, full report, quality checks, run stats, activity log. The review form if the gate held it back. In real mode, "Compare with a single agent": runs the single-agent baseline on the same claims and shows labels, sources, time, tokens and searches for both. If nothing could be checked (AI or search down): a "was not checked" page instead of an answer |
 | `/review` | Checks waiting for a human reviewer, with the gate's reasons |
 | `/history` | Every check, filter by status, search |
 
@@ -103,6 +105,10 @@ Change a model in `src/schemas.py`? Update `types.ts` too.
 pipeline from outside, so the graph and agents are unchanged. Progress events are the pipeline's
 own trace events over server-sent events (error texts removed), plus `claims` (after the Claim
 Finder) and `run_status` (last event). Tests: `tests/test_web_api.py`.
+
+`POST /api/checks/{id}/baseline` (JSON body, answers 202) starts the single-agent comparison for a
+finished check (`src/app/compare.py`); the result is saved with the check under `baseline`.
+Tests: `tests/test_web_compare.py`.
 
 To record a new demo check, run it in real mode, then:
 

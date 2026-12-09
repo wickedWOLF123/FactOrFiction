@@ -30,6 +30,15 @@ the ones whose record has an error; --retry-tool-failures reruns the ones whose 
 "search_skipped" event (a search tool failed and the search was skipped). Both keep the old
 trace as .err<N>.jsonl. --repeat N runs the repeat passes 1..N (default: only the
 main pass 0). The repeat slice is a stratified 50 of the 200 claims (seed 0).
+
+Other datasets (--dataset averimatec | claimreview, see src/eval/datasets.py): the same
+systems and budgets, with these differences. The default (averitec) is unchanged.
+  * live search (LOCAL_SEARCH=false: Tavily, Wikipedia as its fallback), web_search only; the
+    guard's blocklist gets the dataset's fact-check sites and the claim-date filter stays on
+  * media: `full` and `no_skeptic` run the Media Agent and append its text block to the claim
+    text; `single` and `majority` get the image itself; `full_no_media` is `full` without the
+    block. Media tokens and seconds are inside the claim's totals and also in their own fields
+  * each record also says which search backend answered and what the guard dropped
 """
 
 from __future__ import annotations
@@ -41,6 +50,7 @@ import os
 import subprocess
 import threading
 import time
+from collections import Counter
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
@@ -50,6 +60,7 @@ from typing import NamedTuple
 from urllib.parse import urlparse
 
 from src import llm
+from src.agents import media as media_agent
 from src.agents.main_judge import main_judge
 from src.agents.sub_judge import sub_judge
 from src.baselines.common import claim_from_post
@@ -57,6 +68,7 @@ from src.baselines.majority_vote import run_majority_vote
 from src.baselines.no_skeptic import run_no_skeptic as run_no_skeptic_claim
 from src.baselines.single_agent import MAX_SEARCHES, ROLE, run_single_agent
 from src.config import REPO_ROOT, Budgets, load_budgets
+from src.eval import datasets
 from src.eval.averitec import EvalItem, load_averitec, stratified_subset
 from src.eval.records import (
     RUNS_DIR,
@@ -92,6 +104,10 @@ class RunConfig:
     repeat: int = 0
     budgets: Budgets = field(default_factory=scored_budgets)
     model: str | None = None  # None = each agent's own model (MODEL_<AGENT> or REAL_MODEL)
+    dataset: str = datasets.DEFAULT
+    live_search: bool = False  # False: the claim's AVeriTeC knowledge store
+    # Media Agent notes by file hash, so one pass of one system reads each file once
+    media_cache: dict = field(default_factory=dict)
 
     def trace_file(self, system: str, ks_claim_id: int) -> Path:
         return self.out_dir / "traces" / f"{system}_{ks_claim_id}_r{self.repeat}.jsonl"
@@ -107,6 +123,9 @@ class _Frame:
     tracer: Tracer
     meter: llm.TokenMeter = field(default_factory=llm.TokenMeter)
     started: float = field(default_factory=time.perf_counter)
+    media_tokens: int | None = None  # the Media Agent's part of `meter` (None: it did not run)
+    media_seconds: float | None = None
+    media_failed: int | None = None
 
     def __post_init__(self):
         self.claim = claim_from_post(self.item.post)  # exactly as given, no Claim Finder
@@ -130,9 +149,33 @@ def _evidence(items: list[EvidenceQuote]) -> list[RecordEvidence]:
 # --------------------------------------------------------------------------------------------
 
 
+def add_media_text(f: _Frame) -> None:
+    """Full system and no-Skeptic: the Media Agent reads the post's media and its text block is
+    appended to the claim text (the Claim Finder, which would do this, is skipped). The call
+    counts on the claim's meter and clock. A post with no media: nothing happens, no call."""
+    post = f.item.post
+    if not post.media:
+        return
+    own = llm.TokenMeter(parent=f.meter)
+    start = time.perf_counter()
+    with llm.scope(claim_id=f.claim.claim_id, meter=own):
+        reading = media_agent.media_for_eval(post, cache=f.cfg.media_cache, tracer=f.tracer,
+                                             run_id=f.run_id, model=f.cfg.model)
+    f.claim = f.claim.model_copy(update={"text": reading.append_to(f.claim.text)})
+    f.media_tokens = own.total
+    f.media_seconds = round(time.perf_counter() - start, 1)
+    f.media_failed = sum(not n.ok for n in reading.notes)
+
+
+def _own_media(f: _Frame) -> list | None:
+    """Single agent and majority vote: the files themselves (None keeps a text-only claim's
+    call exactly as before)."""
+    return list(f.item.post.media) or None
+
+
 def _work_single(f: _Frame) -> dict:
     r = run_single_agent(f.claim, f.ctx(ROLE), max_searches=MAX_SEARCHES, meter=f.meter,
-                         started=f.started, model=f.cfg.model)
+                         started=f.started, model=f.cfg.model, media=_own_media(f))
     return dict(label=r.label, confidence=r.confidence, decided_by=r.decided_by,
                 evidence_ids=r.key_evidence_ids, evidence=_evidence(r.evidence),
                 stop_reason=r.stop_reason, searches=r.searches, error=r.error)
@@ -148,7 +191,7 @@ def _work_single_forced(f: _Frame) -> dict:
 
 def _work_majority(f: _Frame) -> dict:
     r = run_majority_vote(f.claim, f.ctx(ROLE), meter=f.meter, started=f.started,
-                          model=f.cfg.model)
+                          model=f.cfg.model, media=_own_media(f))
     return dict(label=r.label, confidence=r.confidence, decided_by=r.decided_by,
                 evidence_ids=r.key_evidence_ids, evidence=_evidence(r.evidence),
                 stop_reason=r.stop_reason, searches=r.searches, error=r.error,
@@ -156,6 +199,7 @@ def _work_majority(f: _Frame) -> dict:
 
 
 def _work_no_skeptic(f: _Frame) -> dict:
+    add_media_text(f)
     r = run_no_skeptic_claim(f.claim, f.ctx("supporter"), meter=f.meter, started=f.started,
                              model=f.cfg.model)
     return dict(label=r.verdict.label, confidence=r.verdict.confidence,
@@ -219,14 +263,51 @@ def full_fields(o: FullOutcome) -> dict:
 
 
 def _work_full(f: _Frame) -> dict:
+    add_media_text(f)
     return full_fields(full_outcome(f))
+
+
+def _work_full_no_media(f: _Frame) -> dict:
+    return full_fields(full_outcome(f))  # the claim text alone: the media is never read
+
+
+def trace_search_stats(trace: Path) -> tuple[dict[str, int], dict[str, int]]:
+    """From a run's trace: searches per backend that answered, and results the guard dropped
+    by reason (fact_check_site, after_claim_date, ...)."""
+    backends: Counter = Counter()
+    dropped: Counter = Counter()
+    if not trace.exists():
+        return {}, {}
+    for line in trace.read_text(encoding="utf-8").splitlines():
+        try:
+            event = json.loads(line)
+            data = event.get("data") or {}
+            if (event.get("event") != "tool_call" or event.get("status") != "ok"
+                    or "search_number" not in data):  # page fetches are tool calls too
+                continue
+        except (json.JSONDecodeError, AttributeError):
+            continue
+        backends[data.get("backend") or "no_results"] += 1
+        dropped.update(data.get("dropped") or {})
+    return dict(backends), dict(dropped)
+
+
+def _dataset_fields(f: _Frame, trace: Path) -> dict:
+    """The record fields only the other datasets have (an AVeriTeC record has none of them)."""
+    if f.cfg.dataset == datasets.DEFAULT:
+        return {}
+    backends, dropped = trace_search_stats(trace)
+    return dict(dataset=f.cfg.dataset, search_backends=backends, guard_dropped=dropped,
+                n_media=len(f.item.post.media), media_tokens=f.media_tokens,
+                media_seconds=f.media_seconds, media_failed=f.media_failed)
 
 
 def _run(system: str, item: EvalItem, cfg: RunConfig, work: Callable[[_Frame], dict]
          ) -> ResultRecord:
     """The part every system shares: the clock, the trace file, the claim's token meter, the
     budget flags and the never-raises rule."""
-    os.environ["LOCAL_SEARCH"] = "true"  # AVeriTeC claims search their own knowledge store
+    # AVeriTeC claims search their own knowledge store; the other datasets have none
+    os.environ["LOCAL_SEARCH"] = "false" if cfg.live_search else "true"
     trace = cfg.trace_file(system, item.ks_claim_id)
     trace.unlink(missing_ok=True)  # a rerun starts a fresh trace
     f = _Frame(item=item, cfg=cfg, system=system, tracer=Tracer(trace))
@@ -241,6 +322,7 @@ def _run(system: str, item: EvalItem, cfg: RunConfig, work: Callable[[_Frame], d
     return ResultRecord(
         run_name=cfg.run_name, system=system, repeat=cfg.repeat, ks_claim_id=item.ks_claim_id,
         post_id=item.post.post_id, claim_id=f.claim.claim_id, **out,
+        **_dataset_fields(f, trace),
         input_tokens=f.meter.input_tokens, output_tokens=f.meter.output_tokens,
         total_tokens=f.meter.total, llm_calls=f.meter.calls, seconds=seconds,
         over_budget_tokens=f.meter.total > debate.max_tokens_per_claim,
@@ -269,9 +351,14 @@ def run_no_skeptic(item: EvalItem, cfg: RunConfig) -> ResultRecord:
     return _run("no_skeptic", item, cfg, _work_no_skeptic)
 
 
+def run_full_no_media(item: EvalItem, cfg: RunConfig) -> ResultRecord:
+    return _run("full_no_media", item, cfg, _work_full_no_media)
+
+
 SYSTEMS: dict[str, Callable[[EvalItem, RunConfig], ResultRecord]] = {
     "full": run_full, "single": run_single, "majority": run_majority,
     "no_skeptic": run_no_skeptic, "single_forced": run_single_forced,
+    "full_no_media": run_full_no_media,
 }
 # Systems added to a run after its main systems: manifest.json keeps the run's setup and only
 # gets their invocation; their own setup goes to manifest_<system>.json.
@@ -394,9 +481,34 @@ def write_manifest(cfg: RunConfig, items: list[EvalItem], slice_ids: list[int],
                   "scored runs: LOCAL_SEARCH=true, web_search only, store=None"],
         "invocations": [*old.get("invocations", []), invocation],
     }
+    if cfg.dataset != datasets.DEFAULT:  # an AVeriTeC manifest stays as it was
+        manifest["dataset"] = cfg.dataset
+        manifest["search"] = ("live: Tavily web_search, Wikipedia when Tavily is unavailable"
+                              if cfg.live_search else "offline knowledge store")
+        manifest["notes"] = [
+            manifest["notes"][0],
+            f"scored runs: LOCAL_SEARCH={'false' if cfg.live_search else 'true'}, web_search "
+            "only, store=None; guard blocklist + the dataset's fact-check sites, claim-date "
+            "filter on",
+            "media: full/no_skeptic append the Media Agent's text block to the claim; "
+            "single/majority get the files; full_no_media is full without the block"]
     cfg.out_dir.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(manifest, indent=1))
     return manifest
+
+
+def dataset_config(cfg: RunConfig, name: str) -> tuple[RunConfig, list]:
+    """The run config and the claims for a dataset other than AVeriTeC: its search backend and
+    its fact-check sites on the guard's blocklist. A run folder holds one dataset."""
+    ds = datasets.DATASETS[name]
+    made_with = datasets.dataset_of_run(cfg.out_dir)
+    if (cfg.out_dir / "manifest.json").exists() and made_with != name:
+        raise SystemExit(f"{cfg.out_dir} holds a {made_with} run; use another --run-name")
+    items = ds.load()
+    guard_settings = cfg.budgets.guard.model_copy(update={"extra_blocked_sites": [
+        *cfg.budgets.guard.extra_blocked_sites, *ds.extra_blocked_sites()]})
+    budgets = cfg.budgets.model_copy(update={"guard": guard_settings})
+    return replace(cfg, dataset=name, live_search=ds.live_search, budgets=budgets), items
 
 
 def api_host() -> str:
@@ -433,6 +545,8 @@ def write_system_manifest(cfg: RunConfig, system: str, invocation: dict) -> dict
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--system", required=True, choices=SYSTEM_NAMES)
+    p.add_argument("--dataset", choices=sorted(datasets.DATASETS), default=datasets.DEFAULT,
+                   help="default averitec (offline); the others run on live search")
     p.add_argument("--slice", dest="slice_", choices=["all", "repeat50"], default="all")
     p.add_argument("--repeat", type=int, default=0,
                    help="N: run repeat passes 1..N (default 0: only the main pass)")
@@ -444,8 +558,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--workers", type=int, default=1, help="claims at the same time (default 1)")
     args = p.parse_args(argv)
 
-    items = load_averitec()
     cfg = RunConfig(run_name=args.run_name, out_dir=RUNS_DIR / args.run_name)
+    if args.dataset == datasets.DEFAULT:
+        items = load_averitec()
+    else:
+        cfg, items = dataset_config(cfg, args.dataset)
     invocation = {"time": datetime.now().isoformat(timespec="seconds"), "system": args.system,
                   "slice": args.slice_, "repeat": args.repeat, "limit": args.limit,
                   "retry_errors": args.retry_errors,
@@ -462,7 +579,7 @@ def main(argv: list[str] | None = None) -> None:
     passes = list(range(1, args.repeat + 1)) if args.repeat else [0]
     print(f"{args.system}: {len(selected)} claims x passes {passes} -> {cfg.out_dir}")
     for repeat in passes:
-        run_system(args.system, selected, replace(cfg, repeat=repeat),
+        run_system(args.system, selected, replace(cfg, repeat=repeat, media_cache={}),
                    retry_errors=args.retry_errors,
                    retry_tool_failures=args.retry_tool_failures, workers=args.workers)
 

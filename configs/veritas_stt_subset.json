@@ -1,0 +1,22 @@
+{
+ "dataset": "VeriTaS export",
+ "n": 10,
+ "note": "speech-to-text check: single-video claims about a spoken statement, video rated pristine, no AI-generated/Manipulated/Forged tag; picked by hand on Dec 1, 2026",
+ "label_rule": "integrity score: >= 1/3 Supported, <= -1/3 Refuted, else NEE",
+ "label_counts": {
+  "Refuted": 9,
+  "Supported": 1
+ },
+ "ids": [
+  19027,
+  20207,
+  21097,
+  25799,
+  34121,
+  52423,
+  73439,
+  92080,
+  102102,
+  102271
+ ]
+}

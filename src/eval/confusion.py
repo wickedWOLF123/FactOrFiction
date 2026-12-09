@@ -2,8 +2,9 @@
 
     uv run python -m src.eval.confusion --run-name final [--exclude-run pilot20]
 
-Joins the main pass (repeat 0) of data/eval/runs/<run_name>/<system>.jsonl to the AVeriTeC gold
-by ks_claim_id; the gold is used here for scoring only. Writes into <run>/confusion/:
+Joins the main pass (repeat 0) of data/eval/runs/<run_name>/<system>.jsonl to the gold of the
+run's dataset (AVeriTeC unless the manifest or --dataset says otherwise) by ks_claim_id; the
+gold is used here for scoring only. Writes into <run>/confusion/:
   confusion.md                  four-label and binary tables, all claims and the claims left
                                 after dropping the tuning run (--exclude-run)
   heatmap_full.png / heatmap_single.png / heatmap_single_forced.png (when that system has
@@ -20,6 +21,7 @@ import argparse
 import csv
 from pathlib import Path
 
+from src.eval import datasets
 from src.eval.averitec import load_averitec
 from src.eval.records import RUNS_DIR, SYSTEMS
 from src.eval.score import excluded_claims, load_run
@@ -30,6 +32,7 @@ SHORT = {"Supported": "Supported", "Refuted": "Refuted",
          "Conflicting Evidence/Cherrypicking": "Conflicting", "Not Enough Evidence": "NEI"}
 REFUTED, SUPPORTED = "Refuted", "Supported"
 TITLES = {"full": "Full system", "single": "Single agent",
+          "full_no_media": "Full system, no media text",
           "single_forced": "Single agent (forced budget)"}
 CMAP = "Greys"  # every heatmap uses the same colormap (matches the slides)
 
@@ -206,13 +209,17 @@ def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--run-name", required=True)
     p.add_argument("--exclude-run", metavar="NAME", help="tuning run whose claims are dropped")
+    p.add_argument("--dataset", choices=sorted(datasets.DATASETS),
+                   help="default: the dataset named in the run's manifest (else averitec)")
     args = p.parse_args(argv)
     run_dir = RUNS_DIR / args.run_name
     exclude_dir = RUNS_DIR / args.exclude_run if args.exclude_run else None
     for d in (run_dir, exclude_dir):
         if d is not None and not d.exists():
             raise SystemExit(f"{d} not found")
-    run(run_dir, load_averitec(), exclude_dir)
+    dataset = args.dataset or datasets.dataset_of_run(run_dir)
+    items = load_averitec() if dataset == datasets.DEFAULT else datasets.DATASETS[dataset].load()
+    run(run_dir, items, exclude_dir)
     print(f"Wrote {run_dir / 'confusion'}")
 
 

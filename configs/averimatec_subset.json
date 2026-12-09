@@ -1,0 +1,36 @@
+{
+ "dataset": "AVerImaTeC val+train",
+ "n": 20,
+ "seed": 0,
+ "max_images": 2,
+ "id_rule": "val: position in val.json; train: 1000 + position",
+ "label_counts": {
+  "Supported": 5,
+  "Not Enough Evidence": 5,
+  "Refuted": 6,
+  "Conflicting Evidence/Cherrypicking": 4
+ },
+ "skipped_unreadable_image": [],
+ "ids": [
+  33,
+  45,
+  1032,
+  1044,
+  1118,
+  1219,
+  1233,
+  1284,
+  1287,
+  1315,
+  1336,
+  1343,
+  1425,
+  1435,
+  1489,
+  1616,
+  1773,
+  1782,
+  1786,
+  1787
+ ]
+}
